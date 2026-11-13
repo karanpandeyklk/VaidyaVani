@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">  <link rel="manifest" href="/static/manifest.json">
+<link rel="apple-touch-icon" href="/static/icon-192.png"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#073B3A">
+<title>VaidyaVani · Your medicine, in your language</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Noto+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap">
+<style>
+:root{--deep:#073B3A;--teal:#0E7C7B;--mint:#E3F2EF;--mint2:#F3FAF8;--white:#fff;--line:#C9E0DB;--amber:#F2B53C;--red:#D2433F;--text:#143331;--muted:#5B7774}
+*{box-sizing:border-box}
+body{margin:0;background:var(--mint2);color:var(--text);font:16.5px/1.55 "Noto Sans","Noto Sans Devanagari",sans-serif}
+h1,h2,h3{font-family:"DM Serif Display",serif;font-weight:400;margin:0}
+button{font:600 16px/1 inherit;font-family:inherit;border:0;border-radius:12px;padding:14px 18px;cursor:pointer;background:var(--teal);color:#fff}
+button:hover{background:#0B6665}button.alt{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+input,select{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--text)}
+label{display:block;font-weight:600;font-size:14.5px;margin:14px 0 5px}
+.hide{display:none!important}
+
+/* ---------- animated background (whole site) ---------- */
+.bg{position:fixed;inset:0;z-index:-2;overflow:hidden;background:linear-gradient(160deg,#052E2D 0%,#0A5E5C 55%,#0E7C7B 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);animation:drift 20s ease-in-out infinite alternate}
+.b1{width:440px;height:440px;background:#F2B53C;top:-140px;right:-120px;opacity:.28}
+.b2{width:540px;height:540px;background:#17A398;bottom:-200px;left:-160px;opacity:.55;animation-duration:26s}
+.b3{width:320px;height:320px;background:#6FD3C4;top:38%;left:58%;opacity:.28;animation-duration:22s}
+@keyframes drift{to{transform:translate(70px,-50px) scale(1.18)}}
+.fl{position:absolute;bottom:-70px;opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}10%,88%{opacity:.4}100%{transform:translateY(-118vh) rotate(45deg);opacity:0}}
+.ecgbg{position:absolute;left:0;bottom:7%;width:200%;height:90px;opacity:.4;animation:slide 10s linear infinite}
+.ecgbg path{fill:none;stroke:#F2B53C;stroke-width:2.5}
+@keyframes slide{to{transform:translateX(-50%)}}
+.veil{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(243,250,248,.78),rgba(243,250,248,.93));opacity:0;pointer-events:none;transition:opacity .6s}
+body.inapp .veil{opacity:1}
+@media (prefers-reduced-motion:reduce){.blob,.fl,.ecgbg,.hero .mark,.formbox{animation:none}}
+
+/* ---------- auth ---------- */
+#auth{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:30px 16px}
+.left{display:contents}.hero{order:1}.docbox{order:2}.formbox{order:3}.langs{order:4}
+.docbox{position:relative;width:min(210px,56vw)}
+.docbox svg,.docbox .docimg{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 30px #0006)}
+.docbox .docimg{border-radius:32px;object-fit:cover}
+.bub{position:absolute;background:#fff;color:var(--deep);border-radius:14px;padding:8px 13px;font-size:13.5px;font-weight:600;box-shadow:0 10px 26px #0004;animation:bob 4.2s ease-in-out infinite;white-space:nowrap;display:none}
+.bub1{top:12%;left:-34%}.bub2{top:46%;right:-40%;animation-delay:-1.4s}.bub3{bottom:10%;left:-26%;animation-delay:-2.6s}
+@keyframes bob{50%{transform:translateY(-9px)}}
+@media (min-width:900px){#auth{display:grid;grid-template-columns:minmax(0,1fr) 460px;gap:60px;max-width:1140px;margin:0 auto;padding:30px 28px;align-items:center}
+ .left{display:flex;flex-direction:column;align-items:center;gap:22px}.docbox{width:330px}.bub{display:block}}
+@media (prefers-reduced-motion:reduce){.bub{animation:none}}
+.hero{text-align:center;color:#fff}
+.hero .mark{width:66px;height:66px;margin:0 auto 12px;border-radius:19px;background:var(--amber);color:var(--deep);display:grid;place-items:center;font:400 37px "DM Serif Display",serif;box-shadow:0 0 0 8px #F2B53C33;animation:pulse 2.8s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 18px #F2B53C12}}
+.hero h1{font-size:46px;line-height:1.05}.hero small{display:block;opacity:.8;margin-top:3px;font-size:16px}
+.hero p{max-width:24em;margin:12px auto 0;font-size:18px;opacity:.92}
+.formbox{width:100%;max-width:460px;background:#fffffff2;border-radius:24px;padding:22px 20px 20px;box-shadow:0 24px 70px #00000050;animation:up .7s ease-out both}
+@keyframes up{from{opacity:0;transform:translateY(26px)}}
+.langs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:460px}
+.langs span{background:#ffffff1c;color:#fff;border:1px solid #ffffff3d;border-radius:20px;padding:4px 14px;font-size:14px}
+.seg{display:flex;background:var(--mint);border-radius:14px;padding:4px;margin-bottom:6px}
+.seg button{flex:1;background:transparent;color:var(--muted);padding:11px}
+.seg button.on{background:#fff;color:var(--deep);box-shadow:0 1px 3px #0002}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.role{border:1.5px solid var(--line);background:#fff;color:var(--text);border-radius:14px;padding:12px 6px;text-align:center;font-weight:600;font-size:13.5px;line-height:1.25}
+.role:hover{background:var(--mint)}.role .ic{display:block;font-size:26px;margin-bottom:4px}
+.role.on{border-color:var(--teal);background:var(--mint);box-shadow:inset 0 0 0 1.5px var(--teal);color:var(--deep)}
+.role small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.formbox .go{width:100%;margin-top:20px;padding:16px;font-size:17px}
+.fine{color:var(--muted);font-size:13.5px;margin:14px 0 0}
+
+.linkb{background:none;color:var(--teal);padding:4px 2px;font-size:14.5px;font-weight:600;border-radius:6px}.linkb:hover{background:none;text-decoration:underline}
+.or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13.5px;margin:18px 0 12px}.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+.gfb{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#3c4043;border:1.5px solid #dadce0;border-radius:30px;padding:12px;font-size:15.5px}.gfb:hover{background:#f7f8f8}
+.demo{background:#FFF6DF;border:1px solid var(--amber);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:14px}
+/* ---------- app ---------- */
+body.inapp{background:#EAF5F3}
+header.top{position:sticky;top:0;z-index:20;background:#073B3Af5;backdrop-filter:blur(10px);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 16px;box-shadow:0 4px 18px #0003}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .mark{width:38px;height:38px;border-radius:11px;background:var(--amber);color:var(--deep);display:grid;place-items:center;font:400 22px "DM Serif Display",serif}
+.logo b{font:400 21px/1 "DM Serif Display",serif;display:block}.logo small{opacity:.7;font-size:12px}
+.tnav{display:none;gap:4px;margin-left:12px}
+.tnav button{background:transparent;color:#cfe6e2;padding:9px 12px;font-size:14.5px;border-radius:10px}
+.tnav button:hover{background:#ffffff1a}.tnav button.on{background:#ffffff26;color:#fff}
+.hr{display:flex;align-items:center;gap:8px;margin-left:auto}
+.sosb{background:var(--red);padding:9px 13px;font-size:14px;border-radius:10px}
+.bell{position:relative;background:#ffffff1a;padding:9px 11px;font-size:17px;border-radius:10px}
+.bell i{position:absolute;top:-6px;right:-6px;background:var(--amber);color:var(--deep);font:700 11px/1 "Noto Sans",sans-serif;border-radius:10px;padding:3px 6px}
+.me{position:relative}
+.meb{display:flex;align-items:center;gap:9px;background:transparent;padding:3px 10px 3px 3px;border-radius:30px;border:1.5px solid #ffffff33}
+.av{width:34px;height:34px;border-radius:50%;background:var(--amber);color:var(--deep);display:grid;place-items:center;font-weight:700}
+.mn{display:none;text-align:left;line-height:1.15}.mn b{font-size:14px;display:block}.mn small{font-size:11.5px;opacity:.75;font-weight:400}
+.menu{position:absolute;right:0;top:50px;background:#fff;color:var(--text);border-radius:14px;box-shadow:0 14px 40px #0005;min-width:230px;padding:8px}
+.menu .mi{padding:8px 12px;font-size:13.5px;color:var(--muted)}.menu .mi b{color:var(--text);display:block;font-size:15.5px}
+.menu button{width:100%;background:transparent;color:var(--text);text-align:left;padding:10px 12px;font-weight:500}.menu button:hover{background:var(--mint)}
+.menu button.out{color:var(--red)}
+main{max-width:1080px;margin:0 auto;padding:18px 16px 110px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 8px 24px #073B3A0F}
+.card h2{font-size:24px;margin-bottom:6px}.card h3{font-size:21px;margin-bottom:10px}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.bento>*{grid-column:1/-1;margin:0}
+.stack{display:grid;gap:14px}
+.sec>.card{margin-bottom:14px}
+.empty{color:var(--muted);margin:4px 0}.empty a{color:var(--teal);font-weight:600}
+.welcome{background:linear-gradient(120deg,#073B3A,#0E7C7B);color:#fff;border:0;display:flex;justify-content:space-between;align-items:center;gap:16px;position:relative;overflow:hidden;min-height:150px}
+.welcome>div{position:relative;z-index:1}.welcome h2{font-size:28px}.welcome p{margin:4px 0 0;opacity:.92}
+.chip2{display:inline-block;background:#ffffff26;border-radius:20px;padding:3px 13px;font-size:13px;margin-top:12px}
+.wecg{position:absolute;left:0;right:0;bottom:0;width:100%;height:46px;opacity:.3}
+.wecg path{fill:none;stroke:var(--amber);stroke-width:2.5;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 3s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.ring{flex:none;width:98px;height:98px;border-radius:50%;background:conic-gradient(var(--amber) calc(var(--p)*1%),#ffffff2e 0);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;transition:background .6s}
+.ring:before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--deep)}
+.ring b,.ring small{position:relative;line-height:1.1}.ring b{font:400 25px "DM Serif Display",serif}.ring small{font-size:11px;opacity:.85}
+.mini{display:flex;align-items:center;gap:14px}
+.mini .ic{width:48px;height:48px;border-radius:14px;background:var(--mint);display:grid;place-items:center;font-size:24px;flex:none}
+.mini b{font:400 25px/1.1 "DM Serif Display",serif;display:block;color:var(--deep)}.mini small{color:var(--muted)}
+.tl{margin:6px 0 0 4px}
+.tr{display:flex;gap:14px;padding-bottom:18px;position:relative}
+.tr:before{content:"";position:absolute;left:11px;top:26px;bottom:0;width:2px;background:var(--line)}.tr:last-child:before{display:none}.tr:last-child{padding-bottom:0}
+.dot{width:24px;height:24px;border-radius:50%;flex:none;background:#fff;border:3px solid var(--line);z-index:1;display:grid;place-items:center;font-size:12px;color:#fff;font-weight:700}
+.d-taken{background:#1E7B4B;border-color:#1E7B4B}.d-missed{background:var(--red);border-color:var(--red)}
+.d-due{background:var(--amber);border-color:var(--amber);animation:beat 1.4s infinite}
+@keyframes beat{50%{box-shadow:0 0 0 8px #F2B53C44}}
+.tb b{font-size:17px}.tm{color:var(--muted);margin-left:8px;font-size:14px}
+.tag{font-weight:600;font-size:14px}.t-taken{color:#1E7B4B}.t-missed{color:var(--red)}.t-due{color:#9A6A00}.t-upcoming{color:var(--muted)}
+.sm{padding:8px 13px;font-size:14px;border-radius:10px;margin-left:8px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tile{background:#fff;color:var(--deep);border:1px solid var(--line);border-radius:18px;padding:18px 14px;text-align:left;display:flex;flex-direction:column;gap:3px;font-size:17px;line-height:1.25;box-shadow:0 8px 22px #073B3A14;transition:transform .15s,box-shadow .15s}
+.tile:hover{background:#fff;transform:translateY(-3px);box-shadow:0 12px 26px #073B3A24}
+.tile span{font-size:36px;line-height:1;margin-bottom:8px}.tile small{font-weight:400;color:var(--muted);font-size:13px}
+.tile.red{background:var(--red);border-color:var(--red);color:#fff}.tile.red:hover{background:#B9352F}.tile.red small{color:#FFE3E1}
+.vrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.vrow:first-child{border-top:0}
+.vrow .vn{flex:1;line-height:1.25}.vrow small{color:var(--muted);display:block}.vrow b{font-size:17px}
+.vrow svg{width:80px;height:26px}.vrow polyline{fill:none;stroke:var(--teal);stroke-width:2}
+.pill{border-radius:20px;padding:2px 9px;font-size:12px;font-weight:600}.p-ok{background:#DDF3E6;color:#1E7B4B}.p-bad{background:#FBE1DF;color:var(--red)}
+.vf{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin-top:10px}.vf select{grid-column:1/-1}.vf input,.vf select{padding:10px}
+.fine{color:var(--muted);font-size:13px;margin:8px 0 0}
+.pxr{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.pxr:first-child{border-top:0}
+.pxr .ic{font-size:26px}.pxr div{flex:1;line-height:1.3}.pxr small{color:var(--muted)}
+.tip{border-left:6px solid var(--amber)}.tip p{margin:0 0 10px}
+.drop{border:2px dashed var(--teal);background:var(--mint2);border-radius:14px;padding:18px}
+.go2{width:100%;margin-top:14px;padding:16px;font-size:17px}
+.pad{border:1px solid var(--line);border-top:6px solid var(--teal);background:#fff;border-radius:6px 6px 16px 16px;padding:20px 18px;margin-bottom:14px;background-image:repeating-linear-gradient(transparent 0 33px,#E8F1EF 33px 34px)}
+.pad .rx{font:400 54px/1 "DM Serif Display",serif;color:var(--teal);float:left;margin:-4px 14px 4px 0}
+.pad h2{font-size:24px}.pad .sum{background:#ffffffd9;padding:6px 0}
+.actions{display:flex;gap:10px;margin:12px 0}.actions button{flex:1}
+.med{background:#fff;border:1px solid var(--line);border-left:5px solid var(--amber);border-radius:12px;padding:12px 14px;margin-top:10px}
+.med b{font-size:18px}.chip{display:inline-block;background:var(--mint);color:var(--deep);border-radius:20px;padding:3px 11px;margin:6px 6px 0 0;font-size:13.5px;font-weight:600}
+.warn{background:#FFF6DF;border:1px solid var(--amber);border-radius:12px;padding:11px 13px;margin-top:10px;font-size:14.5px}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.cat{background:#fff;color:var(--teal);border:1.5px solid var(--line);padding:9px 16px;border-radius:20px;font-size:14.5px}
+.cat.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.libg{display:grid;gap:12px}.li p{margin:8px 0 10px;font-size:17px}
+.calls{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:14px}
+.call{display:block;text-decoration:none;text-align:center;background:var(--red);color:#fff;border-radius:16px;padding:16px 8px;font-weight:600}
+.call b{display:block;font:400 34px/1.1 "DM Serif Display",serif}.call.alt2{background:var(--deep)}
+.fa{background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin-bottom:10px}
+.fa summary{cursor:pointer;font-weight:600;padding:12px 0;font-size:17px}.fa p{margin:0 0 12px}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+.stat div{background:var(--mint);border-radius:14px;padding:14px 8px;text-align:center;font-size:13px;color:var(--muted)}
+.stat b{display:block;font:400 32px "DM Serif Display",serif;color:var(--deep)}
+nav.bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:15}
+nav.bar button{flex:1;max-width:130px;background:transparent;color:var(--muted);font-size:12px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:12px}
+nav.bar button span{font-size:21px}nav.bar button.on{color:var(--deep);background:var(--mint)}
+#toast{position:fixed;bottom:84px;left:16px;right:16px;max-width:560px;margin:auto;background:var(--deep);color:#fff;padding:13px 16px;border-radius:12px;z-index:30;border-left:5px solid var(--amber)}
+@media (min-width:900px){.tnav{display:flex}.mn{display:block}nav.bar{display:none}main{padding-bottom:40px}
+ .c8{grid-column:span 8}.c4{grid-column:span 4}.c6{grid-column:span 6}.tiles{grid-template-columns:repeat(4,1fr)}.libg{grid-template-columns:1fr 1fr}.calls{grid-template-columns:repeat(4,1fr)}#toast{bottom:24px}}
+@media (max-width:420px){.logo small{display:none}.welcome h2{font-size:23px}.ring{width:84px;height:84px}}
+@media (prefers-reduced-motion:reduce){.wecg path{animation:none;stroke-dashoffset:0}.d-due,.tile{animation:none;transition:none}}
+</style></head><body>
+<div class="bg" id="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<svg class="ecgbg" viewBox="0 0 1600 90" preserveAspectRatio="none"><defs><path id="p" d="M0 50H120L132 46L142 50H192L202 42L210 50H270L282 10L300 86L314 50H394L406 46L418 50H478L492 16L506 76L516 50H640L650 44L660 50H800"/></defs><use href="#p"/><use href="#p" x="800"/></svg></div>
+<div class="veil"></div>
+
+<section id="auth">
+  <div class="left">
+    <div class="hero"><div class="mark">Rx</div><h1>VaidyaVani</h1><small>वैद्य वाणी</small>
+    <p>Understand your medicine in your own language.</p></div>
+    <div class="docbox"><div id="docart"><svg viewBox="0 0 400 480" role="img" aria-label="Illustration of a smiling woman doctor in a white coat with a stethoscope">
+<defs><linearGradient id="coat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#E3EFEC"/></linearGradient>
+<linearGradient id="cardbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff2e"/><stop offset="1" stop-color="#ffffff0d"/></linearGradient>
+<clipPath id="cut"><rect width="400" height="480" rx="40"/></clipPath></defs>
+<g clip-path="url(#cut)"><rect width="400" height="480" fill="url(#cardbg)"/><circle cx="200" cy="215" r="150" fill="#ffffff22"/>
+<path d="M120 172C110 92 158 50 205 50C252 50 294 92 282 172C286 218 278 252 264 266L136 266C122 252 116 218 120 172Z" fill="#2B1B17"/>
+<rect x="176" y="198" width="48" height="76" rx="20" fill="#E0AC84"/>
+<path d="M36 480C36 382 78 306 150 276L200 318L250 276C322 306 364 382 364 480Z" fill="url(#coat)" stroke="#CFE0DC" stroke-width="2"/>
+<path d="M150 276L200 354L250 276Z" fill="#0E7C7B"/><path d="M168 268L200 324L232 268Z" fill="#E0AC84"/>
+<path d="M150 276L200 354L174 376L112 306Z" fill="#F5F9F8" stroke="#CFE0DC" stroke-width="2"/><path d="M250 276L200 354L226 376L288 306Z" fill="#F5F9F8" stroke="#CFE0DC" stroke-width="2"/>
+<path d="M200 354V480" stroke="#D8E6E3" stroke-width="2"/>
+<circle cx="143" cy="178" r="10" fill="#E4B089"/><circle cx="257" cy="178" r="10" fill="#E4B089"/>
+<ellipse cx="200" cy="168" rx="57" ry="67" fill="#F0C29D"/>
+<path d="M141 170C134 104 168 82 204 84C246 86 268 116 259 170C253 132 232 113 204 113C175 113 149 134 141 170Z" fill="#2B1B17"/>
+<ellipse cx="180" cy="173" rx="9" ry="6.5" fill="#fff"/><ellipse cx="220" cy="173" rx="9" ry="6.5" fill="#fff"/>
+<circle cx="180" cy="173" r="4.6" fill="#3B2A22"/><circle cx="220" cy="173" r="4.6" fill="#3B2A22"/><circle cx="181.6" cy="171.4" r="1.4" fill="#fff"/><circle cx="221.6" cy="171.4" r="1.4" fill="#fff"/>
+<path d="M166 157Q180 149 193 156M207 156Q220 149 234 157" stroke="#2B1B17" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+<path d="M200 178Q195 192 203 194" stroke="#C98D66" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M181 206Q200 226 219 206Q200 213 181 206Z" fill="#C9514C"/>
+<circle cx="168" cy="196" r="9" fill="#F2998A" opacity=".35"/><circle cx="232" cy="196" r="9" fill="#F2998A" opacity=".35"/>
+<path d="M166 264C138 322 160 390 204 400M234 264C262 322 248 384 204 400M204 400C204 428 238 422 244 444" stroke="#2F4B4A" stroke-width="6" fill="none" stroke-linecap="round"/>
+<circle cx="166" cy="264" r="5" fill="#2F4B4A"/><circle cx="234" cy="264" r="5" fill="#2F4B4A"/><circle cx="204" cy="400" r="6" fill="#2F4B4A"/>
+<circle cx="245" cy="452" r="17" fill="#CBD6D5" stroke="#2F4B4A" stroke-width="5"/><circle cx="245" cy="452" r="7.5" fill="#9FB1B0"/>
+<rect x="84" y="396" width="72" height="46" rx="8" fill="#fff" stroke="#CFE0DB" stroke-width="2"/><circle cx="100" cy="410" r="6" fill="#F2B53C"/>
+<text x="112" y="415" font-family="DM Serif Display,serif" font-size="16" fill="#073B3A">Dr.</text><text x="94" y="434" font-family="Noto Sans,sans-serif" font-size="9" font-weight="600" fill="#0E7C7B">VaidyaVani</text>
+<rect x="290" y="404" width="54" height="46" rx="7" fill="#F8FBFA" stroke="#CFE0DB" stroke-width="2"/><rect x="302" y="392" width="5" height="24" rx="2" fill="#0E7C7B"/><rect x="313" y="396" width="5" height="20" rx="2" fill="#F2B53C"/></g>
+<rect x="1" y="1" width="398" height="478" rx="39" fill="none" stroke="#ffffff40" stroke-width="2"/></svg></div>
+      <span class="bub bub1">💊 Understand your medicine</span><span class="bub bub2">🔊 Hindi, Tamil, Telugu and more</span><span class="bub bub3">⏰ Never miss a dose</span></div>
+    <div class="langs"><span>हिन्दी</span><span>தமிழ்</span><span>తెలుగు</span><span>বাংলা</span><span>मराठी</span><span>English</span></div>
+  </div>
+  <div class="formbox">
+    <div class="seg"><button class="on" id="sLogin" onclick="mode('login')">Log in</button><button id="sReg" onclick="mode('reg')">Create account</button></div>
+
+    <div id="fLogin">
+      <h2 style="margin-top:18px">Welcome back</h2>
+      <label for="lp">Email or phone number</label><input id="lp" autocomplete="username" placeholder="name@gmail.com or phone number">
+      <label for="lw">Password</label><input id="lw" type="password" autocomplete="current-password">
+      <div style="text-align:right;margin-top:6px"><button class="linkb" onclick="mode('forgot')">Forgot password?</button></div>
+      <button class="go" onclick="login()">Log in</button>
+    </div>
+
+    <div id="fReg" class="hide">
+      <h2 style="margin-top:18px">Create your account</h2>
+      <label>I am a</label>
+      <div class="roles" id="roles">
+        <button type="button" class="role on" data-r="patient"><span class="ic">🧑‍🦱</span>Patient<small>मरीज़</small></button>
+        <button type="button" class="role" data-r="doctor"><span class="ic">🩺</span>Doctor<small>डॉक्टर</small></button>
+        <button type="button" class="role" data-r="worker"><span class="ic">⚕️</span>Health worker<small>स्वास्थ्यकर्मी</small></button>
+      </div>
+      <label for="rn">Full name</label><input id="rn" autocomplete="name">
+      <label for="rp">Phone number</label><input id="rp" inputmode="numeric" autocomplete="tel">
+      <label for="rw">Password</label><input id="rw" type="password" autocomplete="new-password">
+      <label for="rl">Language you understand best</label>
+      <select id="rl"><option value="Hindi|hi-IN">हिन्दी (Hindi, also for Bhojpuri)</option><option value="Tamil|ta-IN">தமிழ் (Tamil)</option>
+        <option value="Telugu|te-IN">తెలుగు (Telugu)</option><option value="Bengali|bn-IN">বাংলা (Bengali)</option>
+        <option value="Marathi|mr-IN">मराठी (Marathi)</option><option value="English|en-IN">English</option></select>
+      <div id="cg"><label for="rc">Caregiver phone (alerted if you miss a dose)</label><input id="rc" inputmode="numeric"></div>
+      <button class="go" onclick="register()">Create account</button>
+    </div>
+    <div id="fForgot" class="hide">
+      <h2 style="margin-top:18px">Reset your password</h2>
+      <p class="fine" style="margin-top:4px">Enter your email or phone number. We will send a 6-digit code.</p>
+      <label for="fph">Email or phone number</label><input id="fph" autocomplete="username">
+      <div id="fp2" class="hide"><div id="demo" class="demo hide"></div>
+        <label for="fpo">6-digit code</label><input id="fpo" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+        <label for="fpn">New password</label><input id="fpn" type="password" autocomplete="new-password"></div>
+      <button class="go" id="fpb" onclick="forgotStep()">Send code</button>
+      <div style="text-align:center;margin-top:12px"><button class="linkb" onclick="mode('login')">Back to log in</button></div>
+    </div>
+    <div id="gArea"><div class="or"><span>or</span></div><div id="gbtn" style="display:flex;justify-content:center"></div>
+      <button class="gfb" id="gfb" onclick="toast('Google sign-in is not set up yet. Add your Google Client ID in auth_extra.py.')"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg> Continue with Google</button></div>
+    <p class="fine">VaidyaVani explains prescriptions. It does not replace your doctor.</p>
+  </div>
+</section>
+<div id="app" class="hide">
+  <header class="top">
+    <div class="logo"><div class="mark">Rx</div><div><b>VaidyaVani</b><small>वैद्य वाणी</small></div></div>
+    <nav class="tnav" id="tnav"></nav>
+    <div class="hr">
+      <button class="sosb" onclick="go('t6')" title="Emergency help">🚑 108</button>
+      <button class="bell" onclick="go('t2')" title="Reminders">🔔<i id="bc" class="hide">0</i></button>
+      <div class="me"><button class="meb" id="meb"><span class="av" id="av"></span><span class="mn"><b id="uname"></b><small id="ubadge"></small></span></button>
+        <div class="menu hide" id="menu"><div class="mi"><b id="mname"></b><span id="mrole"></span></div>
+          <button id="mov" class="hide" onclick="go('t4')">📊 Programme overview</button><button onclick="$('pwm').classList.remove('hide');$('npw').focus()">🔑 Set or change password</button><button class="out" onclick="logout()">Log out</button></div></div>
+    </div>
+  </header>
+  <main>
+    <div id="t0" class="bento sec">
+      <div class="card welcome c8"><div><h2 id="hello"></h2><p id="hsub"></p><span class="chip2" id="hdate"></span></div>
+        <div class="ring" id="ring" style="--p:0"><b id="rpct">0%</b><small>taken today</small></div>
+        <svg class="wecg" viewBox="0 0 800 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40H140l12-4 12 4h60l10-8 8 8h80l12-36 18 62 14-26h90l12-4 12 4h70l14-30 14 50 10-20h120"/></svg></div>
+      <div class="stack c4"><div class="card mini"><div class="ic">⏰</div><div><small>Next dose</small><b id="nextv">—</b></div></div>
+        <div class="card mini"><div class="ic">📄</div><div><small>Prescriptions saved</small><b id="pxn">0</b></div></div></div>
+      <div class="card c8"><h3>Today's schedule</h3><div id="tl"></div></div>
+      <div class="card c4"><h3>My health readings</h3><div id="vit"></div>
+        <div class="vf"><select id="vt" onchange="vsel()"><option value="bp">Blood pressure</option><option value="sugar">Blood sugar</option><option value="wt">Weight</option></select>
+          <input id="va" inputmode="decimal" placeholder="Top (systolic)"><input id="vb" inputmode="decimal" placeholder="Bottom (diastolic)"><button class="sm" style="margin:0" onclick="addV()">Save</button></div>
+        <p class="fine">Saved on this device. General ranges only; ask your doctor what is right for you.</p></div>
+      <div class="tiles c12">
+        <button class="tile" onclick="go('t1')"><span>📷</span>Scan prescription<small>Upload and understand</small></button>
+        <button class="tile" onclick="go('t3')"><span>🎤</span>Ask by voice<small>In your language</small></button>
+        <button class="tile" onclick="go('t5')"><span>📚</span>Health library<small>Mother, child, elders</small></button>
+        <button class="tile red" onclick="go('t6')"><span>🚑</span>Emergency<small>108 and first aid</small></button></div>
+      <div class="card c6"><h3>Recent prescriptions</h3><div id="px"></div></div>
+      <div class="card tip c6"><h3>Health tip for today</h3><p id="tip"></p><button class="alt" onclick="speak(tipT,tipL)">🔊 Listen</button></div>
+    </div>
+
+    <div id="t1" class="sec hide">
+      <div class="card"><h2>Upload a prescription</h2><p style="margin:0 0 10px;color:var(--muted)">Take a clear photo in good light, or choose one from your gallery.</p>
+        <div class="drop"><input type="file" id="file" accept="image/*"></div>
+        <button class="go2" id="goBtn" onclick="upload()">Explain this prescription</button></div>
+      <div id="result"></div>
+    </div>
+    <div id="t2" class="sec hide"><div class="card"><h2>Today's medicines</h2><div id="rems"></div><div id="alerts" class="warn hide"></div></div></div>
+    <div id="t3" class="sec hide"><div class="card"><h2>Ask a health question</h2>
+      <input id="q" placeholder="Type, or tap Speak"><div class="actions"><button class="alt" onclick="listen()">🎤 Speak</button><button onclick="ask()">Ask</button></div><div id="ans"></div></div></div>
+    <div id="t4" class="sec hide"><div class="card"><h2>Programme overview</h2><div id="stats"></div></div></div>
+    <div id="t5" class="sec hide"><h2 style="font-size:28px;margin-bottom:12px">Health library</h2><div class="cats" id="cats"></div><div class="libg" id="lib"></div></div>
+    <div id="t6" class="sec hide"><h2 style="font-size:28px;margin-bottom:12px">Emergency help</h2>
+      <div class="calls"><a class="call" href="tel:108">Ambulance<b>108</b></a><a class="call" href="tel:112">All emergencies<b>112</b></a>
+        <a class="call alt2" href="tel:102">Mother and baby<b>102</b></a><a class="call alt2" href="tel:1098">Childline<b>1098</b></a></div>
+      <a class="call alt2" style="margin-bottom:14px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/hospital+near+me">📍 Find the nearest hospital on the map</a>
+      <h3 style="font-size:22px;margin-bottom:8px">First aid</h3><div id="fa"></div>
+      <div class="warn">First aid is only for the first few minutes. Call 108 or go to a hospital for anything serious.</div></div>
+  </main>
+  <nav class="bar" id="bnav"></nav>
+</div>
+<div id="pwm" class="hide" style="position:fixed;inset:0;background:#0008;z-index:40;display:grid;place-items:center;padding:16px"><div class="card" style="width:100%;max-width:380px"><h3>Set a password</h3>
+  <p class="fine" style="margin:0 0 8px">Use it to log in with your email or phone, even without Google.</p>
+  <input id="npw" type="password" placeholder="At least 6 characters" autocomplete="new-password">
+  <div class="actions"><button class="alt" onclick="$('pwm').classList.add('hide')">Cancel</button><button onclick="setPw()">Save</button></div></div></div>
+<div id="toast" class="hide" role="status"></div>
+<script>
+const $=id=>document.getElementById(id);
+let S=JSON.parse(localStorage.getItem("vv")||"null"),role="patient",UID=0,lastSummary="",lastAnswer="",tipT="",tipL="en-IN",cat="All",notified=new Set();
+const hdr=()=>({Authorization:"Bearer "+S.token});
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const RN={patient:"Patient",doctor:"Doctor",worker:"Health worker",admin:"Admin"};
+const NAV=[["t0","🏠","Home"],["t1","📄","Prescription"],["t2","⏰","Reminders"],["t3","💬","Ask"],["t5","📚","Learn"],["t6","🚑","Emergency"],["t4","📊","Overview"]];
+const LBL={taken:"✔ Taken",missed:"Missed",due:"Take now",upcoming:"Later today"};
+function toast(m){const t=$("toast");t.textContent=m;t.classList.remove("hide");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.add("hide"),4500)}
+async function api(url,opt={}){const r=await fetch(url,opt);const d=await r.json().catch(()=>({}));
+  if(!r.ok){toast(d.detail||"Something went wrong. Please try again.");throw d} return d}
+
+/* ---- auth ---- */
+function mode(m){["Login","Reg","Forgot"].forEach(k=>$("f"+k).classList.toggle("hide",k.toLowerCase()!==m));
+  $("gArea").classList.toggle("hide",m==="forgot");$("sLogin").classList.toggle("on",m==="login");$("sReg").classList.toggle("on",m==="reg");
+  if(m==="forgot"){$("fp2").classList.add("hide");$("demo").classList.add("hide");$("fpb").textContent="Send code";$("fph").value=$("lp").value}}
+async function forgotStep(){
+  if($("fp2").classList.contains("hide")){
+    const d=await api("/api/forgot",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({identifier:$("fph").value.trim()})});
+    $("fp2").classList.remove("hide");$("fpb").textContent="Reset password";
+    if(d.demo_otp){$("demo").innerHTML="Demo mode: your code is <b>"+d.demo_otp+"</b>. In the real app it arrives by SMS.";$("demo").classList.remove("hide")}
+    toast("Code sent. Enter it below.")}
+  else{await api("/api/reset",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({identifier:$("fph").value.trim(),otp:$("fpo").value,new_password:$("fpn").value})});
+    $("lp").value=$("fph").value;$("lw").value="";$("fpo").value="";$("fpn").value="";mode("login");toast("Password changed. Please log in.")}}
+async function onGoogle(resp){const reg=!$("fReg").classList.contains("hide");let language="Hindi",lang_code="hi-IN";
+  if(reg){[language,lang_code]=$("rl").value.split("|")}
+  S=await api("/api/google",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({credential:resp.credential,role:reg?role:"patient",language,lang_code})});
+  localStorage.setItem("vv",JSON.stringify(S));show();toast("Tip: set a password from your profile menu to log in with your email too.")}
+if(!S)fetch("/api/config").then(r=>r.json()).then(c=>{if(!c.google_client_id)return;
+  const sc=document.createElement("script");sc.src="https://accounts.google.com/gsi/client";sc.async=true;
+  sc.onload=()=>{google.accounts.id.initialize({client_id:c.google_client_id,callback:onGoogle});
+    google.accounts.id.renderButton($("gbtn"),{theme:"outline",size:"large",shape:"pill",text:"continue_with",width:Math.min(360,Math.max(220,$("gArea").clientWidth))});$("gfb").classList.add("hide")};
+  document.head.appendChild(sc)}).catch(()=>{});
+document.querySelectorAll(".role").forEach(b=>b.onclick=()=>{role=b.dataset.r;document.querySelectorAll(".role").forEach(x=>x.classList.toggle("on",x===b));$("cg").classList.toggle("hide",role!=="patient")});
+async function register(){const [language,lang_code]=$("rl").value.split("|");
+  await api("/api/register",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:$("rn").value,phone:$("rp").value,password:$("rw").value,language,lang_code,caregiver:$("rc").value,role})});
+  $("lp").value=$("rp").value;mode("login");toast("Account created. Please log in.")}
+async function login(){S=await api("/api/signin",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({identifier:$("lp").value.trim(),password:$("lw").value})});localStorage.setItem("vv",JSON.stringify(S));show()}
+function logout(){localStorage.removeItem("vv");location.reload()}
+
+/* ---- shell ---- */
+function show(){if(!S)return;
+  try{UID=JSON.parse(atob(S.token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).uid}catch(e){UID=0}
+  $("auth").classList.add("hide");document.body.classList.add("inapp");$("app").classList.remove("hide");
+  const nm=(S.role==="doctor"?"Dr. ":"")+S.name;
+  $("av").textContent=(S.name.trim()[0]||"U").toUpperCase();$("uname").textContent=nm;$("ubadge").textContent=RN[S.role]||S.role;
+  $("mname").textContent=nm;$("mrole").textContent=(RN[S.role]||S.role)+" · 🌐 "+S.language;
+  buildNav();setHome();vsel();renderV();renderPx();renderLib();renderFA();loadRems();setInterval(loadRems,30000)}
+function buildNav(){const staff=S.role!=="patient",items=NAV.filter(n=>n[0]!=="t4"||staff);
+  $("tnav").innerHTML=items.map(n=>`<button data-t="${n[0]}">${n[1]} ${n[2]}</button>`).join("");
+  $("bnav").innerHTML=items.filter(n=>["t0","t1","t2","t3","t5"].includes(n[0])).map(n=>`<button data-t="${n[0]}"><span>${n[1]}</span>${n[2]}</button>`).join("");
+  document.querySelectorAll("#tnav button,#bnav button").forEach(b=>b.onclick=()=>go(b.dataset.t));
+  if(staff)$("mov").classList.remove("hide");go("t0")}
+function go(t){document.querySelectorAll("#tnav button,#bnav button").forEach(x=>x.classList.toggle("on",x.dataset.t===t));
+  ["t0","t1","t2","t3","t4","t5","t6"].forEach(id=>$(id).classList.toggle("hide",id!==t));
+  $("menu").classList.add("hide");scrollTo(0,0);if(t==="t0"||t==="t2")loadRems();if(t==="t4")loadStats()}
+$("meb").onclick=e=>{e.stopPropagation();$("menu").classList.toggle("hide")};document.addEventListener("click",()=>$("menu").classList.add("hide"));
+
+/* ---- home ---- */
+const TIPS=[["Wash hands with soap for 20 seconds before eating and after using the toilet.","खाने से पहले और शौच के बाद साबुन से 20 सेकंड तक हाथ धोएं।"],
+["Drink clean, boiled or filtered water to stay safe from stomach infections.","पेट के संक्रमण से बचने के लिए साफ, उबला या छना हुआ पानी पिएं।"],
+["Finish the full course of antibiotics, even if you feel better.","बेहतर महसूस होने पर भी एंटीबायोटिक का पूरा कोर्स पूरा करें।"],
+["Pregnant women should attend every check-up and take iron and folic acid as advised.","गर्भवती महिलाएं सभी जांच करवाएं और सलाह अनुसार आयरन व फोलिक एसिड लें।"],
+["Keep medicines away from children, in a cool and dry place.","दवाइयां बच्चों की पहुंच से दूर, ठंडी और सूखी जगह पर रखें।"],
+["For chest pain, heavy bleeding or trouble breathing, call 108 at once.","सीने में दर्द, ज्यादा खून बहने या सांस की तकलीफ में तुरंत 108 पर कॉल करें।"]];
+function setHome(){const hi=S.language==="Hindi",t=TIPS[Math.floor(Date.now()/864e5)%TIPS.length],h=new Date().getHours();
+  tipT=hi?t[1]:t[0];tipL=hi?"hi-IN":"en-IN";$("tip").textContent=tipT;
+  $("hello").textContent=(h<12?"Good morning, ":h<17?"Good afternoon, ":"Good evening, ")+(S.role==="doctor"?"Dr. ":"")+S.name;
+  $("hdate").textContent=new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"})}
+function rowsHTML(rs){return rs.length?`<div class="tl">`+rs.map(r=>`<div class="tr"><span class="dot d-${r.status}">${r.status==="taken"?"✓":""}</span><div class="tb"><b>${esc(r.medicine)}</b><span class="tm">${esc(r.time)}</span><br><span class="tag t-${r.status}">${LBL[r.status]}</span>${r.status==="due"||r.status==="missed"?`<button class="sm" onclick="took(${r.id})">I took it</button>`:""}</div></div>`).join("")+`</div>`
+  :`<p class="empty">No medicines scheduled yet. <a href="#" onclick="go('t1');return false">Upload a prescription</a> to create your schedule.</p>`}
+function homeSum(rs){const n=rs.length,k=rs.filter(r=>r.status==="taken").length,p=n?Math.round(100*k/n):0;
+  $("ring").style.setProperty("--p",p);$("rpct").textContent=p+"%";
+  const due=rs.find(r=>r.status==="due"),nx=rs.find(r=>r.status==="upcoming"),miss=rs.filter(r=>r.status==="missed").length;
+  $("hsub").textContent=!n?"Upload a prescription to build your medicine schedule.":k===n?"All of today's medicines are done. Well done!":`${n-k} of ${n} doses still to go today.`;
+  $("nextv").textContent=due?"Now":nx?nx.time:n?"Done":"—";
+  const bc=(rs.filter(r=>r.status==="due").length)+miss;$("bc").textContent=bc;$("bc").classList.toggle("hide",!bc);
+  $("tl").innerHTML=rowsHTML(rs);$("rems").innerHTML=rowsHTML(rs)}
+
+/* ---- readings (saved in this browser) ---- */
+const VT={bp:["Blood pressure","mmHg","🩸"],sugar:["Blood sugar","mg/dL","🍬"],wt:["Weight","kg","⚖️"]};
+const vk=()=>"vv_v_"+UID,getV=()=>JSON.parse(localStorage.getItem(vk())||"[]");
+function vsel(){const bp=$("vt").value==="bp";$("vb").classList.toggle("hide",!bp);$("va").placeholder=bp?"Top (systolic)":VT[$("vt").value][1]}
+function addV(){const t=$("vt").value,a=$("va").value.trim(),b=$("vb").value.trim();if(!a||(t==="bp"&&!b))return toast("Please enter the reading first.");
+  const v=getV();v.push({t,a:+a,b:+b||0,d:Date.now()});localStorage.setItem(vk(),JSON.stringify(v.slice(-60)));$("va").value="";$("vb").value="";renderV();toast("Reading saved.")}
+function vst(t,r){if(t==="bp")return r.a>=140||r.b>=90?["High","bad"]:r.a<90||r.b<60?["Low","bad"]:["Normal","ok"];
+  if(t==="sugar")return r.a>180?["High","bad"]:r.a<70?["Low","bad"]:["In range","ok"];return null}
+function spark(v){if(v.length<2)return "";const mx=Math.max(...v),mn=Math.min(...v),w=80,h=26;
+  return `<svg viewBox="0 0 ${w} ${h}"><polyline points="${v.map((x,i)=>`${(i/(v.length-1)*(w-4)+2).toFixed(1)},${(h-3-(mx===mn?.5:(x-mn)/(mx-mn))*(h-6)).toFixed(1)}`).join(" ")}"/></svg>`}
+function renderV(){const all=getV();let h="";
+  for(const t in VT){const l=all.filter(x=>x.t===t);if(!l.length)continue;const r=l[l.length-1],s=vst(t,r);
+    h+=`<div class="vrow"><span style="font-size:22px">${VT[t][2]}</span><div class="vn">${VT[t][0]}<small>${new Date(r.d).toLocaleDateString("en-IN",{day:"numeric",month:"short"})}</small></div>${spark(l.slice(-8).map(x=>x.a))}<div style="text-align:right"><b>${t==="bp"?r.a+"/"+r.b:r.a}</b> <small>${VT[t][1]}</small>${s?`<br><span class="pill p-${s[1]}">${s[0]}</span>`:""}</div></div>`}
+  $("vit").innerHTML=h||`<p class="empty">No readings yet. Add your first one below.</p>`}
+
+/* ---- prescriptions (history kept in this browser) ---- */
+const pk=()=>"vv_p_"+UID,getP=()=>JSON.parse(localStorage.getItem(pk())||"[]");
+function savePx(d){const l=getP();l.unshift({...d,at:Date.now()});localStorage.setItem(pk(),JSON.stringify(l.slice(0,10)));renderPx()}
+function renderPx(){const l=getP();$("pxn").textContent=l.length;
+  $("px").innerHTML=l.length?l.slice(0,4).map((p,i)=>`<div class="pxr"><span class="ic">📄</span><div><b>${esc(p.diagnosis||"Prescription")}</b><br><small>${new Date(p.at).toLocaleDateString("en-IN",{day:"numeric",month:"short"})} · ${(p.medicines||[]).length} medicines</small></div><button class="sm alt" onclick="viewPx(${i})">View</button></div>`).join("")
+  :`<p class="empty">Nothing here yet. Your explained prescriptions will appear here.</p>`}
+function viewPx(i){render(getP()[i]);go("t1")}
+async function upload(){const f=$("file").files[0];if(!f)return toast("Please choose a prescription photo first.");
+  const b=$("goBtn");b.disabled=true;b.textContent="Reading your prescription…";const fd=new FormData();fd.append("file",f);
+  try{const d=await api("/api/prescriptions",{method:"POST",headers:hdr(),body:fd});render(d);if(d.readable!==false&&d.confidence!=="low")savePx(d);loadRems()}
+  finally{b.disabled=false;b.textContent="Explain this prescription"}}
+function render(d){lastSummary=d.summary||"";
+  if(d.readable===false||d.confidence==="low"){$("result").innerHTML=`<div class="warn"><b>We could not read this clearly.</b> Please take a sharper photo in good light, or show it to your health worker.</div>`;return}
+  $("result").innerHTML=`<div class="pad"><div class="rx">Rx</div><h2>${esc(d.diagnosis||"Your prescription")}</h2><div class="sum"><p>${esc(d.summary)}</p></div>
+   <div class="actions"><button onclick="speak(lastSummary)">🔊 Listen</button><button class="alt" onclick="speechSynthesis.cancel()">Stop</button></div>
+   ${(d.medicines||[]).map(m=>`<div class="med"><b>💊 ${esc(m.name)}</b> <span style="color:var(--muted)">${esc(m.dose)}</span><br>${esc(m.simple_explanation)}<br>${(m.times||[]).map(t=>`<span class="chip">⏰ ${esc(t)}</span>`).join("")}<span class="chip">${esc(m.days)} days</span><span class="chip">${esc(m.with_food)} food</span></div>`).join("")}
+   ${d.extra_instructions?`<p>${esc(d.extra_instructions)}</p>`:""}${(d.warnings||[]).map(w=>`<div class="warn">⚠ ${esc(w)}</div>`).join("")}
+   <div class="warn">AI can make mistakes. Please confirm every medicine with your doctor.${d.confidence==="medium"?" Some parts were hard to read.":""}</div></div>`;
+  speak(lastSummary)}
+
+/* ---- voice + ask ---- */
+function speak(t,l){if(!t)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=l||S.lang_code;u.rate=.9;speechSynthesis.speak(u)}
+function listen(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return toast("Voice input works in Chrome.");
+  const r=new R();r.lang=S.lang_code;r.onresult=e=>{$("q").value=e.results[0][0].transcript;ask()};r.start();toast("Listening…")}
+async function ask(){const q=$("q").value.trim();if(!q)return toast("Type or speak your question first.");$("ans").textContent="Thinking…";
+  const d=await api("/api/ask",{method:"POST",headers:{...hdr(),"Content-Type":"application/json"},body:JSON.stringify({question:q})});
+  lastAnswer=d.answer;$("ans").innerHTML=`<div class="warn" style="background:var(--mint);border-color:var(--line)">${esc(d.answer)}</div><div class="actions"><button class="alt" onclick="speak(lastAnswer)">🔊 Listen again</button></div>`;speak(d.answer)}
+
+/* ---- reminders ---- */
+async function loadRems(){const rs=await api("/api/reminders",{headers:hdr()});homeSum(rs);
+  rs.filter(r=>r.status==="due"&&!notified.has(r.id)).forEach(r=>{notified.add(r.id);toast("Time for "+r.medicine);speak(r.medicine+" lene ka samay ho gaya");
+    if(Notification.permission==="granted")new Notification("VaidyaVani",{body:"Time for "+r.medicine})});
+  const a=await api("/api/alerts",{headers:hdr()});$("alerts").classList.toggle("hide",!a.length);$("alerts").textContent=a.length?"Caregiver alerted about: "+a.join(", "):""}
+async function took(id){await api(`/api/reminders/${id}/taken`,{method:"POST",headers:hdr()});loadRems()}
+async function loadStats(){const d=await api("/api/admin/stats",{headers:hdr()});
+  $("stats").innerHTML=`<div class="stat"><div><b>${d.patients}</b>Patients</div><div><b>${d.prescriptions}</b>Prescriptions explained</div><div><b>${d.adherence_today_pct}%</b>Taken today</div></div>${Object.entries(d.by_language).map(([l,n])=>`<span class="chip">${esc(l)}: ${n}</span>`).join("")||"<p>No prescriptions yet.</p>"}`}
+
+/* ---- health library + first aid ---- */
+const LIB=[["Maternal","Go for at least 4 antenatal check-ups during pregnancy.","गर्भावस्था में कम से कम 4 बार जांच कराएं।"],
+["Maternal","Take iron and folic acid tablets daily as advised, and eat green leafy vegetables.","सलाह अनुसार रोज़ आयरन और फोलिक एसिड की गोली लें और हरी पत्तेदार सब्जियां खाएं।"],
+["Child","Breastfeed only for the first 6 months.","पहले 6 महीने सिर्फ मां का दूध पिलाएं।"],
+["Child","Keep your child's vaccination card safe and never miss a due date.","बच्चे का टीकाकरण कार्ड संभालकर रखें और कोई तारीख न चूकें।"],
+["Child","For loose motions give ORS and clean water. See a doctor if it lasts more than a day.","दस्त में ओआरएस और साफ पानी दें। एक दिन से ज्यादा रहे तो डॉक्टर को दिखाएं।"],
+["Elderly","Take medicines at the same time every day and keep a list of them.","दवा रोज़ एक ही समय पर लें और उनकी सूची साथ रखें।"],
+["Elderly","Walk 20 to 30 minutes daily and get your eyes and blood pressure checked regularly.","रोज़ 20 से 30 मिनट टहलें और आंख व बीपी की जांच नियमित कराएं।"],
+["Prevention","Sleep under a mosquito net to prevent malaria and dengue.","मलेरिया और डेंगू से बचने के लिए मच्छरदानी में सोएं।"],
+["Prevention","Eat less salt and sugar, and stay away from tobacco.","नमक और चीनी कम खाएं और तंबाकू से दूर रहें।"]];
+const FA=[["🔥 Burns","Cool the burn under clean running water for 20 minutes. Do not apply toothpaste, oil or ice. Cover loosely with a clean cloth. Go to hospital if it is large or on the face or hands.","जले हुए हिस्से को 20 मिनट साफ बहते पानी में ठंडा करें। टूथपेस्ट, तेल या बर्फ न लगाएं। साफ कपड़े से ढीला ढकें। जलना बड़ा हो या चेहरे या हाथ पर हो तो अस्पताल जाएं।"],
+["🩸 Heavy bleeding","Press firmly on the wound with a clean cloth and do not lift it to check. Raise the injured limb. Call 108 if bleeding does not stop.","साफ कपड़े से घाव को कसकर दबाएं, बार-बार हटाकर न देखें। घायल अंग को ऊपर उठाएं। खून न रुके तो 108 पर कॉल करें।"],
+["🐍 Snake bite","Keep the person calm and still. Keep the bitten limb steady and remove rings or tight items. Do not cut, suck or tie the bite. Go to a hospital at once or call 108.","व्यक्ति को शांत और स्थिर रखें। काटे हुए अंग को हिलने न दें और अंगूठी या कसी चीजें उतारें। घाव को काटें, चूसें या कसकर बांधें नहीं। तुरंत अस्पताल जाएं या 108 पर कॉल करें।"],
+["⚡ Fits (seizure)","Move hard objects away. Do not put anything in the mouth. Turn the person on their side once the shaking stops. Call 108 if it lasts more than 5 minutes.","आसपास से कठोर चीजें हटाएं। मुंह में कुछ न डालें। झटके रुकने पर व्यक्ति को करवट से लिटाएं। 5 मिनट से ज्यादा चले तो 108 पर कॉल करें।"],
+["😵 Fainting","Lay the person flat and raise the legs. Loosen tight clothes and give fresh air. If they do not wake within a minute, call 108.","व्यक्ति को सीधा लिटाएं और पैर ऊपर उठाएं। कसे कपड़े ढीले करें और हवा आने दें। एक मिनट में होश न आए तो 108 पर कॉल करें।"],
+["🌡️ Child with fever","Dress the child lightly, give plenty of fluids and wipe with a cloth dipped in lukewarm water. See a doctor the same day if the fever lasts over 2 days, or the child is very sleepy, has fits or trouble breathing.","बच्चे को हल्के कपड़े पहनाएं, खूब तरल पदार्थ दें और गुनगुने पानी के कपड़े से पोंछें। बुखार 2 दिन से ज्यादा रहे, बच्चा बहुत सुस्त हो, झटके आएं या सांस में तकलीफ हो तो उसी दिन डॉक्टर को दिखाएं।"]];
+function setCat(c){cat=c;renderLib()}
+function renderLib(){const hi=S.language==="Hindi",cs=["All",...new Set(LIB.map(x=>x[0]))];
+  $("cats").innerHTML=cs.map(c=>`<button class="cat ${c===cat?"on":""}" onclick="setCat('${c}')">${c}</button>`).join("");
+  $("lib").innerHTML=LIB.filter(x=>cat==="All"||x[0]===cat).map(x=>{const t=hi?x[2]:x[1];return `<div class="card li"><span class="chip">${x[0]}</span><p>${esc(t)}</p><button class="alt sm" style="margin:0" data-t="${esc(t)}" data-l="${hi?"hi-IN":"en-IN"}" onclick="speak(this.dataset.t,this.dataset.l)">🔊 Listen</button></div>`}).join("")}
+function renderFA(){const hi=S.language==="Hindi";
+  $("fa").innerHTML=FA.map(x=>{const t=hi?x[2]:x[1];return `<details class="fa"><summary>${x[0]}</summary><p>${esc(t)}</p><button class="alt sm" style="margin:0 0 12px" data-t="${esc(t)}" data-l="${hi?"hi-IN":"en-IN"}" onclick="speak(this.dataset.t,this.dataset.l)">🔊 Listen</button></details>`}).join("")}
+async function setPw(){await api("/api/set-password",{method:"POST",headers:{...hdr(),"Content-Type":"application/json"},body:JSON.stringify({new_password:$("npw").value})});
+  $("npw").value="";$("pwm").classList.add("hide");toast("Password saved. You can now log in with your email or phone.")}
+function sos(){go("t6")}
+
+(function(){const ic=["💊","🩺","✚","❤️","💉","🧬","💊","✚"],bg=$("bg");
+  for(let i=0;i<16;i++){const e=document.createElement("span");e.className="fl";e.textContent=ic[i%ic.length];
+    e.style.cssText=`left:${Math.random()*96}%;font-size:${20+Math.random()*22}px;animation-duration:${16+Math.random()*16}s;animation-delay:-${Math.random()*28}s`;bg.appendChild(e)}})();
+(function(){const im=new Image();im.onload=()=>{im.className="docimg";im.alt="Doctor";$("docart").replaceChildren(im)};im.src="/static/doctor.png"})();
+if("Notification" in window&&Notification.permission==="default")Notification.requestPermission();
+show();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");
+</script>
+</body></html>

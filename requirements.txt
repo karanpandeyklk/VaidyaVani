@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+pyjwt
+httpx
+python-multipart
+pydantic
+python-dotenv
+psycopg2-binary
