@@ -187,6 +187,9 @@ def stats(u: User = Depends(me), s: Session = Depends(db)):
 def index(): return FileResponse("static/index.html")
 @app.get("/sw.js")
 def sw(): return FileResponse("static/sw.js", media_type="application/javascript")
+@app.get("/.well-known/assetlinks.json")
+def assetlinks():
+    return FileResponse("static/assetlinks.json", media_type="application/json")
 app.mount("/static", StaticFiles(directory="static"), name="static")
 from auth_extra import router
 app.include_router(router)
