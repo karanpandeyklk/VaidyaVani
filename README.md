@@ -3,7 +3,6 @@ AI healthcare communication assistant: upload a prescription, get a plain-langua
 language, hear it aloud, ask by voice, and get medicine reminders with caregiver alerts.
 
 ## Run
-    export ANTHROPIC_API_KEY=sk-ant-...
     pip install -r requirements.txt
     uvicorn main:app --reload        # open http://localhost:8000
 or `docker compose up --build`.
