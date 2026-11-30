@@ -1,7 +1,7 @@
 """VaidyaVani - AI healthcare communication assistant (FastAPI backend)."""
 from dotenv import load_dotenv
 load_dotenv(override=True)
-import os, json, base64, hashlib, datetime as dt
+import os, re, json, base64, hashlib, datetime as dt
 import jwt, httpx
 from fastapi import FastAPI, Depends, HTTPException, UploadFile, File, Form, Header
 from fastapi.staticfiles import StaticFiles
@@ -60,6 +60,21 @@ def db():
 
 def hp(p): return hashlib.sha256((p + SECRET).encode()).hexdigest()
 
+# --- Time helpers -----------------------------------------------------------
+# The AI can return values like "any" instead of a clock time. Only real HH:MM
+# values (00:00 to 23:59) become reminders, and they are stored as zero-padded
+# "HH:MM" so sorting by time works.
+TIME_RE = re.compile(r"^\s*([01]?\d|2[0-3])\s*:\s*([0-5]\d)\s*$")
+
+def parse_time(value):
+    """Return (hour, minute) for a valid 'HH:MM' string, otherwise None."""
+    if not isinstance(value, str):
+        return None
+    match = TIME_RE.match(value)
+    if not match:
+        return None
+    return int(match.group(1)), int(match.group(2))
+
 def me(authorization: str = Header(None), s: Session = Depends(db)) -> User:
     try:
         uid = jwt.decode(authorization.split()[1], SECRET, algorithms=["HS256"])["uid"]
@@ -95,7 +110,8 @@ Read this prescription image and reply with ONLY JSON (no markdown):
  "extra_instructions": "<in LANG>", "summary": "<3-4 simple sentences in LANG, spoken style, for a person with low health literacy>",
  "warnings": ["<in LANG>"]}
 Rules: never invent medicines not visible; if unclear set confidence low and readable false;
-convert timings (morning/night/BD/TDS) to 24h times; write all explanations in LANG using simple words."""
+convert timings (morning/night/BD/TDS) to 24h times in HH:MM format (for example "08:00"); every entry in "times"
+must be a clock time, never words like "any" or "as needed"; write all explanations in LANG using simple words."""
 
 def gem(parts, system=None, json_mode=False):
     """parts: list of {"text":..} or {"image": (mime, base64)}"""
@@ -127,8 +143,13 @@ async def upload(file: UploadFile = File(...), u: User = Depends(me), s: Session
     p = Prescription(user_id=u.id, language=u.language, data=json.dumps(data, ensure_ascii=False))
     s.add(p)
     if data.get("readable", True):
-        for m in data.get("medicines", []):
-            for t in m.get("times", []): s.add(Reminder(user_id=u.id, medicine=m["name"], time=t))
+        for m in data.get("medicines") or []:
+            name = m.get("name") or "Medicine"
+            for t in m.get("times") or []:
+                parsed = parse_time(t)
+                if parsed is None:
+                    continue  # skip values like "any" or "as needed"
+                s.add(Reminder(user_id=u.id, medicine=name, time=f"{parsed[0]:02d}:{parsed[1]:02d}"))
     s.commit()
     return {"id": p.id, **data}
 
@@ -149,7 +170,10 @@ def ask(q: Ask, u: User = Depends(me), s: Session = Depends(db)):
 def reminders(u: User = Depends(me), s: Session = Depends(db)):
     now = dt.datetime.now(); today = now.date().isoformat(); out = []
     for r in s.query(Reminder).filter_by(user_id=u.id).order_by(Reminder.time).all():
-        h, m = map(int, r.time.split(":"))
+        parsed = parse_time(r.time)
+        if parsed is None:
+            continue  # old bad rows (for example time = "any") are ignored instead of crashing
+        h, m = parsed
         late = (now - now.replace(hour=h, minute=m, second=0)).total_seconds() / 60
         status = "taken" if r.taken_on == today else "missed" if late > 30 else "due" if late >= 0 else "upcoming"
         if status == "missed" and r.alerted_on != today:  # caregiver alert (SMS hook goes here)

@@ -1,0 +1,123 @@
+/* VaidyaVani UI upgrade. Load AFTER the inline <style> in index.html.
+   Pure overrides: no ids, classes or JavaScript behaviour are changed. */
+:root{--ring:0 0 0 4px rgba(14,124,123,.18);
+  --sh1:0 1px 2px rgba(7,59,58,.06),0 8px 22px rgba(7,59,58,.07);
+  --sh2:0 2px 4px rgba(7,59,58,.08),0 16px 36px rgba(7,59,58,.16);
+  --edge:#D6E8E4}
+body{-webkit-font-smoothing:antialiased;letter-spacing:.005em}
+h1,h2,h3{letter-spacing:-.01em}
+
+/* ---------- inputs ---------- */
+label{font-size:13.5px;color:#2C4C49;margin:16px 0 6px}
+input,select{height:50px;padding:0 15px;border-radius:14px;border:1.5px solid #CFE3DE;background:#FBFEFD;
+  transition:border-color .15s,box-shadow .15s,background .15s}
+input:hover,select:hover{border-color:#9CC9C2}
+input:focus,select:focus{outline:0;border-color:var(--teal);box-shadow:var(--ring);background:#fff}
+input::placeholder{color:#8FA9A5}
+input[type=file]{height:auto;padding:12px;border-style:dashed;background:#fff}
+.vf input,.vf select{height:44px;padding:0 11px}
+.pwwrap{position:relative}.pwwrap input{padding-right:50px}
+.pweye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;padding:0;display:grid;place-items:center;
+  background:transparent;color:#5B7774;box-shadow:none;border-radius:10px}
+.pweye:hover{background:var(--mint);color:var(--deep)}
+
+/* ---------- buttons ---------- */
+.go,.go2,.actions>button:not(.alt),.vf button,.sm:not(.alt){
+  background:linear-gradient(135deg,#0E7C7B,#13978F);box-shadow:0 4px 12px rgba(14,124,123,.30);
+  transition:transform .15s,box-shadow .2s,filter .2s}
+.go:hover,.go2:hover,.actions>button:not(.alt):hover,.vf button:hover,.sm:not(.alt):hover{
+  background:linear-gradient(135deg,#0B6665,#0E8581);transform:translateY(-1px);box-shadow:0 8px 18px rgba(14,124,123,.36)}
+.go:active,.go2:active{transform:none}
+.go:disabled,.go2:disabled{filter:grayscale(.3);opacity:.7;cursor:wait;transform:none}
+button.alt{transition:background .15s,border-color .15s}
+button.alt:hover{background:var(--mint);color:var(--deep)}
+
+/* ---------- login / sign-up ---------- */
+.formbox{max-width:480px;border-radius:28px;padding:26px 26px 22px;background:rgba(255,255,255,.97);
+  border:1px solid rgba(255,255,255,.7);box-shadow:0 30px 80px rgba(2,30,29,.45)}
+.formbox h2{font-size:31px;color:var(--deep);margin-top:22px!important}
+.seg{border-radius:16px;padding:5px;background:#E3F2EF}
+.seg button{border-radius:12px;font-size:15px;padding:12px;transition:background .2s,color .2s,box-shadow .2s}
+.seg button:hover{background:rgba(255,255,255,.55)}
+.seg button.on,.seg button.on:hover{background:#fff;color:var(--deep);box-shadow:0 2px 8px rgba(7,59,58,.16)}
+.formbox .go{margin-top:22px;padding:17px;font-size:17px;border-radius:14px}
+.roles{gap:10px}
+.role{border-radius:16px;padding:14px 6px 12px;box-shadow:0 1px 2px rgba(7,59,58,.05);transition:transform .18s,border-color .18s,background .18s}
+.role .ic{width:48px;height:48px;margin:0 auto 7px;border-radius:15px;background:var(--mint);display:grid;place-items:center;font-size:25px;transition:background .18s}
+.role:hover{background:#fff;border-color:#8CC7BF;transform:translateY(-2px)}
+.role.on,.role.on:hover{background:linear-gradient(180deg,#F6FCFB,#E3F2EF);border-color:var(--teal)}
+.role.on .ic{background:#fff;box-shadow:0 2px 8px rgba(7,59,58,.14)}
+.gfb{box-shadow:0 1px 3px rgba(60,64,67,.15);transition:box-shadow .2s,background .2s}
+.gfb:hover{box-shadow:0 4px 12px rgba(60,64,67,.22)}
+.demo{border-radius:14px}
+.hero h1{font-size:clamp(42px,6vw,60px);letter-spacing:-.02em}
+.hero p{font-size:19px;line-height:1.45}
+.langs span{backdrop-filter:blur(6px);transition:background .2s}.langs span:hover{background:#ffffff33}
+
+/* ---------- app shell ---------- */
+header.top{padding:12px 20px;background:rgba(7,59,58,.94);border-bottom:1px solid rgba(255,255,255,.08)}
+.tnav button{transition:background .15s}
+.tnav button.on{background:rgba(255,255,255,.16);box-shadow:inset 0 -2px 0 var(--amber)}
+.sosb{background:linear-gradient(135deg,#E0504B,#C23A36);box-shadow:0 4px 12px rgba(210,67,63,.4);font-weight:700}
+.sosb:hover{background:linear-gradient(135deg,#C23A36,#B0302C)}
+.bell:hover{background:#ffffff2e}
+.menu{border-radius:18px;padding:10px;border:1px solid var(--edge)}
+.menu button{border-radius:10px}
+main{padding-top:22px}
+
+/* ---------- cards ---------- */
+.card{border-radius:20px;border:1px solid var(--edge);box-shadow:var(--sh1);padding:20px}
+.sec .card>h3{display:flex;align-items:center;gap:10px;font-size:23px}
+.sec .card>h3:before{content:"";width:5px;height:20px;border-radius:3px;background:var(--amber);flex:none}
+.card.tip>h3:before,.card.mini>h3:before{display:none}
+.welcome{border-radius:24px;padding:28px 26px;min-height:172px;
+  background:radial-gradient(120% 150% at 100% 0%,rgba(23,163,152,.75) 0%,transparent 58%),linear-gradient(120deg,#052E2D,#0A6563 60%,#0E7C7B)}
+.welcome h2{font-size:clamp(26px,4vw,35px);line-height:1.1}
+.welcome p{font-size:17px}
+.chip2{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.22)}
+.ring{width:112px;height:112px;box-shadow:0 0 0 6px rgba(255,255,255,.08)}
+.ring:before{inset:9px}.ring b{font-size:28px}
+.mini .ic{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#E3F2EF,#CBEAE4)}
+
+/* quick-action tiles */
+.tile{border-radius:20px;padding:20px 16px;font-weight:600}
+.tile span{width:58px;height:58px;border-radius:18px;background:var(--mint);display:grid;place-items:center;font-size:30px;margin-bottom:12px}
+.tile.red span{background:rgba(255,255,255,.2)}
+.tile:hover{border-color:#9CC9C2}
+.tile.red:hover{border-color:#B9352F}
+
+/* schedule, medicines, prescriptions */
+.tr{padding-bottom:20px}
+.tb b{font-size:17.5px}
+.med{border-radius:14px;box-shadow:var(--sh1);padding:14px 16px}
+.pad{box-shadow:var(--sh1)}
+.pxr .ic{width:44px;height:44px;border-radius:13px;background:var(--mint);display:grid;place-items:center;font-size:22px;flex:none}
+.drop{border-radius:18px;padding:22px;background:linear-gradient(180deg,#F8FDFC,#EEF8F6);transition:background .2s,border-color .2s}
+.drop:hover{border-color:#0B6665;background:#EAF6F3}
+.warn{border-radius:14px}
+.tip{border-left-width:6px;border-radius:20px}
+
+/* library, emergency */
+.cat{transition:background .15s,color .15s,border-color .15s}
+.cat:hover{border-color:var(--teal);background:var(--mint2)}
+.cat.on:hover{background:#0B6665}
+.li{display:flex;flex-direction:column;align-items:flex-start}
+.fa{border-radius:16px;box-shadow:var(--sh1);transition:border-color .2s}
+.fa[open]{border-color:#9CC9C2}
+.call{border-radius:18px;box-shadow:0 6px 16px rgba(210,67,63,.25);transition:transform .15s,box-shadow .2s}
+.call.alt2{box-shadow:0 6px 16px rgba(7,59,58,.25)}
+.call:hover{transform:translateY(-2px)}
+
+/* mobile bottom bar, toast, modal */
+nav.bar{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-top:1px solid var(--edge);box-shadow:0 -8px 26px rgba(7,59,58,.09)}
+nav.bar button{border-radius:14px;font-weight:600;transition:background .2s,color .2s}
+nav.bar button.on{background:var(--deep);color:#fff}
+#toast{border-radius:14px;box-shadow:0 14px 40px rgba(2,30,29,.35);animation:vvIn .25s ease}
+@keyframes vvIn{from{opacity:0;transform:translateY(10px)}}
+#pwm{background:rgba(2,30,29,.55)!important;backdrop-filter:blur(4px)}
+
+@media(max-width:480px){
+  .formbox{padding:22px 16px 18px;border-radius:22px}.formbox h2{font-size:27px}
+  .welcome{padding:22px 18px}.ring{width:92px;height:92px}.ring b{font-size:24px}
+  .tile{padding:16px 12px}.tile span{width:50px;height:50px;font-size:26px}}
+@media(prefers-reduced-motion:reduce){#toast{animation:none}.go,.go2,.role,.call,.tile{transition:none}}
