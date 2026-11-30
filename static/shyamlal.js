@@ -27,6 +27,8 @@
       askTab: "t3",
       languageField: null,
       token: null,
+      topOffset: 0,      // force the height of your fixed top bar (px) if auto-detection ever fails
+      bottomOffset: 0,   // same for a fixed bottom bar
     },
     window.SHYAMLAL_CONFIG || {}
   );
@@ -119,7 +121,7 @@
     --shy-g:#0f766e;--shy-g2:#14b8a6;--shy-bg:#ffffff;--shy-fg:#0f172a;--shy-mut:#64748b;
     --shy-bot:#f1f5f9;--shy-bot-bd:#e2e8f0;--shy-bd:#e2e8f0;--shy-in:#f8fafc;
     --shy-chip:#0f766e;--shy-chip-bg:#f0fdfa;--shy-chip-bd:#99f6e4;--shy-ring:rgba(20,184,166,.28);
-    --shy-wrap:100%;
+    --shy-wrap:820px;
     font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Noto Sans Bengali","Noto Sans Tamil","Noto Sans Telugu",sans-serif;
     position:fixed;right:20px;bottom:20px;z-index:99999;-webkit-font-smoothing:antialiased}
   @media(prefers-color-scheme:dark){.shy-root{
@@ -266,18 +268,11 @@
   @media(max-width:380px){.shy-cards{grid-template-columns:1fr}}
 
   /* inline mode (inside the Ask tab) */
-  .shy-root.shy-inline{position:static;right:auto;bottom:auto;margin:16px auto 0;padding:0;width:70%;max-width:960px;min-width:320px}
+  .shy-root.shy-inline{position:static;right:auto;bottom:auto;margin:0;padding:0;width:100%}
   .shy-root.shy-inline .shy-fab,.shy-root.shy-inline .shy-close{display:none}
-  .shy-root.shy-inline .shy-win{position:relative;display:flex;width:100%;max-width:none;
-    height:calc(100dvh - 215px);min-height:420px;max-height:none;
+  .shy-root.shy-inline .shy-win{position:relative;display:flex;width:100%;max-width:1000px;margin:0 auto;height:var(--shy-h,calc(100dvh - 200px));min-height:320px;max-height:none;
     box-shadow:0 4px 22px rgba(2,8,23,.10);border-radius:20px;animation:none}
-  @media(max-width:900px){.shy-root.shy-inline{width:92%}}
-  @media(max-width:480px){
-    .shy-root.shy-inline{width:100%;margin-top:8px}
-    .shy-root.shy-inline .shy-win{position:relative;inset:auto;border:1px solid var(--shy-bd);border-radius:16px}
-  }
-  #t3{padding-top:0;padding-bottom:0}
-  html{scroll-behavior:auto!important}
+  @media(max-width:480px){.shy-root.shy-inline .shy-win{position:relative;height:var(--shy-h,calc(100dvh - 200px));border:1px solid var(--shy-bd);border-radius:16px}}
   `;
   const style = document.createElement("style");
   style.textContent = css;
@@ -528,7 +523,7 @@
         : "Sorry, something went wrong. " + (e.message && !/^Failed to fetch$/i.test(e.message) ? e.message : "Check your connection and try again."),
         "bot", { err: true, noSave: true });
     }
-    busy = false; syncSend(); input.focus({ preventScroll: true });
+    busy = false; syncSend(); input.focus();
   }
 
   /* ---------- voice input ---------- */
@@ -553,8 +548,9 @@
   /* ---------- events ---------- */
   function openChat() {
     win.classList.add("open");
+    fit();
     if (!history.length && !msgs.querySelector(".shy-hero")) showHero();
-    setTimeout(() => input.focus({ preventScroll: true }), 50); scroll();
+    setTimeout(() => input.focus(), 50); scroll();
   }
   function closeChat() { win.classList.remove("open"); try { speechSynthesis.cancel(); } catch (e) {} }
   $(".shy-fab").onclick = () => (win.classList.contains("open") ? closeChat() : openChat());
@@ -578,6 +574,86 @@
   });
   downBtn.onclick = () => msgs.scrollTo({ top: msgs.scrollHeight, behavior: "smooth" });
 
+  /* ---------- fit the inline chat between the fixed header and the bottom nav ---------- */
+  function barAt(y) {
+    // what fixed/sticky bar is really painted at this screen row?
+    const W = window.innerWidth, H = window.innerHeight;
+    const els = document.elementsFromPoint(W / 2, y);
+    for (const el of els) {
+      if (root.contains(el)) continue;
+      let n = el;
+      while (n && n !== document.body && n !== document.documentElement) {
+        const pos = getComputedStyle(n).position;
+        if (pos === "fixed" || pos === "sticky") {
+          const r = n.getBoundingClientRect();
+          if (r.height > 0 && r.height < H * 0.4 && r.width >= W * 0.5) return r;
+        }
+        n = n.parentElement;
+      }
+    }
+    return null;
+  }
+  function fixedInsets() {
+    const H = window.innerHeight, W = window.innerWidth;
+    let top = 0, bottom = 0;
+    const t = barAt(3), b = barAt(H - 3);
+    if (t) top = Math.max(top, t.bottom);
+    if (b) bottom = Math.max(bottom, H - b.top);
+    document.querySelectorAll("body *").forEach((el) => {      // fallback scan
+      if (root.contains(el)) return;
+      const cs = getComputedStyle(el);
+      if (cs.position !== "fixed" && cs.position !== "sticky") return;
+      if (cs.display === "none" || cs.visibility === "hidden") return;
+      const r = el.getBoundingClientRect();
+      if (r.width < W * 0.5 || r.height <= 0 || r.height > H * 0.4) return;
+      if (r.top <= 4 && r.bottom > 0) top = Math.max(top, r.bottom);
+      else if (r.bottom >= H - 4 && r.top >= H * 0.5) bottom = Math.max(bottom, H - r.top);
+    });
+    return { top: Math.max(top, cfg.topOffset || 0), bottom: Math.max(bottom, cfg.bottomOffset || 0) };
+  }
+  function place(doScroll) {
+    // Pin the chat so it starts just below the fixed top bar: add space if the page left too little,
+    // pull it up (negative margin) if the page left too much.
+    if (!inline || !mountEl.offsetParent) return;
+    const ins = fixedInsets(), need = ins.top + 8;
+    const cur = parseFloat(root.getAttribute("data-pad") || "0");
+    let r = win.getBoundingClientRect();
+    const base = r.top + window.scrollY - cur;           // where the chat would start with no adjustment
+    const pad = Math.max(-Math.max(0, base), Math.round(need - base));
+    root.style.marginTop = pad + "px";
+    root.style.paddingTop = "0px";
+    root.setAttribute("data-pad", String(pad));
+    fit();
+    if (doScroll !== false) {
+      r = win.getBoundingClientRect();
+      const d = r.top - need;
+      if (Math.abs(d) > 2) window.scrollBy(0, d);
+    }
+  }
+  function fit() {
+    if (!inline || !mountEl.offsetParent) return;
+    const ins = fixedInsets();
+    const h = Math.max(320, window.innerHeight - ins.top - ins.bottom - 24);
+    root.style.setProperty("--shy-h", h + "px");
+    win.style.scrollMarginTop = ins.top + 8 + "px";
+  }
+  if (inline) {
+    let wasVisible = false;
+    const check = () => {
+      const vis = !!mountEl.offsetParent;
+      if (vis) {
+        fit();
+        if (!wasVisible) { setTimeout(() => place(true), 60); setTimeout(() => place(true), 400); setTimeout(() => place(true), 1000); } // bring the chat fully into view
+      }
+      wasVisible = vis;
+    };
+    if (window.ResizeObserver) new ResizeObserver(check).observe(mountEl);
+    window.addEventListener("resize", () => place(false));
+    window.addEventListener("orientationchange", () => setTimeout(() => place(false), 250));
+    if (window.visualViewport) window.visualViewport.addEventListener("resize", () => place(false));
+    setTimeout(check, 300);
+  }
+
   // Open the chat when an element with data-shyamlal-open (or your own selector) is clicked
   document.addEventListener("click", (e) => {
     const t = e.target.closest(cfg.openSelector);
@@ -596,63 +672,15 @@
     };
     window.go.__shy = true;
   }
+  if (inline) openChat();
 
-  /* ---------- fit below the site's sticky/fixed header ---------- */
-  function navBottom() {
-    let max = 0;
-    // 1) whatever fixed/sticky element sits at the top of the viewport
-    [40, 20, 70].forEach((y) => {
-      let el = document.elementFromPoint(Math.floor(window.innerWidth / 2), y);
-      while (el && el !== document.body && el !== document.documentElement) {
-        const cs = getComputedStyle(el);
-        if (cs.position === "fixed" || cs.position === "sticky") {
-          const b = el.getBoundingClientRect();
-          if (b.top <= 10) max = Math.max(max, b.bottom);
-        }
-        el = el.parentElement;
-      }
-    });
-    // 2) fallback: common header selectors
-    if (!max) {
-      const h = document.querySelector("header, nav, .nav, .navbar, .topbar");
-      if (h) { const b = h.getBoundingClientRect(); if (b.top <= 10) max = b.bottom; }
-    }
-    return max;
-  }
-  function lockPage(on) {
-    // while the Ask tab is visible the page itself must not scroll; only the chat history does
-    document.documentElement.style.overflow = on ? "hidden" : "";
-    document.body.style.overflow = on ? "hidden" : "";
-  }
-  function place() {
-    if (!inline || !root.offsetParent) return;      // tab hidden: nothing to measure
-    lockPage(true);
-    window.scrollTo(0, 0);
-    root.style.marginTop = "";                       // back to the CSS default
-    const nb = navBottom(), gap = (cfg.topGap != null ? cfg.topGap : 40), want = nb + gap;
-    let top = root.getBoundingClientRect().top;
-    if (top < want) {                                // push the chat down below the nav
-      const cur = parseFloat(getComputedStyle(root).marginTop) || 0;
-      root.style.marginTop = (cur + want - top) + "px";
-      top = root.getBoundingClientRect().top;
-    }
-    win.style.height = Math.max(380, window.innerHeight - top - 16) + "px";
-  }
-  function placeSoon() {
-    [0, 120, 350, 700].forEach((t) => setTimeout(place, t));
-  }
-  if (inline) {
-    openChat();
-    let wasVisible = false;
-    new ResizeObserver(() => {
-      const vis = root.offsetWidth > 0;
-      if (vis && !wasVisible) placeSoon();
-      if (!vis && wasVisible) lockPage(false);       // leaving the Ask tab: page scrolls normally again
-      wasVisible = vis;
-    }).observe(root);
-    window.addEventListener("resize", place);
-    placeSoon();
-  }
-
-  window.Shyamlal = { open: openChat, close: closeChat };
+  window.Shyamlal = {
+    open: openChat,
+    close: closeChat,
+    debug: function () {
+      const r = win.getBoundingClientRect();
+      return { insets: fixedInsets(), winTop: Math.round(r.top), winHeight: Math.round(r.height),
+        scrollY: Math.round(window.scrollY), viewport: window.innerHeight, pad: root.getAttribute("data-pad") };
+    },
+  };
 })();
