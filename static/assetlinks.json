@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.onrender.vaidyavani.twa",
+        "sha256_cert_fingerprints": ["2C:51:38:26:B9:71:7B:D7:7E:D4:B2:4D:6E:29:47:03:D1:F3:D4:CD:54:39:60:4C:4F:37:04:C3:E9:38:17:10"]
+      }
+    }]
