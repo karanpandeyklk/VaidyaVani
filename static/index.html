@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">  <link rel="manifest" href="/static/manifest.json">
-<link rel="apple-touch-icon" href="/static/icon-192.png"><head>
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#073B3A">
+<link rel="manifest" href="/static/manifest.json">
+<link rel="apple-touch-icon" href="/static/icon-192.png">
 <title>VaidyaVani · Your medicine, in your language</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Noto+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap">
-<link rel="stylesheet" href="/static/vv-ui.css">
 <style>
   
 :root{--deep:#073B3A;--teal:#0E7C7B;--mint:#E3F2EF;--mint2:#F3FAF8;--white:#fff;--line:#C9E0DB;--amber:#F2B53C;--red:#D2433F;--text:#143331;--muted:#5B7774}
@@ -164,7 +165,10 @@ nav.bar button span{font-size:21px}nav.bar button.on{color:var(--deep);backgroun
  .c8{grid-column:span 8}.c4{grid-column:span 4}.c6{grid-column:span 6}.tiles{grid-template-columns:repeat(4,1fr)}.libg{grid-template-columns:1fr 1fr}.calls{grid-template-columns:repeat(4,1fr)}#toast{bottom:24px}}
 @media (max-width:420px){.logo small{display:none}.welcome h2{font-size:23px}.ring{width:84px;height:84px}}
 @media (prefers-reduced-motion:reduce){.wecg path{animation:none;stroke-dashoffset:0}.d-due,.tile{animation:none;transition:none}}
-</style></head><body>
+</style>
+<link rel="stylesheet" href="/static/vv-ui.css?v=3">
+</head>
+<body>
 <div class="bg" id="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
 <svg class="ecgbg" viewBox="0 0 1600 90" preserveAspectRatio="none"><defs><path id="p" d="M0 50H120L132 46L142 50H192L202 42L210 50H270L282 10L300 86L314 50H394L406 46L418 50H478L492 16L506 76L516 50H640L650 44L660 50H800"/></defs><use href="#p"/><use href="#p" x="800"/></svg></div>
 <div class="veil"></div>
@@ -473,6 +477,9 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");
 <script>
   window.SHYAMLAL_CONFIG = { topGap: 90 };  // pixels of space below the nav
 </script>
-<script src="/static/vv-ui.js" defer></script>
-<script src="/static/shyamlal.js" defer></script>
+<script>
+  window.SHYAMLAL_CONFIG = { topGap: 90 };
+</script>
+<script src="/static/vv-ui.js?v=3" defer></script>
+<script src="/static/shyamlal.js?v=3" defer></script>
 </body></html>
