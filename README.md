@@ -1,75 +1,158 @@
-# Vaidya Vani 🩺
+# VaidyaVani 🩺
 
-**AI-Driven Healthcare Assistance Platform for Rural Communities with Multilingual Medical Communication Support**
+**AI-Powered Healthcare Communication Assistant for Rural Communities**
 
-Infosys Virtual Internship project by **Karan Pandey**.
+VaidyaVani is an AI-driven healthcare assistance platform developed as part of the **Infosys Springboard Virtual Internship**. It helps patients understand medical prescriptions and healthcare information through simple, multilingual explanations.
 
-Vaidya Vani bridges the communication gap between healthcare providers and rural patients. A patient uploads a prescription or medical document, and the platform extracts the medical information, translates it into the patient's local language, simplifies the medical terms, and explains it through text and voice. It also schedules medication reminders and provides emergency guidance.
+The platform combines AI-powered prescription reading, Retrieval-Augmented Generation (RAG), medical document search, voice assistance, and medication reminders to make healthcare information easier to understand and access.
 
 ---
 
 ## Problem Statement
 
-In rural and underserved communities, healthcare facilities may exist, but patients often cannot understand prescriptions, discharge summaries or medication schedules because of language barriers and low health literacy. This leads to medication errors, missed treatments and avoidable complications.
+Patients in rural and underserved communities often face difficulties understanding medical prescriptions, healthcare documents, and medication schedules because of language barriers and limited health literacy.
+
+VaidyaVani aims to reduce this communication gap by converting complex medical information into simple, accessible explanations.
 
 ## Key Features
 
-| Area | Features |
-|------|----------|
-| **User management** | Patient and healthcare-worker registration, login, Google sign-in, password reset, role management |
-| **Prescription understanding** | Upload a prescription or medical document, extract medicines and instructions, explain them in simple language |
-| **Multilingual support** | Translation into Indian languages (Hindi, English, Bengali, Tamil, Telugu, Marathi) |
-| **Shyamlal chatbot** | Multilingual health assistant inside the Ask tab: chat interface, suggested questions, voice input, read-aloud replies, emergency (108) banner, mobile and desktop layouts |
-| **Health Q&A** | Ask health questions and get simple, context-based answers |
-| **Voice assistance** | Speech-to-text and text-to-speech for voice-based queries |
-| **Medication management** | Medicine schedule, reminders, missed-dose alerts, caregiver alerts |
-| **Emergency assistance** | Emergency detection, first-aid guidance, ambulance (108) information |
-| **Dashboards** | Overview, patients, users, system status and admin statistics |
-| **PWA** | Installable web app with a service worker (`sw.js`) |
+| Feature | Description |
+|---|---|
+| User Authentication | Patient and healthcare-worker registration and login |
+| Prescription Understanding | Upload prescription images and extract medicine information using AI |
+| Multilingual Support | Simple explanations in supported Indian languages |
+| AI Healthcare Assistant | Ask healthcare-related questions using a conversational interface |
+| RAG-Based Medical Search | Retrieve relevant information from uploaded medical PDF documents |
+| Source References | Display supporting document names, page numbers, and similarity scores |
+| Medication Reminders | Create and view medicine reminders |
+| Dose Tracking | Mark medication doses as taken |
+| Alerts | Retrieve medication-related alerts |
+| Voice Assistance | Speech input and text-to-speech support |
+| Dashboard | Healthcare and administrative statistics |
+| Progressive Web App | Installable web application with service-worker support |
 
-## Architecture
+## RAG Implementation
 
+VaidyaVani uses **Retrieval-Augmented Generation (RAG)** to provide answers grounded in the available medical reference documents.
+
+Instead of relying only on the language model's internal knowledge, the system searches relevant medical documents and supplies matching information as context.
+
+### RAG Pipeline
+
+```text
+Medical PDF Documents
+        |
+        v
+PDF Text Extraction
+        |
+        v
+Text Chunking
+        |
+        v
+Embedding Generation
+        |
+        v
+Vector Storage (JSON)
+        |
+        v
+Patient's Question
+        |
+        v
+Question Embedding
+        |
+        v
+Cosine Similarity Search
+        |
+        v
+Relevant Medical Context
+        |
+        v
+OpenAI Chat Completion
+        |
+        v
+Answer with Source References
 ```
-Patient uploads prescription / document
-        ↓
-Medical information extraction (OCR + NLP)
-        ↓
-AI translation + medical terminology simplification
-        ↓
-Local language conversion
-        ↓
-Voice guidance generation
-        ↓
-Patient receives explanation
-        ↓
-Medication schedule  →  Reminder notifications
-        ↓
-Health monitoring  →  Analytics & reporting
-```
 
-Channel: Web/PWA app served by the FastAPI backend.
+### RAG Components
 
-## Tech Stack
+- **Document Loading:** Extracts text and page information from medical PDF files using PyPDF.
+- **Text Chunking:** Divides extracted content into smaller overlapping chunks to improve retrieval.
+- **Embeddings:** Generates vector representations using OpenAI's `text-embedding-3-small` model.
+- **Vector Storage:** Stores document chunks, embeddings, source names, and page numbers in JSON format.
+- **Similarity Search:** Uses cosine similarity to retrieve relevant medical information.
+- **Answer Generation:** Supplies retrieved context to the AI model to generate a simple response.
+- **Source Tracking:** Returns document names, page numbers, and similarity scores with the answer.
 
-- **Backend:** Python, FastAPI, Uvicorn
-- **Database:** SQLAlchemy ORM (PostgreSQL for deployment)
-- **Frontend:** HTML/CSS/JavaScript served from `static/`, installable as a PWA
-- **AI / NLP:** OpenAI API (`gpt-4o-mini` by default) for extraction, simplification and translation
-- **Deployment:** Docker, Docker Compose
+### Current RAG Configuration
+
+| Setting | Value |
+|---|---|
+| Embedding Model | `text-embedding-3-small` |
+| Vector Dimensions | 1536 |
+| Chunk Size | 1000 characters |
+| Chunk Overlap | 200 characters |
+| Retrieval Limit | Top 3 results |
+| Similarity Threshold | 0.50 |
+| Vector Storage | JSON-based |
+
+The similarity threshold is an experimental retrieval setting and requires further evaluation before production medical use.
+
+## Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Backend | Python, FastAPI |
+| Frontend | HTML, CSS, JavaScript |
+| Database | SQLAlchemy, SQLite / PostgreSQL |
+| AI Integration | OpenAI API |
+| Embeddings | OpenAI `text-embedding-3-small` |
+| RAG | PyPDF, custom chunking, cosine similarity |
+| Authentication | JWT |
+| HTTP Client | HTTPX |
+| PWA | Service Workers, Web App Manifest |
+| Deployment | Docker, Docker Compose |
 
 ## Project Structure
 
-```
+```text
 VaidyaVani/
-├── main.py              # FastAPI app: auth, prescriptions, Q&A, reminders, alerts, admin
-├── auth_extra.py        # Extra authentication: sign-in, Google login, password reset
-├── dashboard.py         # Dashboard APIs for admins and healthcare workers
-├── static/              # Frontend (index.html), Shyamlal chatbot widget (shyamlal.js), service worker, PWA assets
-├── data/                # Local data (not committed)
-├── requirements.txt     # Python dependencies
+│
+├── main.py
+├── auth_extra.py
+├── dashboard.py
+├── build_index.py
+├── requirements.txt
+│
+├── rag/
+│   ├── document_loader.py
+│   ├── chunker.py
+│   ├── embeddings.py
+│   ├── vector_store.py
+│   └── rag_service.py
+│
+├── medical_documents/
+│   └── Medical reference PDF files
+│
+├── routes/
+│
+├── static/
+│   ├── index.html
+│   ├── sw.js
+│   └── PWA assets
+│
+├── data/
+│   └── Generated vector index and local data
+│
+├── test_chunker.py
+├── test_embeddings.py
+├── test_loader.py
+├── test_rag_service.py
+├── test_search.py
+│
 ├── Dockerfile
 ├── docker-compose.yml
-├── .env.example         # Template for environment variables
+├── .env.example
+├── .gitignore
 └── README.md
 ```
 
@@ -79,109 +162,157 @@ VaidyaVani/
 
 - Python 3.11 or newer
 - Git
-- (Optional) Docker and Docker Compose
+- OpenAI API key
+- Internet connection for API requests
+- Optional: Docker and Docker Compose
 
-### 1. Clone the repository and switch to the project folder
+### 1. Clone the Repository
 
 ```bash
-git clone <repository-url>
-cd <repository-folder>
+git clone https://github.com/karanpandeyklk/VaidyaVani.git
+cd VaidyaVani
 ```
 
-### 2. Create a virtual environment and install dependencies
+### 2. Create a Virtual Environment
+
+**Windows PowerShell:**
+
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+```
+
+**Linux / macOS:**
 
 ```bash
 python -m venv venv
-# Windows
-venv\Scripts\activate
-# Linux / macOS
 source venv/bin/activate
+```
 
+### 3. Install Dependencies
+
+```bash
 python -m pip install -r requirements.txt
 ```
 
-### 3. Configure environment variables
+### 4. Configure Environment Variables
 
-Copy the template and fill in your own values. **Never commit the real `.env` file.**
+Create your `.env` file using the example template:
 
-```bash
-# Windows
-copy .env.example .env
-# Linux / macOS
-cp .env.example .env
+```powershell
+Copy-Item .env.example .env
 ```
 
-### 4. Run the app
+Configure the required values:
+
+```env
+OPENAI_API_KEY=your_openai_api_key
+OPENAI_MODEL=gpt-4o-mini
+SECRET_KEY=your_secure_secret_key
+DATABASE_URL=sqlite:///data/vaidyavani.db
+```
+
+Never commit your real `.env` file or expose API keys.
+
+### 5. Build the Medical Knowledge Index
+
+After placing your permitted medical reference PDFs inside `medical_documents/`, run:
+
+```bash
+python build_index.py
+```
+
+This process:
+
+1. Loads medical PDF documents.
+2. Extracts text and page information.
+3. Splits text into overlapping chunks.
+4. Generates embeddings.
+5. Saves the vector index in the `data/` directory.
+
+The vector index is generated locally and is not committed to the repository.
+
+### 6. Run the Application
 
 ```bash
 python -m uvicorn main:app --reload
 ```
 
-- App: http://localhost:8000
-- Interactive API docs: http://localhost:8000/docs
+Open the application:
 
-### Run with Docker
+- **Web App:** http://127.0.0.1:8000
+- **API Documentation:** http://127.0.0.1:8000/docs
 
-```bash
-docker compose up --build
-```
-
-## Environment Variables
-
-See `.env.example` for the full list. Main ones:
-
-| Variable | Purpose |
-|----------|---------|
-| `OPENAI_API_KEY` | OpenAI API key used for extraction, simplification and translation |
-| `OPENAI_MODEL` | OpenAI model name (default `gpt-4o-mini`) |
-| `SECRET_KEY` | Secret used to sign login tokens |
-| `DATABASE_URL` | Database connection string (default: local SQLite) |
-| `GOOGLE_CLIENT_ID` | Google sign-in |
-| `DEMO_MODE` | `1` shows the OTP on screen, `0` for real use |
-| `SMS_API_KEY` | Optional SMS provider key |
-| `ADMIN_PHONES` | Optional comma-separated admin phone numbers |
-
-## API Overview
-
-Full interactive documentation is available at `/docs` when the app is running.
+## API Endpoints
 
 | Method | Endpoint | Description |
-|--------|----------|-------------|
+|---|---|---|
 | POST | `/api/register` | Register a user |
-| POST | `/api/login` | Log in |
-| POST | `/api/signin` | Sign in (extended flow) |
-| POST | `/api/google` | Google sign-in |
-| POST | `/api/forgot`, `/api/reset` | Password reset |
-| POST | `/api/prescriptions` | Upload a prescription or medical document |
-| POST | `/api/ask` | Ask a health question |
-| GET | `/api/reminders` | List medication reminders |
+| POST | `/api/login` | Authenticate a user |
+| POST | `/api/prescriptions` | Upload and analyze a prescription |
+| POST | `/api/ask` | Ask a healthcare question |
+| GET | `/api/reminders` | Retrieve medication reminders |
+| POST | `/api/reminders` | Create a medication reminder |
 | POST | `/api/reminders/{rid}/taken` | Mark a dose as taken |
-| GET | `/api/alerts` | Get alerts |
-| GET | `/api/admin/stats` | Admin statistics |
-| GET | `/api/dash/overview`, `/patients`, `/users`, `/system` | Dashboard data |
+| GET | `/api/alerts` | Retrieve medication alerts |
+| GET | `/api/admin/stats` | Retrieve administrative statistics |
 
-## Safety Note
+Additional authentication and dashboard endpoints are available through the application routers.
 
-Vaidya Vani provides general health information and explanations of existing prescriptions. It is **not** a substitute for professional medical advice, diagnosis or treatment. Users should always consult a doctor or a healthcare worker.
+Complete API schemas and interactive testing are available at `/docs`.
 
-## Module Progress (Infosys Internship)
+## Testing
 
-| Weeks | Module | Status |
-|-------|--------|--------|
-| 1–2 | Patient and healthcare information management | ✅ Done |
-| 3–4 | AI medical translation and simplification | ✅ Done |
-| 5–6 | Voice guidance and medication management | ✅ Done |
-| 7–8 | Mobile app, testing and deployment | ✅ Done |
+Run the RAG component tests individually:
 
-## Future Scope
+```bash
+python test_loader.py
+python test_chunker.py
+python test_embeddings.py
+python test_search.py
+python test_rag_service.py
+```
 
-- WhatsApp bot for prescription explanation and reminders
-- Drug interaction and allergy checker
-- Pictorial medication schedule for low-literacy users
-- Healthcare-worker verification of AI translations
-- Vaccination and maternal-care tracker
-- Village-level health analytics heatmap
+The embedding tests require a valid OpenAI API key.
+
+## Security and Medical Disclaimer
+
+- Authentication-protected endpoints require a valid JWT.
+- API keys and secrets must be stored in environment variables.
+- Patient information and local databases should not be committed to GitHub.
+- AI-generated prescription extraction must be checked against the original prescription.
+- Similarity scores do not guarantee medical accuracy.
+
+**VaidyaVani is an informational healthcare assistance platform. It does not replace professional medical advice, diagnosis, or treatment. Patients should consult qualified healthcare professionals before making medical decisions. In an emergency in India, call 108 where available.**
+
+## Infosys Springboard Virtual Internship
+
+**Project:** VaidyaVani – AI-Driven Healthcare Communication Assistant
+
+**Internship:** Infosys Springboard Virtual Internship
+
+**Progress:** Milestone 3 completed
+
+The project brings together AI-based prescription understanding, multilingual communication, RAG-powered medical information retrieval, medication reminders, and Progressive Web App functionality.
+
+## Future Enhancements
+
+- WhatsApp-based healthcare assistance.
+- Improved medical document retrieval and evaluation.
+- Drug interaction and allergy checking with verified medical sources.
+- Healthcare-worker review of AI-generated explanations.
+- Pictorial medication schedules.
+- Improved caregiver notifications.
+- Expanded medical reference coverage.
 
 ## Author
 
-**Karan Pandey** – Infosys Virtual Internship
+**Karan Pandey**
+
+B.Tech Computer Science and Engineering
+
+Infosys Springboard Virtual Internship
+
+GitHub: [karanpandeyklk](https://github.com/karanpandeyklk)
+
+Project Repository: [VaidyaVani](https://github.com/karanpandeyklk/VaidyaVani)
