@@ -4,7 +4,7 @@
 
 VaidyaVani is an AI-driven healthcare assistance platform developed as part of the **Infosys Springboard Virtual Internship**. It helps patients understand medical prescriptions and healthcare information through simple, multilingual explanations.
 
-The platform combines AI-powered prescription reading, Retrieval-Augmented Generation (RAG), medical document search, voice assistance, and medication reminders to make healthcare information easier to understand and access.
+The platform combines AI-powered prescription reading, Retrieval-Augmented Generation (RAG), medical document search, voice assistance, medication reminders, and role-based healthcare dashboards to make healthcare information easier to understand and access.
 
 ---
 
@@ -18,18 +18,51 @@ VaidyaVani aims to reduce this communication gap by converting complex medical i
 
 | Feature | Description |
 |---|---|
-| User Authentication | Patient and healthcare-worker registration and login |
+| User Authentication | Registration, login, and JWT-based authentication |
+| Role-Based Access | Separate access for Patients, Healthworkers, Doctors, and Admins |
 | Prescription Understanding | Upload prescription images and extract medicine information using AI |
 | Multilingual Support | Simple explanations in supported Indian languages |
 | AI Healthcare Assistant | Ask healthcare-related questions using a conversational interface |
-| RAG-Based Medical Search | Retrieve relevant information from uploaded medical PDF documents |
+| RAG-Based Medical Search | Retrieve relevant information from medical PDF documents |
 | Source References | Display supporting document names, page numbers, and similarity scores |
 | Medication Reminders | Create and view medicine reminders |
 | Dose Tracking | Mark medication doses as taken |
 | Alerts | Retrieve medication-related alerts |
 | Voice Assistance | Speech input and text-to-speech support |
-| Dashboard | Healthcare and administrative statistics |
+| Patient Assignment | Admins can assign patients to healthworkers and doctors |
+| Healthworker Dashboard | View assigned patients and their available history |
+| Doctor Dashboard | View assigned patients and their details |
+| Admin Dashboard | Manage users, roles, patient assignments, and system information |
+| System Monitoring | Check database, AI, SMS, demo mode, secret key, and Google sign-in configuration |
 | Progressive Web App | Installable web application with service-worker support |
+
+## Role-Based Access Management
+
+VaidyaVani supports four user roles:
+
+| Role | Permissions |
+|---|---|
+| Patient | Access personal healthcare features, prescriptions, and reminders |
+| Healthworker | View patients assigned by the administrator and access their available history |
+| Doctor | View patients assigned by the administrator and access their details |
+| Admin | Manage users, update roles, assign patients, and access administrative statistics |
+
+### Admin Capabilities
+
+- View registered users.
+- Change user roles.
+- Assign patients to healthworkers.
+- Assign patients to doctors.
+- View administrative statistics.
+- Monitor system configuration and service readiness.
+
+### Access Control
+
+- Administrative endpoints are restricted to Admin users.
+- Healthworkers can access only their assigned patients.
+- Doctors can access only their assigned patients.
+- Patient visibility is controlled by backend role-based authorization.
+- The system prevents an administrator from removing their own admin role and protects the last remaining admin account.
 
 ## RAG Implementation
 
@@ -108,9 +141,10 @@ The similarity threshold is an experimental retrieval setting and requires furth
 | Embeddings | OpenAI `text-embedding-3-small` |
 | RAG | PyPDF, custom chunking, cosine similarity |
 | Authentication | JWT |
+| Password Security | bcrypt |
 | HTTP Client | HTTPX |
 | PWA | Service Workers, Web App Manifest |
-| Deployment | Docker, Docker Compose |
+| Deployment | Render |
 
 ## Project Structure
 
@@ -130,10 +164,11 @@ VaidyaVani/
 │   ├── vector_store.py
 │   └── rag_service.py
 │
+├── routes/
+│   └── rag_routes.py
+│
 ├── medical_documents/
 │   └── Medical reference PDF files
-│
-├── routes/
 │
 ├── static/
 │   ├── index.html
@@ -212,6 +247,16 @@ SECRET_KEY=your_secure_secret_key
 DATABASE_URL=sqlite:///data/vaidyavani.db
 ```
 
+Optional configuration:
+
+```env
+GOOGLE_CLIENT_ID=your_google_client_id
+DEMO_MODE=1
+SMS_API_KEY=your_sms_provider_api_key
+```
+
+For local development, `DEMO_MODE=1` enables the demo OTP behavior. Real SMS delivery requires a configured SMS provider and API key.
+
 Never commit your real `.env` file or expose API keys.
 
 ### 5. Build the Medical Knowledge Index
@@ -245,6 +290,8 @@ Open the application:
 
 ## API Endpoints
 
+### Authentication and Healthcare
+
 | Method | Endpoint | Description |
 |---|---|---|
 | POST | `/api/register` | Register a user |
@@ -255,11 +302,42 @@ Open the application:
 | POST | `/api/reminders` | Create a medication reminder |
 | POST | `/api/reminders/{rid}/taken` | Mark a dose as taken |
 | GET | `/api/alerts` | Retrieve medication alerts |
-| GET | `/api/admin/stats` | Retrieve administrative statistics |
+
+### Dashboard and Administration
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/dash/users` | Retrieve registered users (Admin only) |
+| POST | `/api/dash/users/{uid}/role` | Update a user's role (Admin only) |
+| GET | `/api/dash/system` | Retrieve system status (Admin only) |
+| GET | `/api/dash/doctors` | Retrieve doctors for assignment |
+| POST | `/api/dash/assign-doctor` | Assign a patient to a doctor |
+| GET | `/api/dash/doctor-assignments` | Retrieve doctor assignments |
+| GET | `/api/dash/workers` | Retrieve healthworkers |
+| POST | `/api/dash/assign` | Assign a patient to a healthworker |
+| GET | `/api/dash/assignments` | Retrieve healthworker assignments |
+| GET | `/api/dash/patients` | Retrieve patients visible to the logged-in staff member |
+| GET | `/api/dash/patients/{pid}` | Retrieve an authorized patient's details |
 
 Additional authentication and dashboard endpoints are available through the application routers.
 
 Complete API schemas and interactive testing are available at `/docs`.
+
+## Deployment
+
+VaidyaVani is deployed using **Render**.
+
+The deployment uses environment variables for configuration, including database connection details and API credentials.
+
+For production deployment:
+
+- Configure the production `DATABASE_URL` with PostgreSQL.
+- Set a strong custom `SECRET_KEY`.
+- Configure the required AI and authentication credentials.
+- Configure an SMS provider before enabling real OTP delivery.
+- Set `DEMO_MODE=0` only after real OTP delivery has been configured and tested.
+- Keep all secrets in the hosting provider's environment settings.
+- Never commit production credentials or patient information.
 
 ## Testing
 
@@ -278,6 +356,8 @@ The embedding tests require a valid OpenAI API key.
 ## Security and Medical Disclaimer
 
 - Authentication-protected endpoints require a valid JWT.
+- Administrative APIs enforce role-based authorization.
+- Patient information is restricted according to staff assignments.
 - API keys and secrets must be stored in environment variables.
 - Patient information and local databases should not be committed to GitHub.
 - AI-generated prescription extraction must be checked against the original prescription.
@@ -293,7 +373,7 @@ The embedding tests require a valid OpenAI API key.
 
 **Progress:** Milestone 3 completed
 
-The project brings together AI-based prescription understanding, multilingual communication, RAG-powered medical information retrieval, medication reminders, and Progressive Web App functionality.
+The project brings together AI-based prescription understanding, multilingual communication, RAG-powered medical information retrieval, medication reminders, role-based healthcare dashboards, and Progressive Web App functionality.
 
 ## Future Enhancements
 
