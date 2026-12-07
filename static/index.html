@@ -259,8 +259,18 @@ nav.bar button span{font-size:21px}nav.bar button.on{color:var(--deep);backgroun
       <button class="sosb" onclick="go('t6')" title="Emergency help">🚑 108</button>
       <button class="bell" onclick="go('t2')" title="Reminders">🔔<i id="bc" class="hide">0</i></button>
       <div class="me"><button class="meb" id="meb"><span class="av" id="av"></span><span class="mn"><b id="uname"></b><small id="ubadge"></small></span></button>
-        <div class="menu hide" id="menu"><div class="mi"><b id="mname"></b><span id="mrole"></span></div>
-          <button id="mov" class="hide" onclick="go('t4')">📊 Programme overview</button><button onclick="$('pwm').classList.remove('hide');$('npw').focus()">🔑 Set or change password</button><button class="out" onclick="logout()">Log out</button></div></div>
+        <div class="menu hide" id="menu">
+  <div class="mi">
+    <b id="mname"></b>
+    <span id="mrole"></span>
+  </div>
+
+  <button onclick="go('t8')">👤 My Profile</button>
+  <button id="mov" class="hide" onclick="go('t4')">📊 Programme overview</button>
+  <button onclick="$('pwm').classList.remove('hide');$('npw').focus()">🔑 Set or change password</button>
+  <button class="out" onclick="logout()">Log out</button>
+</div>
+</div>
     </div>
   </header>
   <main>
@@ -293,7 +303,72 @@ nav.bar button span{font-size:21px}nav.bar button.on{color:var(--deep);backgroun
     <div id="t2" class="sec hide"><div class="card"><h2>Today's medicines</h2><div id="rems"></div><div id="alerts" class="warn hide"></div></div></div>
     <div id="t3" class="sec hide"><div class="card"><h2>Ask a health question</h2>
       <input id="q" placeholder="Type, or tap Speak"><div class="actions"><button class="alt" onclick="listen()">🎤 Speak</button><button onclick="ask()">Ask</button></div><div id="ans"></div></div></div>
-    <div id="t4" class="sec hide"><div class="card"><h2>Programme overview</h2><div id="stats"></div></div></div>
+    <div id="t4" class="sec hide">
+  <div class="card">
+    <h2>Programme overview</h2>
+    <div id="stats"></div>
+  </div>
+  <div class="card hide" id="workerPatientPanel" style="margin-top:16px">
+  <h2>👥 My Assigned Patients</h2>
+  <p style="color:var(--muted)">View your assigned patients and their medical history.</p>
+  <div id="workerPatients">Loading patients...</div>
+</div>
+
+<div class="card hide" id="workerPatientDetails" style="margin-top:16px">
+  <button class="alt" onclick="loadWorkerPatients()">← Back to patients</button>
+  <div id="workerPatientInfo" style="margin-top:18px"></div>
+</div>
+
+  <div class="card hide" id="assignmentPanel" style="margin-top:16px">
+    <h2>Patient Assignment</h2>
+    <p style="color:var(--muted)">Assign patients to healthworkers.</p>
+
+    <label for="assignPatient">Select Patient</label>
+    <select id="assignPatient">
+      <option value="">Loading patients...</option>
+    </select>
+
+    <label for="assignWorker">Select Healthworker</label>
+    <select id="assignWorker">
+      <option value="">Loading healthworkers...</option>
+    </select>
+
+    <button onclick="assignPatientToWorker()">Assign Patient</button>
+
+    <h3 style="margin-top:20px">Current Assignments</h3>
+    <div id="assignmentList">Loading assignments...</div>
+    <hr style="margin:24px 0">
+
+<h2>Doctor Assignment</h2>
+<p style="color:var(--muted)">
+  Assign patients to registered doctors.
+</p>
+
+<label for="assignDoctorPatient">Select Patient</label>
+<select id="assignDoctorPatient">
+  <option value="">Select patient</option>
+</select>
+
+<label for="assignDoctor">Select Doctor</label>
+<select id="assignDoctor">
+  <option value="">Loading doctors...</option>
+</select>
+
+<button onclick="assignPatientToDoctor()">
+  Assign to Doctor
+</button>
+
+<h3 style="margin-top:20px">Current Doctor Assignments</h3>
+<div id="doctorAssignmentList">
+  Loading assignments...
+</div>
+<div class="card" style="margin-top:16px">
+  <h2>👥 User Management</h2>
+  <p style="color:var(--muted)">View registered users and manage their roles.</p>
+  <div id="adminUsers">Loading users...</div>
+</div>
+  </div>
+</div>
     <div id="t5" class="sec hide"><h2 style="font-size:28px;margin-bottom:12px">Health library</h2><div class="cats" id="cats"></div><div class="libg" id="lib"></div></div>
     <div id="t6" class="sec hide"><h2 style="font-size:28px;margin-bottom:12px">Emergency help</h2>
       <div class="calls"><a class="call" href="tel:108">Ambulance<b>108</b></a><a class="call" href="tel:112">All emergencies<b>112</b></a>
@@ -301,6 +376,66 @@ nav.bar button span{font-size:21px}nav.bar button.on{color:var(--deep);backgroun
       <a class="call alt2" style="margin-bottom:14px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/hospital+near+me">📍 Find the nearest hospital on the map</a>
       <h3 style="font-size:22px;margin-bottom:8px">First aid</h3><div id="fa"></div>
       <div class="warn">First aid is only for the first few minutes. Call 108 or go to a hospital for anything serious.</div></div>
+      <div id="t8" class="sec hide">
+  <div class="card">
+    <h2>My Profile</h2>
+    <p>View and update your personal information.</p>
+
+    <form id="profileForm" onsubmit="saveProfile(event)">
+
+      <label>Full Name</label>
+      <input id="profileName" type="text" required>
+
+      <label>Phone Number</label>
+      <input id="profilePhone" type="tel" required>
+
+      <label>Date of Birth</label>
+      <input id="profileDob" type="date">
+
+      <label>Gender</label>
+      <select id="profileSex">
+        <option value="">Select Gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label>Blood Group</label>
+      <select id="profileBlood">
+        <option value="">Select Blood Group</option>
+        <option value="A+">A+</option>
+        <option value="A-">A-</option>
+        <option value="B+">B+</option>
+        <option value="B-">B-</option>
+        <option value="AB+">AB+</option>
+        <option value="AB-">AB-</option>
+        <option value="O+">O+</option>
+        <option value="O-">O-</option>
+      </select>
+
+      <label>Address</label>
+      <textarea id="profileAddress" rows="3"></textarea>
+
+      <button type="submit">Save Profile</button>
+    </form>
+  </div>
+</div>
+
+<div id="t9" class="sec hide">
+  <div class="card" id="doctorPatientList">
+    <h2>🩺 Doctor Dashboard</h2>
+    <p style="color:var(--muted)">
+      View your assigned patients and their health information.
+    </p>
+    <div id="doctorPatients">Loading assigned patients...</div>
+  </div>
+
+  <div class="card hide" id="doctorPatientDetails" style="margin-top:16px">
+    <button class="alt" onclick="loadDoctorPatients()">← Back to patients</button>
+    <div id="doctorPatientInfo" style="margin-top:18px"></div>
+  </div>
+</div>
+
   </main>
   <nav class="bar" id="bnav"></nav>
 </div>
@@ -315,7 +450,18 @@ let S=JSON.parse(localStorage.getItem("vv")||"null"),role="patient",UID=0,lastSu
 const hdr=()=>({Authorization:"Bearer "+S.token});
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const RN={patient:"Patient",doctor:"Doctor",worker:"Health worker",admin:"Admin"};
-const NAV=[["t0","🏠","Home"],["t1","📄","Prescription"],["t2","⏰","Reminders"],["t3","💬","Ask"],["t5","📚","Learn"],["t6","🚑","Emergency"],["t4","📊","Overview"]];
+
+const NAV = [
+  ["t0", "🏠", "Home"],
+  ["t1", "📄", "Prescription"],
+  ["t2", "⏰", "Reminders"],
+  ["t3", "💬", "Ask"],
+  ["t5", "📚", "Learn"],
+  ["t6", "🚑", "Emergency"],
+  ["t4", "📊", "Overview"],
+  ["t9", "🩺", "Doctor Dashboard"]
+];
+
 const LBL={taken:"✔ Taken",missed:"Missed",due:"Take now",upcoming:"Later today"};
 function toast(m){const t=$("toast");t.textContent=m;t.classList.remove("hide");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.add("hide"),4500)}
 async function api(url,opt={}){const r=await fetch(url,opt);const d=await r.json().catch(()=>({}));
@@ -348,6 +494,10 @@ async function register(){const [language,lang_code]=$("rl").value.split("|");
   $("lp").value=$("rp").value;mode("login");toast("Account created. Please log in.")}
 async function login(){S=await api("/api/signin",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({identifier:$("lp").value.trim(),password:$("lw").value})});localStorage.setItem("vv",JSON.stringify(S));show()}
 function logout(){localStorage.removeItem("vv");location.reload()}
+// Open and close the profile dropdown menu
+$("meb").addEventListener("click", function () {
+  $("menu").classList.toggle("hide");
+});
 
 /* ---- shell ---- */
 function show(){if(!S)return;
@@ -357,17 +507,83 @@ function show(){if(!S)return;
   $("av").textContent=(S.name.trim()[0]||"U").toUpperCase();$("uname").textContent=nm;$("ubadge").textContent=RN[S.role]||S.role;
   $("mname").textContent=nm;$("mrole").textContent=(RN[S.role]||S.role)+" · 🌐 "+S.language;
   buildNav();setHome();vsel();renderV();renderPx();renderLib();renderFA();loadRems();setInterval(loadRems,30000)}
-function buildNav(){const staff=S.role!=="patient",items=NAV.filter(n=>n[0]!=="t4"||staff);
-  $("tnav").innerHTML=items.map(n=>`<button data-t="${n[0]}">${n[1]} ${n[2]}</button>`).join("");
-  $("bnav").innerHTML=items.filter(n=>["t0","t1","t2","t3","t5"].includes(n[0])).map(n=>`<button data-t="${n[0]}"><span>${n[1]}</span>${n[2]}</button>`).join("");
-  document.querySelectorAll("#tnav button,#bnav button").forEach(b=>b.onclick=()=>go(b.dataset.t));
-  if(staff)$("mov").classList.remove("hide");go("t0")}
-function go(t){document.querySelectorAll("#tnav button,#bnav button").forEach(x=>x.classList.toggle("on",x.dataset.t===t));
-  ["t0","t1","t2","t3","t4","t5","t6"].forEach(id=>$(id).classList.toggle("hide",id!==t));
-  $("menu").classList.add("hide");scrollTo(0,0);if(t==="t0"||t==="t2")loadRems();if(t==="t4")loadStats()}
-$("meb").onclick=e=>{e.stopPropagation();$("menu").classList.toggle("hide")};document.addEventListener("click",()=>$("menu").classList.add("hide"));
+  
 
-/* ---- home ---- */
+function buildNav() {
+  const canViewOverview = ["admin", "worker"].includes(S.role);
+
+  const items = NAV.filter(n => {
+    if (n[0] === "t4") return canViewOverview;
+    if (n[0] === "t9") return S.role === "doctor";
+    return true;
+  });
+
+  $("tnav").innerHTML = items.map(n =>
+    `<button type="button" data-t="${n[0]}">${n[1]} ${n[2]}</button>`
+  ).join("");
+
+  $("bnav").innerHTML = items
+    .filter(n => ["t0", "t1", "t2", "t3", "t5"].includes(n[0]))
+    .map(n =>
+      `<button type="button" data-t="${n[0]}"><span>${n[1]}</span>${n[2]}</button>`
+    ).join("");
+
+  document.querySelectorAll("#tnav button, #bnav button")
+    .forEach(b => {
+      b.onclick = () => go(b.dataset.t);
+    });
+
+  $("mov").classList.toggle("hide", !canViewOverview);
+
+  go("t0");
+}
+
+
+function go(t) {
+  if (t === "t4" && !["admin", "worker"].includes(S.role)) {
+    return toast("You are not authorized to access this section.");
+  }
+
+  if (t === "t9" && S.role !== "doctor") {
+    return toast("You are not authorized to access this section.");
+  }
+
+  document.querySelectorAll("#tnav button,#bnav button")
+    .forEach(x => x.classList.toggle("on", x.dataset.t === t));
+
+  ["t0","t1","t2","t3","t4","t5","t6","t8","t9"]
+    .forEach(id => $(id).classList.toggle("hide", id !== t));
+
+  $("menu").classList.add("hide");
+  scrollTo(0, 0);
+
+  if (t === "t0" || t === "t2") loadRems();
+
+  if (t === "t4") {
+  loadStats();
+
+  $("assignmentPanel").classList.toggle("hide", S.role !== "admin");
+  $("workerPatientPanel").classList.toggle("hide", S.role !== "worker");
+  $("workerPatientDetails").classList.add("hide");
+
+  if (S.role === "admin") {
+  loadAssignmentPanel();
+  loadAdminUsers();
+  }
+
+  if (S.role === "worker") {
+    loadWorkerPatients();
+  }
+}
+
+  if (t === "t8") loadProfile();
+
+  if (t === "t9" && S.role === "doctor") {
+    loadDoctorPatients();
+  }
+}
+
+
 const TIPS=[["Wash hands with soap for 20 seconds before eating and after using the toilet.","खाने से पहले और शौच के बाद साबुन से 20 सेकंड तक हाथ धोएं।"],
 ["Drink clean, boiled or filtered water to stay safe from stomach infections.","पेट के संक्रमण से बचने के लिए साफ, उबला या छना हुआ पानी पिएं।"],
 ["Finish the full course of antibiotics, even if you feel better.","बेहतर महसूस होने पर भी एंटीबायोटिक का पूरा कोर्स पूरा करें।"],
@@ -439,8 +655,356 @@ async function loadRems(){const rs=await api("/api/reminders",{headers:hdr()});h
 async function took(id){await api(`/api/reminders/${id}/taken`,{method:"POST",headers:hdr()});loadRems()}
 async function loadStats(){const d=await api("/api/admin/stats",{headers:hdr()});
   $("stats").innerHTML=`<div class="stat"><div><b>${d.patients}</b>Patients</div><div><b>${d.prescriptions}</b>Prescriptions explained</div><div><b>${d.adherence_today_pct}%</b>Taken today</div></div>${Object.entries(d.by_language).map(([l,n])=>`<span class="chip">${esc(l)}: ${n}</span>`).join("")||"<p>No prescriptions yet.</p>"}`}
+  
+/* ---- patient assignment ---- */
 
-/* ---- health library + first aid ---- */
+async function loadAdminUsers() {
+  if (S.role !== "admin") return;
+
+  $("adminUsers").textContent = "Loading users...";
+
+  try {
+    const users = await api("/api/dash/users", {
+      headers: hdr()
+    });
+
+    $("adminUsers").innerHTML = users.length
+      ? users.map(u => `
+          <div class="med">
+            <b>${esc(u.name)}</b>
+            <p>Phone: ${esc(u.phone)}</p>
+            <p>Current role: <span class="chip">${esc(u.role)}</span></p>
+            <select id="role-${u.id}">
+              ${["patient","worker","doctor","admin"].map(role =>
+                `<option value="${role}" ${u.role === role ? "selected" : ""}>${role}</option>`
+              ).join("")}
+            </select>
+            <button class="sm" onclick="updateUserRole(${u.id})">
+              Update Role
+            </button>
+          </div>
+        `).join("")
+      : "<p>No registered users found.</p>";
+
+  } catch (error) {
+    $("adminUsers").textContent = "Unable to load users.";
+    console.error("User loading failed:", error);
+  }
+}
+
+async function updateUserRole(uid) {
+  if (S.role !== "admin") return;
+
+  const role = $("role-" + uid).value;
+
+  try {
+    await api(`/api/dash/users/${uid}/role`, {
+      method: "POST",
+      headers: {
+        ...hdr(),
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({role})
+    });
+
+    toast("User role updated successfully!");
+    await loadAdminUsers();
+
+  } catch (error) {
+    console.error("Role update failed:", error);
+  }
+}
+
+async function loadAssignmentPanel() {
+  if (S.role !== "admin") {
+    $("assignmentPanel").classList.add("hide");
+    return;
+  }
+
+  $("assignmentPanel").classList.remove("hide");
+
+  try {
+    const [patients, workers, assignments, doctors, doctorAssignments] =
+      await Promise.all([
+        api("/api/dash/patients", {headers: hdr()}),
+        api("/api/dash/workers", {headers: hdr()}),
+        api("/api/dash/assignments", {headers: hdr()}),
+        api("/api/dash/doctors", {headers: hdr()}),
+        api("/api/dash/doctor-assignments", {headers: hdr()})
+      ]);
+
+    const patientOptions =
+      '<option value="">Select patient</option>' +
+      patients.map(p =>
+        `<option value="${p.id}">${esc(p.name)} (ID: ${p.id})</option>`
+      ).join("");
+
+    $("assignPatient").innerHTML = patientOptions;
+    $("assignDoctorPatient").innerHTML = patientOptions;
+
+    $("assignWorker").innerHTML =
+      '<option value="">Select healthworker</option>' +
+      workers.map(w =>
+        `<option value="${w.id}">${esc(w.name)} (ID: ${w.id})</option>`
+      ).join("");
+
+    $("assignDoctor").innerHTML =
+      '<option value="">Select doctor</option>' +
+      doctors.map(d =>
+        `<option value="${d.id}">${esc(d.name)} (ID: ${d.id})</option>`
+      ).join("");
+
+    $("assignmentList").innerHTML = assignments.length
+      ? assignments.map(a => `
+          <div class="chip" style="display:block;margin:8px 0">
+            <b>${esc(a.patient_name)}</b>
+            → ${esc(a.worker_name)}
+          </div>
+        `).join("")
+      : "<p>No healthworker assignments yet.</p>";
+
+    $("doctorAssignmentList").innerHTML = doctorAssignments.length
+      ? doctorAssignments.map(a => `
+          <div class="chip" style="display:block;margin:8px 0">
+            <b>${esc(a.patient_name)}</b>
+            → Dr. ${esc(a.doctor_name)}
+          </div>
+        `).join("")
+      : "<p>No doctor assignments yet.</p>";
+
+  } catch (error) {
+    console.error("Assignment loading failed:", error);
+  }
+}
+
+async function assignPatientToWorker() {
+  if (S.role !== "admin") {
+    return toast("Only admin can assign patients.");
+  }
+
+  const patientId = $("assignPatient").value;
+  const workerId = $("assignWorker").value;
+
+  if (!patientId || !workerId) {
+    toast("Please select both patient and healthworker.");
+    return;
+  }
+
+  try {
+    await api("/api/dash/assign", {
+      method: "POST",
+      headers: {
+        ...hdr(),
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        patient_id: Number(patientId),
+        worker_id: Number(workerId)
+      })
+    });
+
+    toast("Patient assigned to healthworker successfully!");
+    await loadAssignmentPanel();
+
+  } catch (error) {
+    console.error("Healthworker assignment failed:", error);
+  }
+}
+async function assignPatientToDoctor() {
+  const patientId = $("assignDoctorPatient").value;
+  const doctorId = $("assignDoctor").value;
+
+  if (!patientId || !doctorId) {
+    toast("Please select both patient and doctor.");
+    return;
+  }
+
+  try {
+    await api("/api/dash/assign-doctor", {
+      method: "POST",
+      headers: {
+        ...hdr(),
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        patient_id: Number(patientId),
+        worker_id: Number(doctorId)
+      })
+    });
+
+    toast("Patient assigned to doctor successfully!");
+    await loadAssignmentPanel();
+
+  } catch (error) {
+    console.error("Doctor assignment failed:", error);
+  }
+}
+
+async function loadWorkerPatients() {
+  if (S.role !== "worker") {
+    return toast("You are not authorized to access this section.");
+  }
+
+  $("workerPatientDetails").classList.add("hide");
+  $("workerPatientPanel").classList.remove("hide");
+  $("workerPatients").textContent = "Loading assigned patients...";
+
+  try {
+    const patients = await api("/api/dash/patients", {
+      headers: hdr()
+    });
+
+    $("workerPatients").innerHTML = patients.length
+      ? patients.map(p => `
+          <div class="med">
+            <b>👤 ${esc(p.name)}</b>
+            <span class="chip">Patient ID: ${p.id}</span>
+            <button class="sm" onclick="viewWorkerPatient(${p.id})">
+              View History
+            </button>
+          </div>
+        `).join("")
+      : '<p class="empty">No patients assigned to you yet.</p>';
+
+  } catch (error) {
+    $("workerPatients").textContent = "Unable to load patients.";
+    console.error("Healthworker patient loading failed:", error);
+  }
+}
+
+async function viewWorkerPatient(pid) {
+  if (S.role !== "worker") {
+    return toast("You are not authorized to access this information.");
+  }
+
+  try {
+    const p = await api(`/api/dash/patients/${pid}`, {
+      headers: hdr()
+    });
+
+    const details = Object.entries(p)
+      .filter(([key]) => key !== "id")
+      .map(([key, value]) => {
+        const label = key
+          .replace(/_/g, " ")
+          .replace(/\b\w/g, c => c.toUpperCase());
+
+        const display =
+          value === null || value === undefined || value === ""
+            ? "Not available"
+            : typeof value === "object"
+              ? JSON.stringify(value, null, 2)
+              : String(value);
+
+        return `
+          <div class="med">
+            <b>${esc(label)}</b>
+            <p style="white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0">
+              ${esc(display)}
+            </p>
+          </div>
+        `;
+      }).join("");
+
+    $("workerPatientInfo").innerHTML = `
+      <h2>Patient History</h2>
+      <span class="chip">Patient ID: ${p.id}</span>
+      ${details || '<p class="empty">No history available.</p>'}
+    `;
+
+    $("workerPatientPanel").classList.add("hide");
+    $("workerPatientDetails").classList.remove("hide");
+    window.scrollTo(0, 0);
+
+  } catch (error) {
+    console.error("Patient history loading failed:", error);
+    toast("Unable to load patient history.");
+  }
+}
+async function loadDoctorPatients() {
+  if (S.role !== "doctor") {
+    return toast("You are not authorized to access this section.");
+  }
+
+  $("doctorPatientDetails").classList.add("hide");
+  $("doctorPatientList").classList.remove("hide");
+  $("doctorPatients").textContent = "Loading assigned patients...";
+
+  try {
+    const patients = await api("/api/dash/patients", {
+      headers: hdr()
+    });
+
+    $("doctorPatients").innerHTML = patients.length
+      ? patients.map(p => `
+          <div class="med">
+            <b>👤 ${esc(p.name)}</b>
+            <span class="chip">Patient ID: ${p.id}</span>
+            <button class="sm" onclick="viewDoctorPatient(${p.id})">
+              View Details
+            </button>
+          </div>
+        `).join("")
+      : '<p class="empty">No patients have been assigned to you yet.</p>';
+
+  } catch (error) {
+    $("doctorPatients").textContent = "Unable to load assigned patients.";
+    console.error("Doctor patient loading failed:", error);
+  }
+}
+
+async function viewDoctorPatient(pid) {
+  if (S.role !== "doctor") {
+    return toast("You are not authorized to access this information.");
+  }
+
+  try {
+    const p = await api(`/api/dash/patients/${pid}`, {
+      headers: hdr()
+    });
+
+    const details = Object.entries(p)
+      .filter(([key]) => key !== "id")
+      .map(([key, value]) => {
+        const label = key
+          .replace(/_/g, " ")
+          .replace(/\b\w/g, c => c.toUpperCase());
+
+        let display = value;
+
+        if (value === null || value === undefined || value === "") {
+          display = "Not available";
+        } else if (typeof value === "object") {
+          display = JSON.stringify(value, null, 2);
+        }
+
+        return `
+          <div class="med">
+            <b>${esc(label)}</b>
+            <p style="white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0">
+              ${esc(display)}
+            </p>
+          </div>
+        `;
+      }).join("");
+
+    $("doctorPatientInfo").innerHTML = `
+      <h2>Patient Details</h2>
+      <span class="chip">Patient ID: ${p.id}</span>
+      ${details || '<p class="empty">No additional patient information available.</p>'}
+    `;
+
+    $("doctorPatientList").classList.add("hide");
+    $("doctorPatientDetails").classList.remove("hide");
+
+    window.scrollTo(0, 0);
+
+  } catch (error) {
+    console.error("Patient details loading failed:", error);
+  }
+}
+
+
 const LIB=[["Maternal","Go for at least 4 antenatal check-ups during pregnancy.","गर्भावस्था में कम से कम 4 बार जांच कराएं।"],
 ["Maternal","Take iron and folic acid tablets daily as advised, and eat green leafy vegetables.","सलाह अनुसार रोज़ आयरन और फोलिक एसिड की गोली लें और हरी पत्तेदार सब्जियां खाएं।"],
 ["Child","Breastfeed only for the first 6 months.","पहले 6 महीने सिर्फ मां का दूध पिलाएं।"],
@@ -462,6 +1026,86 @@ function renderLib(){const hi=S.language==="Hindi",cs=["All",...new Set(LIB.map(
   $("lib").innerHTML=LIB.filter(x=>cat==="All"||x[0]===cat).map(x=>{const t=hi?x[2]:x[1];return `<div class="card li"><span class="chip">${x[0]}</span><p>${esc(t)}</p><button class="alt sm" style="margin:0" data-t="${esc(t)}" data-l="${hi?"hi-IN":"en-IN"}" onclick="speak(this.dataset.t,this.dataset.l)">🔊 Listen</button></div>`}).join("")}
 function renderFA(){const hi=S.language==="Hindi";
   $("fa").innerHTML=FA.map(x=>{const t=hi?x[2]:x[1];return `<details class="fa"><summary>${x[0]}</summary><p>${esc(t)}</p><button class="alt sm" style="margin:0 0 12px" data-t="${esc(t)}" data-l="${hi?"hi-IN":"en-IN"}" onclick="speak(this.dataset.t,this.dataset.l)">🔊 Listen</button></details>`}).join("")}
+async function loadProfile() {
+  try {
+    const data = await api("/api/profile", {
+      headers: hdr()
+    });
+
+    $("profileName").value = data.name || "";
+    $("profilePhone").value = data.phone || "";
+    $("profileDob").value = data.date_of_birth || "";
+    $("profileSex").value = data.sex || "";
+    $("profileBlood").value = data.blood_group || "";
+    $("profileAddress").value = data.address || "";
+
+  } catch (error) {
+    console.error("Profile loading error:", error);
+  }
+}
+
+
+async function saveProfile(event) {
+  event.preventDefault();
+
+  const profileData = {
+    name: $("profileName").value.trim(),
+    phone: $("profilePhone").value.trim(),
+    date_of_birth: $("profileDob").value || null,
+    sex: $("profileSex").value || null,
+    blood_group: $("profileBlood").value || null,
+    address: $("profileAddress").value.trim() || null
+  };
+
+  try {
+    const result = await api("/api/profile", {
+      method: "PUT",
+      headers: {
+        ...hdr(),
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(profileData)
+    });
+
+    // Update the locally stored user details
+S.name = result.profile.name;
+localStorage.setItem("vv", JSON.stringify(S));
+
+// Update dashboard and header
+$("uname").textContent = (S.role === "doctor" ? "Dr. " : "") + S.name;
+$("mname").textContent = (S.role === "doctor" ? "Dr. " : "") + S.name;
+$("av").textContent = (S.name.trim()[0] || "U").toUpperCase();
+$("hello").textContent =
+  (new Date().getHours() < 12 ? "Good morning, " :
+   new Date().getHours() < 17 ? "Good afternoon, " : "Good evening, ") +
+  (S.role === "doctor" ? "Dr. " : "") + S.name;
+
+// Sync updated details with the current session
+S.name = result.profile.name;
+S.phone = result.profile.phone;
+
+localStorage.setItem("vv", JSON.stringify(S));
+
+// Update header
+const displayName = (S.role === "doctor" ? "Dr. " : "") + S.name;
+$("uname").textContent = displayName;
+$("mname").textContent = displayName;
+$("av").textContent = (S.name.trim()[0] || "U").toUpperCase();
+
+// Update dashboard greeting
+const hour = new Date().getHours();
+const greeting = hour < 12 ? "Good morning, " :
+                 hour < 17 ? "Good afternoon, " : "Good evening, ";
+
+$("hello").textContent = greeting + displayName;
+
+toast(result.message || "Profile updated successfully");
+
+  } catch (error) {
+    console.error("Profile update error:", error);
+  }
+}
+
 async function setPw(){await api("/api/set-password",{method:"POST",headers:{...hdr(),"Content-Type":"application/json"},body:JSON.stringify({new_password:$("npw").value})});
   $("npw").value="";$("pwm").classList.add("hide");toast("Password saved. You can now log in with your email or phone.")}
 function sos(){go("t6")}

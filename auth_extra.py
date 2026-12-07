@@ -114,7 +114,7 @@ def google(g: GoogleIn, s: Session = Depends(db)):
     key = "google:" + d["email"].lower()          # stored in the phone column, so no database change is needed
     u = s.query(User).filter_by(phone=key).first()
     if not u:
-        role = g.role if g.role in ("patient", "doctor", "worker") else "patient"
+        role = g.role if g.role in ("patient", "worker") else "patient"
         u = User(name=d.get("name") or d["email"].split("@")[0], phone=key, password=hp(secrets.token_hex(16)),
                  role=role, language=g.language, lang_code=g.lang_code)
         s.add(u); s.commit()

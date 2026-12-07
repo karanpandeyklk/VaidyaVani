@@ -1,6 +1,6 @@
 
 """VaidyaVani - AI healthcare communication assistant (FastAPI backend)."""
-
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 import os
 from dotenv import load_dotenv
 
@@ -24,8 +24,10 @@ from fastapi import (
     File,
     Header,
 )
+
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
+
 from pydantic import BaseModel
 
 from sqlalchemy import (
@@ -34,8 +36,13 @@ from sqlalchemy import (
     Integer,
     String,
     Text,
+    Date,
     ForeignKey,
+    inspect,
+    text,
 )
+
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import declarative_base, sessionmaker, Session
 
 from rag.rag_service import get_relevant_context
@@ -80,6 +87,7 @@ Base = declarative_base()
 # Database models
 # ---------------------------------------------------------------------------
 
+
 class User(Base):
     __tablename__ = "users"
 
@@ -91,6 +99,12 @@ class User(Base):
     language = Column(String, default="Hindi")
     lang_code = Column(String, default="hi-IN")
     caregiver = Column(String, default="")
+
+    # Patient profile details
+    date_of_birth = Column(Date, nullable=True)
+    sex = Column(String(20), nullable=True)
+    address = Column(Text, nullable=True)
+    blood_group = Column(String(5), nullable=True)
 
 
 class Prescription(Base):
@@ -125,11 +139,113 @@ class DoseLog(Base):
     reminder_id = Column(Integer)
     day = Column(String)
 
+class PatientAssignment(Base):
+    __tablename__ = "patient_assignments"
 
+    id = Column(Integer, primary_key=True)
+
+    patient_id = Column(
+        Integer,
+        ForeignKey("users.id"),
+        unique=True,
+        nullable=False
+    )
+
+    worker_id = Column(
+        Integer,
+        ForeignKey("users.id"),
+        nullable=False
+    )
+
+    assigned_by = Column(
+        Integer,
+        ForeignKey("users.id"),
+        nullable=False
+    )
+
+    assigned_at = Column(
+        String,
+        default=lambda: dt.datetime.now().isoformat()
+    )
+
+class DoctorAssignment(Base):
+    __tablename__ = "doctor_assignments"
+
+    id = Column(Integer, primary_key=True)
+
+    patient_id = Column(
+        Integer,
+        ForeignKey("users.id"),
+        unique=True,
+        nullable=False
+    )
+
+    doctor_id = Column(
+        Integer,
+        ForeignKey("users.id"),
+        nullable=False
+    )
+
+    assigned_by = Column(
+        Integer,
+        ForeignKey("users.id"),
+        nullable=False
+    )
+
+    assigned_at = Column(
+        String,
+        default=lambda: dt.datetime.now().isoformat()
+    )
+
+# Create tables that do not already exist.
 Base.metadata.create_all(engine)
 
-app = FastAPI(title="VaidyaVani")
 
+# ---------------------------------------------------------------------------
+# Database schema compatibility
+# ---------------------------------------------------------------------------
+
+def ensure_profile_columns():
+    """
+    Add missing patient profile columns to existing SQLite/PostgreSQL
+    users tables without removing existing data.
+    """
+
+    inspector = inspect(engine)
+
+    if not inspector.has_table("users"):
+        return
+
+    existing_columns = {
+        column["name"]
+        for column in inspector.get_columns("users")
+    }
+
+    required_columns = {
+        "date_of_birth": "DATE",
+        "sex": "VARCHAR(20)",
+        "address": "TEXT",
+        "blood_group": "VARCHAR(5)",
+    }
+
+    with engine.begin() as connection:
+
+        for column_name, column_type in required_columns.items():
+
+            if column_name not in existing_columns:
+
+                connection.execute(
+                    text(
+                        f"ALTER TABLE users "
+                        f"ADD COLUMN {column_name} {column_type}"
+                    )
+                )
+
+
+ensure_profile_columns()
+
+app = FastAPI(title="VaidyaVani")
+bearer_scheme = HTTPBearer(auto_error=False)
 
 # ---------------------------------------------------------------------------
 # Database and authentication helpers
@@ -151,23 +267,19 @@ def hp(password):
 
 
 def me(
-    authorization: str = Header(None),
+    credentials: HTTPAuthorizationCredentials = Depends(bearer_scheme),
     s: Session = Depends(db),
 ) -> User:
-
     try:
-        if not authorization:
+        if not credentials:
             raise ValueError("Missing authorization header")
 
-        parts = authorization.split()
-
-        if len(parts) != 2 or parts[0].lower() != "bearer":
-            raise ValueError("Invalid authorization header")
+        token = credentials.credentials
 
         uid = jwt.decode(
-            parts[1],
+            token,
             SECRET,
-            algorithms=["HS256"],
+            algorithms=["HS256"]
         )["uid"]
 
         user = s.get(User, uid)
@@ -177,10 +289,11 @@ def me(
 
         return user
 
-    except Exception:
+    except Exception as e:
+        print("AUTHENTICATION ERROR:", repr(e))
         raise HTTPException(
             status_code=401,
-            detail="Please log in again",
+            detail="Please log in again"
         )
 
 
@@ -226,6 +339,15 @@ class Login(BaseModel):
     password: str
 
 
+class ProfileUpdate(BaseModel):
+    name: str | None = None
+    phone: str | None = None
+    date_of_birth: dt.date | None = None
+    sex: str | None = None
+    address: str | None = None
+    blood_group: str | None = None
+
+
 class Ask(BaseModel):
     question: str
     prescription_id: int | None = None
@@ -245,6 +367,12 @@ def register(
     r: Reg,
     s: Session = Depends(db),
 ):
+
+    if r.role not in ("patient", "doctor", "worker"):
+        raise HTTPException(
+        status_code=403,
+        detail="Invalid registration role",
+    )
 
     if s.query(User).filter_by(phone=r.phone).first():
         raise HTTPException(
@@ -294,6 +422,199 @@ def login(
         "role": user.role,
         "language": user.language,
         "lang_code": user.lang_code,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Patient Profile APIs
+# ---------------------------------------------------------------------------
+
+@app.get("/api/profile")
+def get_profile(
+    u: User = Depends(me),
+):
+
+    return {
+        "id": u.id,
+        "name": u.name,
+        "phone": u.phone,
+        "role": u.role,
+        "language": u.language,
+        "lang_code": u.lang_code,
+        "caregiver": u.caregiver,
+        "date_of_birth": (
+            u.date_of_birth.isoformat()
+            if u.date_of_birth else None
+        ),
+        "sex": u.sex,
+        "address": u.address,
+        "blood_group": u.blood_group,
+    }
+
+
+@app.put("/api/profile")
+def update_profile(
+    r: ProfileUpdate,
+    u: User = Depends(me),
+    s: Session = Depends(db),
+):
+
+    updates = r.model_dump(exclude_unset=True)
+
+    if not updates:
+        raise HTTPException(
+            status_code=400,
+            detail="No profile details provided",
+        )
+
+    # Validate name.
+    if "name" in updates:
+
+        if updates["name"] is None or not updates["name"].strip():
+            raise HTTPException(
+                status_code=400,
+                detail="Name cannot be empty",
+            )
+
+        u.name = updates["name"].strip()
+
+    # Validate phone.
+    if "phone" in updates:
+
+        if updates["phone"] is None or not updates["phone"].strip():
+            raise HTTPException(
+                status_code=400,
+                detail="Phone number cannot be empty",
+            )
+
+        new_phone = updates["phone"].strip()
+
+        existing_user = (
+            s.query(User)
+            .filter(
+                User.phone == new_phone,
+                User.id != u.id,
+            )
+            .first()
+        )
+
+        if existing_user:
+            raise HTTPException(
+                status_code=400,
+                detail="Phone number already registered",
+            )
+
+        u.phone = new_phone
+
+    # Validate date of birth.
+    if "date_of_birth" in updates:
+
+        dob = updates["date_of_birth"]
+
+        if dob is not None and dob > dt.date.today():
+            raise HTTPException(
+                status_code=400,
+                detail="Date of birth cannot be in the future",
+            )
+
+        u.date_of_birth = dob
+
+    # Validate sex.
+    if "sex" in updates:
+
+        sex = updates["sex"]
+
+        if sex is not None:
+
+            sex = sex.strip().title()
+
+            allowed_sex = (
+                "Male",
+                "Female",
+                "Other",
+            )
+
+            if sex not in allowed_sex:
+                raise HTTPException(
+                    status_code=400,
+                    detail="Sex must be Male, Female or Other",
+                )
+
+        u.sex = sex
+
+    # Validate address.
+    if "address" in updates:
+
+        address = updates["address"]
+
+        if address is not None:
+            address = address.strip()
+
+            if len(address) > 1000:
+                raise HTTPException(
+                    status_code=400,
+                    detail="Address is too long",
+                )
+
+        u.address = address
+
+    # Validate blood group.
+    if "blood_group" in updates:
+
+        blood_group = updates["blood_group"]
+
+        if blood_group is not None:
+
+            blood_group = blood_group.strip().upper()
+
+            allowed_groups = (
+                "A+",
+                "A-",
+                "B+",
+                "B-",
+                "AB+",
+                "AB-",
+                "O+",
+                "O-",
+            )
+
+            if blood_group not in allowed_groups:
+                raise HTTPException(
+                    status_code=400,
+                    detail="Invalid blood group",
+                )
+
+        u.blood_group = blood_group
+
+    try:
+
+        s.commit()
+        s.refresh(u)
+
+    except IntegrityError:
+
+        s.rollback()
+
+        raise HTTPException(
+            status_code=400,
+            detail="Phone number already registered",
+        )
+
+    return {
+        "ok": True,
+        "message": "Profile updated successfully",
+        "profile": {
+            "id": u.id,
+            "name": u.name,
+            "phone": u.phone,
+            "date_of_birth": (
+                u.date_of_birth.isoformat()
+                if u.date_of_birth else None
+            ),
+            "sex": u.sex,
+            "address": u.address,
+            "blood_group": u.blood_group,
+        },
     }
 
 
@@ -363,6 +684,7 @@ def gem(parts, system=None, json_mode=False):
         }
 
     try:
+
         response = httpx.post(
             "https://api.openai.com/v1/chat/completions",
             headers={
@@ -422,6 +744,7 @@ async def upload(
     )
 
     try:
+
         response_text = gem(
             [
                 {"image": (mime_type, image_data)},
@@ -497,17 +820,17 @@ def ask(
     u: User = Depends(me),
     s: Session = Depends(db),
 ):
-    # 1. Validate the question.
+
     if not q.question.strip():
         raise HTTPException(
             status_code=400,
             detail="Please enter a question",
         )
 
-    # 2. Retrieve the patient's prescription.
     prescription_context = ""
 
     if q.prescription_id is not None:
+
         prescription = s.get(
             Prescription,
             q.prescription_id,
@@ -518,7 +841,9 @@ def ask(
                 status_code=404,
                 detail="Prescription not found",
             )
+
     else:
+
         prescription = (
             s.query(Prescription)
             .filter_by(user_id=u.id)
@@ -529,8 +854,6 @@ def ask(
     if prescription:
         prescription_context = str(prescription.data)
 
-    # 3. Search medical PDFs using both the question
-    # and the prescription information.
     retrieval_query = q.question
 
     if prescription_context:
@@ -538,12 +861,14 @@ def ask(
         retrieval_query += prescription_context
 
     try:
+
         medical_context, sources = get_relevant_context(
             retrieval_query,
             top_k=3,
         )
 
     except Exception:
+
         raise HTTPException(
             status_code=503,
             detail=(
@@ -552,9 +877,8 @@ def ask(
             ),
         )
 
-    # 4. Stop only if BOTH prescription and medical
-    # reference information are unavailable.
     if not prescription_context and not medical_context:
+
         return {
             "answer": (
                 "Sorry, the available medical documents and prescription "
@@ -564,7 +888,6 @@ def ask(
             "sources": [],
         }
 
-    # 5. Strict medical instructions.
     system_prompt = (
         f"You are VaidyaVani, a medical information assistant "
         f"for rural India. Answer in {u.language} using simple "
@@ -605,7 +928,6 @@ def ask(
         "with their doctor."
     )
 
-    # 6. Prepare the user's message.
     user_message = f"""
 Patient's prescription:
 {prescription_context if prescription_context else "No prescription available."}
@@ -617,13 +939,11 @@ Patient's question:
 {q.question}
 """
 
-    # 7. Generate the AI answer.
     answer = gem(
         [{"text": user_message}],
         system=system_prompt,
     )
 
-    # 8. Return the answer and references.
     return {
         "answer": answer,
         "sources": sources,
@@ -639,6 +959,7 @@ def get_reminders(
     u: User = Depends(me),
     s: Session = Depends(db),
 ):
+
     reminders = (
         s.query(Reminder)
         .filter_by(user_id=u.id)
@@ -664,6 +985,7 @@ def create_reminder(
     u: User = Depends(me),
     s: Session = Depends(db),
 ):
+
     if not r.medicine.strip():
         raise HTTPException(
             status_code=400,
@@ -721,6 +1043,7 @@ def taken(
     ).first()
 
     if not existing_log:
+
         s.add(
             DoseLog(
                 user_id=u.id,
@@ -771,7 +1094,7 @@ def stats(
     s: Session = Depends(db),
 ):
 
-    if u.role not in ("admin", "worker", "doctor"):
+    if u.role not in ("admin", "worker"):
         raise HTTPException(
             status_code=403,
             detail="Not allowed",
@@ -781,6 +1104,7 @@ def stats(
     by_language = {}
 
     for prescription in prescriptions:
+
         language = prescription.language
 
         by_language[language] = (
@@ -828,10 +1152,7 @@ def sw():
 
 @app.get("/.well-known/assetlinks.json")
 def assetlinks():
-    return FileResponse(
-        "static/assetlinks.json",
-        media_type="application/json",
-    )
+    return FileResponse("static/assetlinks.json")
 
 
 app.mount(
@@ -844,10 +1165,13 @@ app.mount(
 # ---------------------------------------------------------------------------
 # Additional routers
 # ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
+# Additional routers
+# ---------------------------------------------------------------------------
 
-from auth_extra import router
+from auth_extra import router as auth_router
 
-app.include_router(router)
+app.include_router(auth_router)
 
 from dashboard import router as dash_router
 

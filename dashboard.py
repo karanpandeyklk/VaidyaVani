@@ -4,16 +4,30 @@ Enable by adding these two lines at the very END of main.py (after the auth_extr
     app.include_router(dash_router)
 Needs the DoseLog model and the updated taken() in main.py (see the notes in chat).
 """
+
+
+
 import os, json, datetime as dt
 from collections import Counter, defaultdict
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from sqlalchemy import text
 from sqlalchemy.orm import Session
-from main import User, Prescription, Reminder, DoseLog, db, me, SessionLocal, OPENAI_KEY
+from main import (
+    User,
+    Prescription,
+    Reminder,
+    DoseLog,
+    PatientAssignment,
+    DoctorAssignment,
+    db,
+    me,
+    SessionLocal,
+    OPENAI_KEY,
+)
 
 router = APIRouter(prefix="/api/dash")
-STAFF = ("admin", "worker", "doctor")
+STAFF = ("admin", "worker")
 ROLES = ("patient", "worker", "doctor", "admin")
 
 
@@ -22,11 +36,33 @@ def staff(u: User = Depends(me)):
     if not u or u.role not in STAFF: raise HTTPException(403, "Not allowed")
     return u
 
+def patient_staff(u: User = Depends(me)):
+    if not u or u.role not in ("admin", "worker", "doctor"):
+        raise HTTPException(403, "Not allowed")
+    return u
+
 def admin(u: User = Depends(me)):
     if not u or u.role != "admin": raise HTTPException(403, "Admins only")
     return u
 
+def visible_patient_ids(u: User, s: Session):
+    # Admins can access every patient.
+    if u.role == "admin":
+        return None
 
+    # Doctors can access only their assigned patients.
+    if u.role == "doctor":
+        assignments = s.query(DoctorAssignment).filter_by(
+            doctor_id=u.id
+        ).all()
+        return {a.patient_id for a in assignments}
+
+    # Healthworkers can access only their assigned patients.
+    assignments = s.query(PatientAssignment).filter_by(
+        worker_id=u.id
+    ).all()
+
+    return {a.patient_id for a in assignments}
 def bootstrap_admins():
     """Set ADMIN_PHONES=9876543210,google:you@gmail.com, register that account once, restart the server."""
     phones = [p.strip() for p in os.getenv("ADMIN_PHONES", "").split(",") if p.strip()]
@@ -82,7 +118,9 @@ def overview(u: User = Depends(staff), s: Session = Depends(db)):
 
     return {
         "patients": len(pts),
-        "staff": s.query(User).filter(User.role.in_(("worker", "doctor"))).count(),
+"staff": s.query(User).filter_by(role="worker").count(),
+"healthworkers": s.query(User).filter_by(role="worker").count(),
+"admins": s.query(User).filter_by(role="admin").count(),
         "prescriptions": len(pxs),
         "doses_today": total, "taken_today": taken,
         "adherence_today_pct": round(100 * taken / total) if total else 0,
@@ -98,7 +136,8 @@ def overview(u: User = Depends(staff), s: Session = Depends(db)):
 
 # ---------- patients ----------
 @router.get("/patients")
-def patients(u: User = Depends(staff), s: Session = Depends(db)):
+def patients(u: User = Depends(patient_staff), s: Session = Depends(db)):
+    allowed_ids = visible_patient_ids(u, s)
     now = dt.datetime.now(); td = now.date().isoformat()
     rems = defaultdict(list)
     for r in s.query(Reminder).all(): rems[r.user_id].append(r)
@@ -106,7 +145,12 @@ def patients(u: User = Depends(staff), s: Session = Depends(db)):
     for p in s.query(Prescription).order_by(Prescription.id.desc()):
         last.setdefault(p.user_id, (p.created or "")[:10])
     out = []
-    for p in s.query(User).filter_by(role="patient").all():
+    query = s.query(User).filter_by(role="patient")
+
+    if allowed_ids is not None:
+        query = query.filter(User.id.in_(allowed_ids))
+
+    for p in query.all():
         st = [dose_state(r, now, td) for r in rems[p.id]]
         miss = st.count("missed")
         out.append({"id": p.id, "name": p.name, "phone": p.phone if u.role == "admin" else mask(p.phone),
@@ -118,7 +162,12 @@ def patients(u: User = Depends(staff), s: Session = Depends(db)):
 
 
 @router.get("/patients/{pid}")
-def patient(pid: int, u: User = Depends(staff), s: Session = Depends(db)):
+def patient(pid: int, u: User = Depends(patient_staff), s: Session = Depends(db)):
+
+    allowed_ids = visible_patient_ids(u, s)
+
+    if allowed_ids is not None and pid not in allowed_ids:
+        raise HTTPException(403, "You are not assigned to this patient")
     p = s.get(User, pid)
     if not p or p.role != "patient": raise HTTPException(404, "Patient not found")
     now = dt.datetime.now(); td = now.date().isoformat()
@@ -138,22 +187,195 @@ def patient(pid: int, u: User = Depends(staff), s: Session = Depends(db)):
 
 # ---------- user management (admin) ----------
 class RoleIn(BaseModel): role: str
+class AssignmentIn(BaseModel):
+    patient_id: int
+    worker_id: int
 
+
+@router.get("/workers")
+def get_workers(u: User = Depends(admin), s: Session = Depends(db)):
+    workers = s.query(User).filter_by(role="worker").all()
+
+    return [
+        {
+            "id": w.id,
+            "name": w.name,
+            "phone": mask(w.phone)
+        }
+        for w in workers
+    ]
+@router.get("/doctors")
+def get_doctors(u: User = Depends(admin), s: Session = Depends(db)):
+    doctors = s.query(User).filter_by(role="doctor").all()
+
+    return [
+        {
+            "id": d.id,
+            "name": d.name,
+            "phone": mask(d.phone)
+        }
+        for d in doctors
+    ]
+
+
+@router.post("/assign-doctor")
+def assign_patient_to_doctor(
+    data: AssignmentIn,
+    u: User = Depends(admin),
+    s: Session = Depends(db)
+):
+    patient = s.get(User, data.patient_id)
+    doctor = s.get(User, data.worker_id)
+
+    if not patient or patient.role != "patient":
+        raise HTTPException(404, "Patient not found")
+
+    if not doctor or doctor.role != "doctor":
+        raise HTTPException(404, "Doctor not found")
+
+    assignment = s.query(DoctorAssignment).filter_by(
+        patient_id=data.patient_id
+    ).first()
+
+    if assignment:
+        assignment.doctor_id = data.worker_id
+        assignment.assigned_by = u.id
+        assignment.assigned_at = dt.datetime.now().isoformat()
+    else:
+        assignment = DoctorAssignment(
+            patient_id=data.patient_id,
+            doctor_id=data.worker_id,
+            assigned_by=u.id
+        )
+        s.add(assignment)
+
+    s.commit()
+
+    return {
+        "ok": True,
+        "message": "Patient assigned to doctor successfully",
+        "patient_id": data.patient_id,
+        "doctor_id": data.worker_id
+    }
+
+
+@router.get("/doctor-assignments")
+def get_doctor_assignments(
+    u: User = Depends(admin),
+    s: Session = Depends(db)
+):
+    assignments = s.query(DoctorAssignment).all()
+    result = []
+
+    for a in assignments:
+        patient = s.get(User, a.patient_id)
+        doctor = s.get(User, a.doctor_id)
+
+        if not patient or not doctor:
+            continue
+
+        result.append({
+            "patient_id": patient.id,
+            "patient_name": patient.name,
+            "doctor_id": doctor.id,
+            "doctor_name": doctor.name,
+            "assigned_at": a.assigned_at
+        })
+
+    return result
+
+@router.post("/assign")
+def assign_patient(
+    data: AssignmentIn,
+    u: User = Depends(admin),
+    s: Session = Depends(db)
+):
+    patient = s.get(User, data.patient_id)
+    worker = s.get(User, data.worker_id)
+
+    if not patient or patient.role != "patient":
+        raise HTTPException(404, "Patient not found")
+
+    if not worker or worker.role != "worker":
+        raise HTTPException(404, "Healthworker not found")
+
+    assignment = s.query(PatientAssignment).filter_by(
+        patient_id=data.patient_id
+    ).first()
+
+    if assignment:
+        assignment.worker_id = data.worker_id
+        assignment.assigned_by = u.id
+        assignment.assigned_at = dt.datetime.now().isoformat()
+    else:
+        assignment = PatientAssignment(
+            patient_id=data.patient_id,
+            worker_id=data.worker_id,
+            assigned_by=u.id
+        )
+        s.add(assignment)
+
+    s.commit()
+
+    return {
+        "ok": True,
+        "message": "Patient assigned successfully",
+        "patient_id": data.patient_id,
+        "worker_id": data.worker_id
+    }
+
+@router.get("/assignments")
+def get_assignments(
+    u: User = Depends(admin),
+    s: Session = Depends(db)
+):
+    assignments = s.query(PatientAssignment).all()
+
+    result = []
+
+    for a in assignments:
+        patient = s.get(User, a.patient_id)
+        worker = s.get(User, a.worker_id)
+
+        if not patient or not worker:
+            continue
+
+        result.append({
+            "patient_id": patient.id,
+            "patient_name": patient.name,
+            "worker_id": worker.id,
+            "worker_name": worker.name,
+            "assigned_at": a.assigned_at
+        })
+
+    return result
 @router.get("/users")
 def users(u: User = Depends(admin), s: Session = Depends(db)):
     return [{"id": x.id, "name": x.name, "phone": x.phone, "role": x.role, "language": x.language}
             for x in s.query(User).order_by(User.id.desc())]
-
 @router.post("/users/{uid}/role")
 def set_role(uid: int, r: RoleIn, u: User = Depends(admin), s: Session = Depends(db)):
-    if r.role not in ROLES: raise HTTPException(400, "Unknown role")
-    if uid == u.id: raise HTTPException(400, "You cannot change your own role")
+    if r.role not in ROLES:
+        raise HTTPException(400, "Unknown role")
+
+    if uid == u.id:
+        raise HTTPException(400, "You cannot change your own role")
+
     x = s.get(User, uid)
-    if not x: raise HTTPException(404, "User not found")
-    x.role = r.role; s.commit()
-    return {"ok": True}
 
+    if not x:
+        raise HTTPException(404, "User not found")
 
+    if x.role == "admin" and r.role != "admin":
+        admin_count = s.query(User).filter_by(role="admin").count()
+
+        if admin_count <= 1:
+            raise HTTPException(400, "Cannot remove the last admin")
+
+    x.role = r.role
+    s.commit()
+
+    return {"ok": True, "message": "User role updated successfully"}
 # ---------- system status (admin) ----------
 @router.get("/system")
 def system(u: User = Depends(admin), s: Session = Depends(db)):
