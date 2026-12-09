@@ -4,7 +4,7 @@
 
 VaidyaVani is an AI-driven healthcare assistance platform developed as part of the **Infosys Springboard Virtual Internship**. It helps patients understand medical prescriptions and healthcare information through simple, multilingual explanations.
 
-The platform combines AI-powered prescription reading, Retrieval-Augmented Generation (RAG), medical document search, voice assistance, medication reminders, and role-based healthcare dashboards to make healthcare information easier to understand and access.
+The platform combines AI-powered prescription reading, Retrieval-Augmented Generation (RAG), medical document search, voice assistance, medication reminders, secure authentication, and role-based healthcare dashboards to make healthcare information easier to understand and access.
 
 ---
 
@@ -18,7 +18,11 @@ VaidyaVani aims to reduce this communication gap by converting complex medical i
 
 | Feature | Description |
 |---|---|
-| User Authentication | Registration, login, and JWT-based authentication |
+| User Authentication | Secure registration, login, and JWT-based authentication |
+| Email OTP Verification | Verify email addresses using six-digit OTP codes before account creation |
+| Forgot Password | Reset forgotten passwords through email OTP verification |
+| Mobile Number Validation | Validate Indian mobile numbers using a 10-digit format starting with 6–9 |
+| Google Sign-In | Authentication through Google |
 | Role-Based Access | Separate access for Patients, Healthworkers, Doctors, and Admins |
 | Prescription Understanding | Upload prescription images and extract medicine information using AI |
 | Multilingual Support | Simple explanations in supported Indian languages |
@@ -33,7 +37,7 @@ VaidyaVani aims to reduce this communication gap by converting complex medical i
 | Healthworker Dashboard | View assigned patients and their available history |
 | Doctor Dashboard | View assigned patients and their details |
 | Admin Dashboard | Manage users, roles, patient assignments, and system information |
-| System Monitoring | Check database, AI, SMS, demo mode, secret key, and Google sign-in configuration |
+| System Monitoring | Check database, AI, email, demo mode, secret key, and Google sign-in configuration |
 | Progressive Web App | Installable web application with service-worker support |
 
 ## Role-Based Access Management
@@ -63,6 +67,39 @@ VaidyaVani supports four user roles:
 - Doctors can access only their assigned patients.
 - Patient visibility is controlled by backend role-based authorization.
 - The system prevents an administrator from removing their own admin role and protects the last remaining admin account.
+
+## Authentication and Email OTP Verification
+
+VaidyaVani implements email-based OTP verification to improve account security.
+
+### Registration Process
+
+1. The user enters their name, mobile number, email address, password, and other required details.
+2. The backend validates the registration information.
+3. Indian mobile numbers are validated using a 10-digit format starting with 6, 7, 8, or 9.
+4. A six-digit OTP is generated and sent to the registered email address using Brevo SMTP.
+5. The user enters the received OTP.
+6. After successful OTP verification, the account is created.
+
+### Forgot Password Process
+
+1. The user enters their registered email address.
+2. The application requests a password-reset OTP.
+3. The OTP is sent to the registered email address.
+4. The user verifies the OTP.
+5. The user creates a new password.
+6. The password is securely updated.
+
+### Email Service Configuration
+
+VaidyaVani uses **Brevo SMTP** for sending verification and password-reset emails.
+
+- SMTP server: `smtp-relay.brevo.com`
+- SMTP port: `587`
+- Email verification: Six-digit OTP
+- OTP expiration: 10 minutes
+- Password security: Secure password hashing
+- Email credentials: Stored in environment variables
 
 ## RAG Implementation
 
@@ -142,6 +179,8 @@ The similarity threshold is an experimental retrieval setting and requires furth
 | RAG | PyPDF, custom chunking, cosine similarity |
 | Authentication | JWT |
 | Password Security | bcrypt |
+| Email Service | Brevo SMTP |
+| OTP Verification | Python smtplib, Email OTP |
 | HTTP Client | HTTPX |
 | PWA | Service Workers, Web App Manifest |
 | Deployment | Render |
@@ -198,6 +237,7 @@ VaidyaVani/
 - Python 3.11 or newer
 - Git
 - OpenAI API key
+- Brevo SMTP account and verified sender email
 - Internet connection for API requests
 - Optional: Docker and Docker Compose
 
@@ -247,17 +287,34 @@ SECRET_KEY=your_secure_secret_key
 DATABASE_URL=sqlite:///data/vaidyavani.db
 ```
 
-Optional configuration:
+### Email OTP Configuration (Brevo SMTP)
+
+Add the following variables to your `.env` file:
+
+```env
+BREVO_SMTP_HOST=smtp-relay.brevo.com
+BREVO_SMTP_PORT=587
+BREVO_SMTP_LOGIN=your_brevo_smtp_login
+BREVO_SMTP_KEY=your_brevo_smtp_key
+BREVO_SENDER_EMAIL=your_verified_sender_email
+BREVO_SENDER_NAME=VaidyaVani
+```
+
+### Optional Configuration
 
 ```env
 GOOGLE_CLIENT_ID=your_google_client_id
-DEMO_MODE=1
-SMS_API_KEY=your_sms_provider_api_key
+DEMO_MODE=0
 ```
 
-For local development, `DEMO_MODE=1` enables the demo OTP behavior. Real SMS delivery requires a configured SMS provider and API key.
+For local development, configure all required authentication and email credentials before testing real OTP delivery.
 
-Never commit your real `.env` file or expose API keys.
+**Important:**
+
+- Never commit your actual `.env` file.
+- Never expose SMTP credentials or API keys.
+- Use placeholder values in `.env.example`.
+- Keep production secrets in your hosting provider's environment settings.
 
 ### 5. Build the Medical Knowledge Index
 
@@ -290,12 +347,25 @@ Open the application:
 
 ## API Endpoints
 
-### Authentication and Healthcare
+### Authentication
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/api/register` | Register a user |
-| POST | `/api/login` | Authenticate a user |
+| GET | `/api/config` | Retrieve application authentication configuration |
+| POST | `/api/register/send-otp` | Send email verification OTP during registration |
+| POST | `/api/register/verify-otp` | Verify OTP and create a new account |
+| POST | `/api/signin` | Authenticate an existing user |
+| POST | `/api/forgot` | Request password-reset OTP |
+| POST | `/api/reset` | Reset password after OTP verification |
+| POST | `/api/set-password` | Set account password |
+| POST | `/api/google` | Google authentication |
+
+**Note:** The legacy `/api/register` endpoint is disabled. New registrations must use email OTP verification.
+
+### Healthcare
+
+| Method | Endpoint | Description |
+|---|---|---|
 | POST | `/api/prescriptions` | Upload and analyze a prescription |
 | POST | `/api/ask` | Ask a healthcare question |
 | GET | `/api/reminders` | Retrieve medication reminders |
@@ -334,8 +404,8 @@ For production deployment:
 - Configure the production `DATABASE_URL` with PostgreSQL.
 - Set a strong custom `SECRET_KEY`.
 - Configure the required AI and authentication credentials.
-- Configure an SMS provider before enabling real OTP delivery.
-- Set `DEMO_MODE=0` only after real OTP delivery has been configured and tested.
+- Configure Brevo SMTP credentials and a verified sender email for real OTP delivery.
+- Set `DEMO_MODE=0` after real OTP delivery has been configured and tested.
 - Keep all secrets in the hosting provider's environment settings.
 - Never commit production credentials or patient information.
 
@@ -358,7 +428,11 @@ The embedding tests require a valid OpenAI API key.
 - Authentication-protected endpoints require a valid JWT.
 - Administrative APIs enforce role-based authorization.
 - Patient information is restricted according to staff assignments.
-- API keys and secrets must be stored in environment variables.
+- Registration requires email OTP verification.
+- Password recovery uses email OTP verification.
+- Indian mobile numbers are validated on the backend.
+- SMTP credentials and API keys are stored in environment variables.
+- Passwords are stored using secure password hashing.
 - Patient information and local databases should not be committed to GitHub.
 - AI-generated prescription extraction must be checked against the original prescription.
 - Similarity scores do not guarantee medical accuracy.
@@ -373,7 +447,7 @@ The embedding tests require a valid OpenAI API key.
 
 **Progress:** Milestone 3 completed
 
-The project brings together AI-based prescription understanding, multilingual communication, RAG-powered medical information retrieval, medication reminders, role-based healthcare dashboards, and Progressive Web App functionality.
+The project brings together AI-based prescription understanding, multilingual communication, RAG-powered medical information retrieval, medication reminders, role-based healthcare dashboards, secure email OTP authentication, and Progressive Web App functionality.
 
 ## Future Enhancements
 
