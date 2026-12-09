@@ -94,6 +94,7 @@ class User(Base):
     id = Column(Integer, primary_key=True)
     name = Column(String)
     phone = Column(String, unique=True)
+    email = Column(String, unique=True, nullable=True)
     password = Column(String)
     role = Column(String, default="patient")
     language = Column(String, default="Hindi")
@@ -222,11 +223,12 @@ def ensure_profile_columns():
     }
 
     required_columns = {
-        "date_of_birth": "DATE",
-        "sex": "VARCHAR(20)",
-        "address": "TEXT",
-        "blood_group": "VARCHAR(5)",
-    }
+    "date_of_birth": "DATE",
+    "sex": "VARCHAR(20)",
+    "address": "TEXT",
+    "blood_group": "VARCHAR(5)",
+    "email": "VARCHAR(255)",
+}
 
     with engine.begin() as connection:
 
@@ -367,6 +369,10 @@ def register(
     r: Reg,
     s: Session = Depends(db),
 ):
+    raise HTTPException(
+        status_code=403,
+        detail="Email verification required. Please register using email OTP."
+    )
 
     if r.role not in ("patient", "doctor", "worker"):
         raise HTTPException(

@@ -80,7 +80,19 @@ header.top{position:sticky;top:0;z-index:20;background:#073B3Af5;backdrop-filter
 .logo .mark{width:38px;height:38px;border-radius:11px;background:var(--amber);color:var(--deep);display:grid;place-items:center;font:400 22px "DM Serif Display",serif}
 .logo b{font:400 21px/1 "DM Serif Display",serif;display:block}.logo small{opacity:.7;font-size:12px}
 .tnav{display:none;gap:4px;margin-left:12px}
-.tnav button{background:transparent;color:#cfe6e2;padding:9px 12px;font-size:14.5px;border-radius:10px}
+.tnav button {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+    background: transparent;
+    color: #cfe6e2;
+    padding: 9px 12px;
+    font-size: 14.5px;
+    border-radius: 10px;
+}
 .tnav button:hover{background:#ffffff1a}.tnav button.on{background:#ffffff26;color:#fff}
 .hr{display:flex;align-items:center;gap:8px;margin-left:auto}
 .sosb{background:var(--red);padding:9px 13px;font-size:14px;border-radius:10px}
@@ -160,8 +172,13 @@ main{max-width:1080px;margin:0 auto;padding:18px 16px 110px}
 nav.bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:15}
 nav.bar button{flex:1;max-width:130px;background:transparent;color:var(--muted);font-size:12px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:12px}
 nav.bar button span{font-size:21px}nav.bar button.on{color:var(--deep);background:var(--mint)}
+/* "More" menu: phone-only list for the tabs that do not fit in the bottom bar */
+.morepanel{position:fixed;right:8px;left:8px;max-width:360px;margin-left:auto;bottom:calc(72px + env(safe-area-inset-bottom,0px));background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 40px #0004;padding:8px;z-index:16;display:grid;gap:2px}
+.morepanel button{width:100%;background:transparent;color:var(--text);text-align:left;font-weight:500;font-size:15.5px;padding:12px 14px;display:flex;align-items:center;gap:12px;border-radius:10px}
+.morepanel button span{font-size:20px}
+.morepanel button:hover,.morepanel button.on{background:var(--mint);color:var(--deep)}
 #toast{position:fixed;bottom:84px;left:16px;right:16px;max-width:560px;margin:auto;background:var(--deep);color:#fff;padding:13px 16px;border-radius:12px;z-index:30;border-left:5px solid var(--amber)}
-@media (min-width:900px){.tnav{display:flex}.mn{display:block}nav.bar{display:none}main{padding-bottom:40px}
+@media (min-width:900px){.tnav{display:flex}.mn{display:block}nav.bar{display:none}.morepanel{display:none!important}main{padding-bottom:40px}
  .c8{grid-column:span 8}.c4{grid-column:span 4}.c6{grid-column:span 6}.tiles{grid-template-columns:repeat(4,1fr)}.libg{grid-template-columns:1fr 1fr}.calls{grid-template-columns:repeat(4,1fr)}#toast{bottom:24px}}
 @media (max-width:420px){.logo small{display:none}.welcome h2{font-size:23px}.ring{width:84px;height:84px}}
 @media (prefers-reduced-motion:reduce){.wecg path{animation:none;stroke-dashoffset:0}.d-due,.tile{animation:none;transition:none}}
@@ -226,20 +243,47 @@ nav.bar button span{font-size:21px}nav.bar button.on{color:var(--deep);backgroun
         <button type="button" class="role" data-r="doctor"><span class="ic">🩺</span>Doctor<small>डॉक्टर</small></button>
         <button type="button" class="role" data-r="worker"><span class="ic">⚕️</span>Health worker<small>स्वास्थ्यकर्मी</small></button>
       </div>
-      <label for="rn">Full name</label><input id="rn" autocomplete="name">
-      <label for="rp">Phone number</label><input id="rp" inputmode="numeric" autocomplete="tel">
+      <label for="rn">Full name</label>
+<input id="rn" autocomplete="name">
+
+<label for="rp">Phone number</label>
+<input id="rp"
+       type="tel"
+       inputmode="numeric"
+       autocomplete="tel"
+       maxlength="10"
+       minlength="10"
+       pattern="[6-9][0-9]{9}"
+       placeholder="Enter 10-digit mobile number"
+       required>
+
+<label for="re">Email address</label>
+<input id="re" type="email" autocomplete="email" placeholder="Enter your email address" required>
       <label for="rw">Password</label><input id="rw" type="password" autocomplete="new-password">
       <label for="rl">Language you understand best</label>
       <select id="rl"><option value="Hindi|hi-IN">हिन्दी (Hindi, also for Bhojpuri)</option><option value="Tamil|ta-IN">தமிழ் (Tamil)</option>
         <option value="Telugu|te-IN">తెలుగు (Telugu)</option><option value="Bengali|bn-IN">বাংলা (Bengali)</option>
         <option value="Marathi|mr-IN">मराठी (Marathi)</option><option value="English|en-IN">English</option></select>
       <div id="cg"><label for="rc">Caregiver phone (alerted if you miss a dose)</label><input id="rc" inputmode="numeric"></div>
-      <button class="go" onclick="register()">Create account</button>
+      <div id="regOtpBox" class="hide">
+  <label for="regOtp">Enter the 6-digit email verification code</label>
+  <input id="regOtp" inputmode="numeric" maxlength="6"
+         autocomplete="one-time-code" placeholder="6-digit OTP">
+  <button class="go" type="button" onclick="verifyRegistration()">
+    Verify & Create Account
+  </button>
+</div>
+
+<button class="go" id="regBtn" type="button" onclick="register()">
+  Send verification code
+</button>
     </div>
     <div id="fForgot" class="hide">
       <h2 style="margin-top:18px">Reset your password</h2>
-      <p class="fine" style="margin-top:4px">Enter your email or phone number. We will send a 6-digit code.</p>
-      <label for="fph">Email or phone number</label><input id="fph" autocomplete="username">
+      <p class="fine" style="margin-top:4px">Enter your registered email address. We will send a 6-digit code.</p>
+<label for="fph">Registered email address</label>
+<input id="fph" type="email" autocomplete="username"
+       placeholder="Enter your registered email address" required>
       <div id="fp2" class="hide"><div id="demo" class="demo hide"></div>
         <label for="fpo">6-digit code</label><input id="fpo" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
         <label for="fpn">New password</label><input id="fpn" type="password" autocomplete="new-password"></div>
@@ -438,6 +482,7 @@ nav.bar button span{font-size:21px}nav.bar button.on{color:var(--deep);backgroun
 
   </main>
   <nav class="bar" id="bnav"></nav>
+  <div class="morepanel hide" id="morepanel" role="menu" aria-label="More sections"></div>
 </div>
 <div id="pwm" class="hide" style="position:fixed;inset:0;background:#0008;z-index:40;display:grid;place-items:center;padding:16px"><div class="card" style="width:100%;max-width:380px"><h3>Set a password</h3>
   <p class="fine" style="margin:0 0 8px">Use it to log in with your email or phone, even without Google.</p>
@@ -462,41 +507,202 @@ const NAV = [
   ["t9", "🩺", "Doctor Dashboard"]
 ];
 
+// Roles that may open the Overview. buildNav() and go() both use this one list,
+const OVERVIEW_ROLES = ["admin"];
+const canOverview = () => !!S && OVERVIEW_ROLES.includes(S.role);
+
+// Tabs shown in the phone bottom bar. Everything else goes into the "More" menu.
+const BAR_MAIN = ["t0", "t1", "t2", "t3", "t5"];
+
 const LBL={taken:"✔ Taken",missed:"Missed",due:"Take now",upcoming:"Later today"};
 function toast(m){const t=$("toast");t.textContent=m;t.classList.remove("hide");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.add("hide"),4500)}
 async function api(url,opt={}){const r=await fetch(url,opt);const d=await r.json().catch(()=>({}));
   if(!r.ok){toast(d.detail||"Something went wrong. Please try again.");throw d} return d}
 
+
 /* ---- auth ---- */
-function mode(m){["Login","Reg","Forgot"].forEach(k=>$("f"+k).classList.toggle("hide",k.toLowerCase()!==m));
-  $("gArea").classList.toggle("hide",m==="forgot");$("sLogin").classList.toggle("on",m==="login");$("sReg").classList.toggle("on",m==="reg");
-  if(m==="forgot"){$("fp2").classList.add("hide");$("demo").classList.add("hide");$("fpb").textContent="Send code";$("fph").value=$("lp").value}}
-async function forgotStep(){
-  if($("fp2").classList.contains("hide")){
-    const d=await api("/api/forgot",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({identifier:$("fph").value.trim()})});
-    $("fp2").classList.remove("hide");$("fpb").textContent="Reset password";
-    if(d.demo_otp){$("demo").innerHTML="Demo mode: your code is <b>"+d.demo_otp+"</b>. In the real app it arrives by SMS.";$("demo").classList.remove("hide")}
-    toast("Code sent. Enter it below.")}
-  else{await api("/api/reset",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({identifier:$("fph").value.trim(),otp:$("fpo").value,new_password:$("fpn").value})});
-    $("lp").value=$("fph").value;$("lw").value="";$("fpo").value="";$("fpn").value="";mode("login");toast("Password changed. Please log in.")}}
-async function onGoogle(resp){const reg=!$("fReg").classList.contains("hide");let language="Hindi",lang_code="hi-IN";
-  if(reg){[language,lang_code]=$("rl").value.split("|")}
-  S=await api("/api/google",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({credential:resp.credential,role:reg?role:"patient",language,lang_code})});
-  localStorage.setItem("vv",JSON.stringify(S));show();toast("Tip: set a password from your profile menu to log in with your email too.")}
-if(!S)fetch("/api/config").then(r=>r.json()).then(c=>{if(!c.google_client_id)return;
-  const sc=document.createElement("script");sc.src="https://accounts.google.com/gsi/client";sc.async=true;
-  sc.onload=()=>{google.accounts.id.initialize({client_id:c.google_client_id,callback:onGoogle});
-    google.accounts.id.renderButton($("gbtn"),{theme:"outline",size:"large",shape:"pill",text:"continue_with",width:Math.min(360,Math.max(220,$("gArea").clientWidth))});$("gfb").classList.add("hide")};
-  document.head.appendChild(sc)}).catch(()=>{});
-document.querySelectorAll(".role").forEach(b=>b.onclick=()=>{role=b.dataset.r;document.querySelectorAll(".role").forEach(x=>x.classList.toggle("on",x===b));$("cg").classList.toggle("hide",role!=="patient")});
-async function register(){const [language,lang_code]=$("rl").value.split("|");
-  await api("/api/register",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:$("rn").value,phone:$("rp").value,password:$("rw").value,language,lang_code,caregiver:$("rc").value,role})});
-  $("lp").value=$("rp").value;mode("login");toast("Account created. Please log in.")}
+
+function mode(m) {
+  ["Login", "Reg", "Forgot"].forEach(k =>
+    $("f" + k).classList.toggle("hide", k.toLowerCase() !== m)
+  );
+
+  $("gArea").classList.toggle("hide", m === "forgot");
+  $("sLogin").classList.toggle("on", m === "login");
+  $("sReg").classList.toggle("on", m === "reg");
+
+  if (m === "forgot") {
+    $("fp2").classList.add("hide");
+    $("demo").classList.add("hide");
+    $("fpb").textContent = "Send code";
+    $("fph").value = $("lp").value;
+  }
+
+  if (m === "reg") {
+    $("regOtpBox").classList.add("hide");
+    $("regBtn").classList.remove("hide");
+    $("regOtp").value = "";
+  }
+}
+
+async function forgotStep() {
+  if ($("fp2").classList.contains("hide")) {
+    await api("/api/forgot", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        identifier: $("fph").value.trim()
+      })
+    });
+
+    $("fp2").classList.remove("hide");
+    $("fpb").textContent = "Reset password";
+    toast("If an account exists, a verification code has been sent to its email.");
+  } else {
+    await api("/api/reset", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        identifier: $("fph").value.trim(),
+        otp: $("fpo").value.trim(),
+        new_password: $("fpn").value
+      })
+    });
+
+    $("lp").value = $("fph").value.trim();
+    $("lw").value = "";
+    $("fpo").value = "";
+    $("fpn").value = "";
+    mode("login");
+    toast("Password changed. Please log in.");
+  }
+}
+
+async function onGoogle(resp) {
+  const reg = !$("fReg").classList.contains("hide");
+  let language = "Hindi", lang_code = "hi-IN";
+
+  if (reg) {
+    [language, lang_code] = $("rl").value.split("|");
+  }
+
+  S = await api("/api/google", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      credential: resp.credential,
+      role: reg ? role : "patient",
+      language,
+      lang_code
+    })
+  });
+
+  localStorage.setItem("vv", JSON.stringify(S));
+  show();
+  toast("Signed in successfully.");
+}
+
+if (!S) {
+  fetch("/api/config")
+    .then(r => r.json())
+    .then(c => {
+      if (!c.google_client_id) return;
+
+      const sc = document.createElement("script");
+      sc.src = "https://accounts.google.com/gsi/client";
+      sc.async = true;
+
+      sc.onload = () => {
+        google.accounts.id.initialize({
+          client_id: c.google_client_id,
+          callback: onGoogle
+        });
+
+        google.accounts.id.renderButton($("gbtn"), {
+          theme: "outline",
+          size: "large",
+          shape: "pill",
+          text: "continue_with",
+          width: Math.min(360, Math.max(220, $("gArea").clientWidth))
+        });
+
+        $("gfb").classList.add("hide");
+      };
+
+      document.head.appendChild(sc);
+    })
+    .catch(() => {});
+}
+
+document.querySelectorAll(".role").forEach(b => {
+  b.onclick = () => {
+    role = b.dataset.r;
+    document.querySelectorAll(".role").forEach(x =>
+      x.classList.toggle("on", x === b)
+    );
+    $("cg").classList.toggle("hide", role !== "patient");
+  };
+});
+
+// Stage 1: send registration OTP.
+async function register() {
+  const [language, lang_code] = $("rl").value.split("|");
+
+  const payload = {
+    name: $("rn").value.trim(),
+    phone: $("rp").value.trim(),
+    email: $("re").value.trim(),
+    password: $("rw").value,
+    language,
+    lang_code,
+    caregiver: $("rc").value.trim(),
+    role
+  };
+
+  await api("/api/register/send-otp", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(payload)
+  });
+
+  $("regOtpBox").classList.remove("hide");
+  $("regBtn").classList.add("hide");
+  toast("Verification code sent. Check your email.");
+}
+
+// Stage 2: verify OTP and create account.
+async function verifyRegistration() {
+  const email = $("re").value.trim();
+
+  await api("/api/register/verify-otp", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      email,
+      otp: $("regOtp").value.trim()
+    })
+  });
+
+  $("lp").value = email;
+  $("lw").value = "";
+  $("regOtp").value = "";
+  mode("login");
+  toast("Email verified! Account created. Please log in.");
+}
+
 async function login(){S=await api("/api/signin",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({identifier:$("lp").value.trim(),password:$("lw").value})});localStorage.setItem("vv",JSON.stringify(S));show()}
 function logout(){localStorage.removeItem("vv");location.reload()}
 // Open and close the profile dropdown menu
 $("meb").addEventListener("click", function () {
   $("menu").classList.toggle("hide");
+});
+// Close the phone "More" menu when tapping anywhere outside it
+document.addEventListener("click", function (e) {
+  if (!e.target.closest("#morepanel, #morebtn")) {
+    $("morepanel").classList.add("hide");
+    const mb = $("morebtn");
+    if (mb) mb.setAttribute("aria-expanded", "false");
+  }
 });
 
 /* ---- shell ---- */
@@ -510,37 +716,53 @@ function show(){if(!S)return;
   
 
 function buildNav() {
-  const canViewOverview = ["admin", "worker"].includes(S.role);
-
   const items = NAV.filter(n => {
-    if (n[0] === "t4") return canViewOverview;
+    if (n[0] === "t4") return canOverview();
     if (n[0] === "t9") return S.role === "doctor";
     return true;
   });
 
+  // Laptop: every tab in the top menu
   $("tnav").innerHTML = items.map(n =>
     `<button type="button" data-t="${n[0]}">${n[1]} ${n[2]}</button>`
   ).join("");
 
-  $("bnav").innerHTML = items
-    .filter(n => ["t0", "t1", "t2", "t3", "t5"].includes(n[0]))
-    .map(n =>
-      `<button type="button" data-t="${n[0]}"><span>${n[1]}</span>${n[2]}</button>`
-    ).join("");
+  // Phone: main tabs in the bottom bar, the rest behind a "More" button
+  const barItems = items.filter(n => BAR_MAIN.includes(n[0]));
+  const moreItems = items.filter(n => !BAR_MAIN.includes(n[0]));
 
-  document.querySelectorAll("#tnav button, #bnav button")
+  $("bnav").innerHTML = barItems.map(n =>
+    `<button type="button" data-t="${n[0]}"><span>${n[1]}</span>${n[2]}</button>`
+  ).join("") + (moreItems.length
+    ? `<button type="button" id="morebtn" aria-haspopup="true" aria-expanded="false"><span>☰</span>More</button>`
+    : "");
+
+  $("morepanel").innerHTML = moreItems.map(n =>
+    `<button type="button" role="menuitem" data-t="${n[0]}"><span>${n[1]}</span>${n[2]}</button>`
+  ).join("");
+  $("morepanel").classList.add("hide");
+
+  document.querySelectorAll("#tnav button[data-t], #bnav button[data-t], #morepanel button[data-t]")
     .forEach(b => {
       b.onclick = () => go(b.dataset.t);
     });
 
-  $("mov").classList.toggle("hide", !canViewOverview);
+  const mb = $("morebtn");
+  if (mb) {
+    mb.onclick = () => {
+      const closed = $("morepanel").classList.toggle("hide");
+      mb.setAttribute("aria-expanded", String(!closed));
+    };
+  }
+
+  $("mov").classList.toggle("hide", !canOverview());
 
   go("t0");
 }
 
 
 function go(t) {
-  if (t === "t4" && !["admin", "worker"].includes(S.role)) {
+  if (t === "t4" && !canOverview()) {
     return toast("You are not authorized to access this section.");
   }
 
@@ -548,8 +770,16 @@ function go(t) {
     return toast("You are not authorized to access this section.");
   }
 
-  document.querySelectorAll("#tnav button,#bnav button")
+  document.querySelectorAll("#tnav button,#bnav button,#morepanel button")
     .forEach(x => x.classList.toggle("on", x.dataset.t === t));
+
+  // Highlight "More" when the open tab lives inside the More menu
+  const mb = $("morebtn");
+  if (mb) {
+    mb.classList.toggle("on", !!$("morepanel").querySelector(`[data-t="${t}"]`));
+    mb.setAttribute("aria-expanded", "false");
+  }
+  $("morepanel").classList.add("hide");
 
   ["t0","t1","t2","t3","t4","t5","t6","t8","t9"]
     .forEach(id => $(id).classList.toggle("hide", id !== t));
