@@ -1,18 +1,13 @@
-
 """Email OTP authentication and Google sign-in for VaidyaVani."""
 
 import os
 import re
 import time
-import ssl
-import smtplib
 import secrets
 import hashlib
-import jwt
-import httpx
 
-from email.message import EmailMessage
-from email.utils import formataddr
+import httpx
+import jwt
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
@@ -20,17 +15,11 @@ from sqlalchemy.orm import Session
 
 from main import User, db, hp, SECRET, me
 
+
 router = APIRouter()
 
 GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID", "")
 DEMO_MODE = os.getenv("DEMO_MODE", "0") == "1"
-
-SMTP_HOST = os.getenv("BREVO_SMTP_HOST", "")
-SMTP_PORT = int(os.getenv("BREVO_SMTP_PORT", "587"))
-SMTP_LOGIN = os.getenv("BREVO_SMTP_LOGIN", "")
-SMTP_KEY = os.getenv("BREVO_SMTP_KEY", "")
-SENDER_EMAIL = os.getenv("BREVO_SENDER_EMAIL", "")
-SENDER_NAME = os.getenv("BREVO_SENDER_NAME", "VaidyaVani")
 
 # OTPs and pending registrations are held in memory.
 # They expire after 10 minutes or when successfully used.
@@ -38,7 +27,9 @@ OTP_RECORDS = {}
 PENDING_REGISTRATIONS = {}
 OTP_REQUESTS = {}
 
-google_ready = lambda: bool(GOOGLE_CLIENT_ID) and not GOOGLE_CLIENT_ID.startswith("PASTE")
+
+def google_ready() -> bool:
+    return bool(GOOGLE_CLIENT_ID) and not GOOGLE_CLIENT_ID.startswith("PASTE")
 
 
 class RegisterStart(BaseModel):
@@ -108,25 +99,24 @@ def otp_digest(otp: str) -> str:
     return hashlib.sha256(otp.encode("utf-8")).hexdigest()
 
 
-
-def send_email_otp(recipient: str, otp: str, purpose: str):
-    api_key = os.getenv("BREVO_API_KEY", "")
-    sender_email = os.getenv("BREVO_SENDER_EMAIL", "")
-    sender_name = os.getenv("BREVO_SENDER_NAME", "VaidyaVani")
+def send_email_otp(recipient: str, otp: str, purpose: str) -> None:
+    api_key = os.getenv("BREVO_API_KEY", "").strip()
+    sender_email = os.getenv("BREVO_SENDER_EMAIL", "").strip()
+    sender_name = os.getenv("BREVO_SENDER_NAME", "VaidyaVani").strip()
 
     if not api_key or not sender_email:
         raise HTTPException(
             status_code=503,
-            detail="Email service is not configured."
+            detail="Email service is not configured.",
         )
 
     payload = {
         "sender": {
             "name": sender_name,
-            "email": sender_email
+            "email": sender_email,
         },
         "to": [
-            {"email": recipient}
+            {"email": recipient},
         ],
         "subject": f"Your VaidyaVani {purpose} verification code",
         "textContent": (
@@ -136,7 +126,7 @@ def send_email_otp(recipient: str, otp: str, purpose: str):
             f"Do not share this code with anyone.\n\n"
             f"If you did not request this code, ignore this email.\n\n"
             f"Regards,\nVaidyaVani Team"
-        )
+        ),
     }
 
     try:
@@ -145,53 +135,23 @@ def send_email_otp(recipient: str, otp: str, purpose: str):
             headers={
                 "accept": "application/json",
                 "api-key": api_key,
-                "content-type": "application/json"
+                "content-type": "application/json",
             },
             json=payload,
-            timeout=20
+            timeout=20,
         )
-    except httpx.RequestError as e:
-        print(f"BREVO API CONNECTION ERROR: {type(e).__name__}")
+    except httpx.RequestError as exc:
+        print(f"BREVO API CONNECTION ERROR: {type(exc).__name__}")
         raise HTTPException(
             status_code=502,
-            detail="Unable to send the email right now. Please try again later."
-        )
+            detail="Unable to send the email right now. Please try again later.",
+        ) from exc
 
     if response.status_code not in (200, 201, 202):
         print(
             f"BREVO API ERROR: HTTP {response.status_code}: "
             f"{response.text[:300]}"
         )
-        raise HTTPException(
-            status_code=502,
-            detail="Unable to send the email right now. Please try again later."
-        )
-
-Your VaidyaVani verification code is: {otp}
-
-This code is valid for 10 minutes.
-Do not share this code with anyone.
-
-If you did not request this code, you can ignore this email.
-
-Regards,
-VaidyaVani Team
-"""
-    )
-
-    try:
-        context = ssl.create_default_context()
-
-        with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=20) as server:
-            server.ehlo()
-            server.starttls(context=context)
-            server.ehlo()
-            server.login(SMTP_LOGIN, SMTP_KEY)
-            server.send_message(msg)
-
-    except Exception as e:
-        # Log the SMTP error for diagnosis; never log credentials or the OTP.
-        print(f"BREVO SMTP ERROR: {type(e).__name__}: {str(e)[:300]}")
         raise HTTPException(
             status_code=502,
             detail="Unable to send the email right now. Please try again later.",
@@ -210,7 +170,7 @@ def create_otp(email: str, purpose: str) -> str:
     return otp
 
 
-def verify_otp(email: str, purpose: str, supplied_otp: str):
+def verify_otp(email: str, purpose: str, supplied_otp: str) -> None:
     key = (purpose, email)
     record = OTP_RECORDS.get(key)
 
@@ -234,7 +194,10 @@ def verify_otp(email: str, purpose: str, supplied_otp: str):
         record["digest"],
         otp_digest(supplied_otp.strip()),
     ):
-        raise HTTPException(status_code=400, detail="Incorrect verification code.")
+        raise HTTPException(
+            status_code=400,
+            detail="Incorrect verification code.",
+        )
 
     OTP_RECORDS.pop(key, None)
 
@@ -272,49 +235,49 @@ def register_send_otp(r: RegisterStart, s: Session = Depends(db)):
     if not valid_email(email):
         raise HTTPException(
             status_code=400,
-            detail="Enter a valid email address."
+            detail="Enter a valid email address.",
         )
 
     if not r.name.strip():
         raise HTTPException(
             status_code=400,
-            detail="Name is required."
+            detail="Name is required.",
         )
 
     if not re.fullmatch(r"[6-9][0-9]{9}", phone):
         raise HTTPException(
             status_code=400,
-            detail="Enter a valid 10-digit Indian mobile number."
+            detail="Enter a valid 10-digit Indian mobile number.",
         )
 
     if len(r.password) < 6:
         raise HTTPException(
             status_code=400,
-            detail="Password must be at least 6 characters."
+            detail="Password must be at least 6 characters.",
         )
 
     if r.role not in ("patient", "doctor", "worker"):
         raise HTTPException(
             status_code=403,
-            detail="Invalid registration role."
+            detail="Invalid registration role.",
         )
 
     if s.query(User).filter_by(phone=phone).first():
         raise HTTPException(
             status_code=400,
-            detail="Phone already registered."
+            detail="Phone already registered.",
         )
 
     if s.query(User).filter_by(email=email).first():
         raise HTTPException(
             status_code=400,
-            detail="Email already registered."
+            detail="Email already registered.",
         )
 
     if too_many_requests("register:" + email):
         raise HTTPException(
             status_code=429,
-            detail="Too many OTP requests. Try again in an hour."
+            detail="Too many OTP requests. Try again in an hour.",
         )
 
     otp = create_otp(email, "register")
@@ -338,7 +301,7 @@ def register_send_otp(r: RegisterStart, s: Session = Depends(db)):
 
     return {
         "ok": True,
-        "message": "Verification code sent to your email."
+        "message": "Verification code sent to your email.",
     }
 
 
@@ -358,11 +321,17 @@ def register_verify_otp(r: RegisterVerify, s: Session = Depends(db)):
 
     if s.query(User).filter_by(phone=pending["phone"]).first():
         PENDING_REGISTRATIONS.pop(email, None)
-        raise HTTPException(status_code=400, detail="Phone already registered.")
+        raise HTTPException(
+            status_code=400,
+            detail="Phone already registered.",
+        )
 
     if s.query(User).filter_by(email=email).first():
         PENDING_REGISTRATIONS.pop(email, None)
-        raise HTTPException(status_code=400, detail="Email already registered.")
+        raise HTTPException(
+            status_code=400,
+            detail="Email already registered.",
+        )
 
     user = User(
         name=pending["name"],
@@ -380,16 +349,23 @@ def register_verify_otp(r: RegisterVerify, s: Session = Depends(db)):
         s.commit()
     except Exception:
         s.rollback()
-        raise HTTPException(status_code=500, detail="Unable to create account. Please try again.")
+        raise HTTPException(
+            status_code=500,
+            detail="Unable to create account. Please try again.",
+        )
 
     PENDING_REGISTRATIONS.pop(email, None)
 
-    return {"ok": True, "message": "Email verified and account created."}
+    return {
+        "ok": True,
+        "message": "Email verified and account created.",
+    }
 
 
 # ---------------------------------------------------------------------
 # Login: support both email and phone.
 # ---------------------------------------------------------------------
+
 
 @router.post("/api/signin")
 def signin(r: SignIn, s: Session = Depends(db)):
@@ -415,7 +391,10 @@ def signin(r: SignIn, s: Session = Depends(db)):
         ).first()
 
     if not user:
-        raise HTTPException(status_code=401, detail="Wrong email/phone or password.")
+        raise HTTPException(
+            status_code=401,
+            detail="Wrong email/phone or password.",
+        )
 
     return login_payload(user)
 
@@ -423,7 +402,10 @@ def signin(r: SignIn, s: Session = Depends(db)):
 @router.post("/api/set-password")
 def set_password(r: NewPw, u: User = Depends(me), s: Session = Depends(db)):
     if len(r.new_password) < 6:
-        raise HTTPException(status_code=400, detail="Password must be at least 6 characters.")
+        raise HTTPException(
+            status_code=400,
+            detail="Password must be at least 6 characters.",
+        )
 
     user = s.get(User, u.id)
     user.password = hp(r.new_password)
@@ -436,15 +418,22 @@ def set_password(r: NewPw, u: User = Depends(me), s: Session = Depends(db)):
 # Forgot password: send OTP only to an email associated with an account.
 # ---------------------------------------------------------------------
 
+
 @router.post("/api/forgot")
 def forgot(r: Forgot, s: Session = Depends(db)):
     email = normalize_email(r.identifier)
 
     if not valid_email(email):
-        raise HTTPException(status_code=400, detail="Enter your registered email address.")
+        raise HTTPException(
+            status_code=400,
+            detail="Enter your registered email address.",
+        )
 
     if too_many_requests("forgot:" + email):
-        raise HTTPException(status_code=429, detail="Too many requests. Try again in an hour.")
+        raise HTTPException(
+            status_code=429,
+            detail="Too many requests. Try again in an hour.",
+        )
 
     user = s.query(User).filter_by(email=email).first()
 
@@ -454,7 +443,10 @@ def forgot(r: Forgot, s: Session = Depends(db)):
 
     # Avoid revealing whether an email has an account.
     if not user:
-        return {"ok": True, "message": "If an account exists, a code will be sent."}
+        return {
+            "ok": True,
+            "message": "If an account exists, a code will be sent.",
+        }
 
     otp = create_otp(email, "reset")
 
@@ -464,7 +456,10 @@ def forgot(r: Forgot, s: Session = Depends(db)):
         OTP_RECORDS.pop(("reset", email), None)
         raise
 
-    return {"ok": True, "message": "If an account exists, a code will be sent."}
+    return {
+        "ok": True,
+        "message": "If an account exists, a code will be sent.",
+    }
 
 
 @router.post("/api/reset")
@@ -472,10 +467,16 @@ def reset(r: Reset, s: Session = Depends(db)):
     email = normalize_email(r.identifier)
 
     if not valid_email(email):
-        raise HTTPException(status_code=400, detail="Enter your registered email address.")
+        raise HTTPException(
+            status_code=400,
+            detail="Enter your registered email address.",
+        )
 
     if len(r.new_password) < 6:
-        raise HTTPException(status_code=400, detail="Password must be at least 6 characters.")
+        raise HTTPException(
+            status_code=400,
+            detail="Password must be at least 6 characters.",
+        )
 
     verify_otp(email, "reset", r.otp)
 
@@ -485,31 +486,51 @@ def reset(r: Reset, s: Session = Depends(db)):
         user = s.query(User).filter_by(phone="google:" + email).first()
 
     if not user:
-        raise HTTPException(status_code=400, detail="Unable to reset this account.")
+        raise HTTPException(
+            status_code=400,
+            detail="Unable to reset this account.",
+        )
 
     user.password = hp(r.new_password)
     s.commit()
 
-    return {"ok": True, "message": "Password changed successfully."}
+    return {
+        "ok": True,
+        "message": "Password changed successfully.",
+    }
 
 
 # ---------------------------------------------------------------------
 # Google sign-in.
 # ---------------------------------------------------------------------
 
+
 @router.post("/api/google")
 def google(g: GoogleIn, s: Session = Depends(db)):
     if not google_ready():
-        raise HTTPException(status_code=503, detail="Google sign-in is not set up yet.")
+        raise HTTPException(
+            status_code=503,
+            detail="Google sign-in is not set up yet.",
+        )
 
-    response = httpx.get(
-        "https://oauth2.googleapis.com/tokeninfo",
-        params={"id_token": g.credential},
-        timeout=15,
-    )
+    try:
+        response = httpx.get(
+            "https://oauth2.googleapis.com/tokeninfo",
+            params={"id_token": g.credential},
+            timeout=15,
+        )
+    except httpx.RequestError as exc:
+        print(f"GOOGLE TOKEN CHECK ERROR: {type(exc).__name__}")
+        raise HTTPException(
+            status_code=502,
+            detail="Google sign-in is temporarily unavailable.",
+        ) from exc
 
     if response.status_code != 200:
-        raise HTTPException(status_code=401, detail="Google sign-in failed. Please try again.")
+        raise HTTPException(
+            status_code=401,
+            detail="Google sign-in failed. Please try again.",
+        )
 
     data = response.json()
     email = normalize_email(data.get("email", ""))
@@ -519,7 +540,10 @@ def google(g: GoogleIn, s: Session = Depends(db)):
         or str(data.get("email_verified")).lower() != "true"
         or not valid_email(email)
     ):
-        raise HTTPException(status_code=401, detail="Google sign-in could not be verified.")
+        raise HTTPException(
+            status_code=401,
+            detail="Google sign-in could not be verified.",
+        )
 
     google_phone = "google:" + email
     user = s.query(User).filter_by(phone=google_phone).first()
