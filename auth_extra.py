@@ -147,12 +147,14 @@ VaidyaVani Team
             server.login(SMTP_LOGIN, SMTP_KEY)
             server.send_message(msg)
 
-    except Exception:
-        # Never print SMTP credentials or the OTP.
-        raise HTTPException(
-            status_code=502,
-            detail="Unable to send the email right now. Please try again later.",
-        )
+    except Exception as e:
+    # Log error type and message, never credentials or OTP.
+    print(f"BREVO SMTP ERROR: {type(e).__name__}: {str(e)[:300]}")
+
+    raise HTTPException(
+        status_code=502,
+        detail="Unable to send the email right now. Please try again later.",
+    )
 
 
 def create_otp(email: str, purpose: str) -> str:
