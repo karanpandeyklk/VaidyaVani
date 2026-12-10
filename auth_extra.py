@@ -108,22 +108,64 @@ def otp_digest(otp: str) -> str:
     return hashlib.sha256(otp.encode("utf-8")).hexdigest()
 
 
-def send_email_otp(recipient: str, otp: str, purpose: str):
-    """Send a six-digit verification code through Brevo SMTP."""
 
-    if not all((SMTP_HOST, SMTP_LOGIN, SMTP_KEY, SENDER_EMAIL)):
+def send_email_otp(recipient: str, otp: str, purpose: str):
+    api_key = os.getenv("BREVO_API_KEY", "")
+    sender_email = os.getenv("BREVO_SENDER_EMAIL", "")
+    sender_name = os.getenv("BREVO_SENDER_NAME", "VaidyaVani")
+
+    if not api_key or not sender_email:
         raise HTTPException(
             status_code=503,
-            detail="Email service is not configured. Check Brevo SMTP settings.",
+            detail="Email service is not configured."
         )
 
-    msg = EmailMessage()
-    msg["Subject"] = f"Your VaidyaVani {purpose} verification code"
-    msg["From"] = formataddr((SENDER_NAME, SENDER_EMAIL))
-    msg["To"] = recipient
+    payload = {
+        "sender": {
+            "name": sender_name,
+            "email": sender_email
+        },
+        "to": [
+            {"email": recipient}
+        ],
+        "subject": f"Your VaidyaVani {purpose} verification code",
+        "textContent": (
+            f"Hello,\n\n"
+            f"Your VaidyaVani verification code is: {otp}\n\n"
+            f"This code is valid for 10 minutes.\n"
+            f"Do not share this code with anyone.\n\n"
+            f"If you did not request this code, ignore this email.\n\n"
+            f"Regards,\nVaidyaVani Team"
+        )
+    }
 
-    msg.set_content(
-        f"""Hello,
+    try:
+        response = httpx.post(
+            "https://api.brevo.com/v3/smtp/email",
+            headers={
+                "accept": "application/json",
+                "api-key": api_key,
+                "content-type": "application/json"
+            },
+            json=payload,
+            timeout=20
+        )
+    except httpx.RequestError as e:
+        print(f"BREVO API CONNECTION ERROR: {type(e).__name__}")
+        raise HTTPException(
+            status_code=502,
+            detail="Unable to send the email right now. Please try again later."
+        )
+
+    if response.status_code not in (200, 201, 202):
+        print(
+            f"BREVO API ERROR: HTTP {response.status_code}: "
+            f"{response.text[:300]}"
+        )
+        raise HTTPException(
+            status_code=502,
+            detail="Unable to send the email right now. Please try again later."
+        )
 
 Your VaidyaVani verification code is: {otp}
 
