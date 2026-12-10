@@ -16,40 +16,40 @@ VaidyaVani aims to reduce this communication gap by converting complex medical i
 
 ## Key Features
 
-| Feature | Description |
-|---|---|
-| User Authentication | Secure registration, login, and JWT-based authentication |
-| Email OTP Verification | Verify email addresses using six-digit OTP codes before account creation |
-| Forgot Password | Reset forgotten passwords through email OTP verification |
-| Mobile Number Validation | Validate Indian mobile numbers using a 10-digit format starting with 6–9 |
-| Google Sign-In | Authentication through Google |
-| Role-Based Access | Separate access for Patients, Healthworkers, Doctors, and Admins |
-| Prescription Understanding | Upload prescription images and extract medicine information using AI |
-| Multilingual Support | Simple explanations in supported Indian languages |
-| AI Healthcare Assistant | Ask healthcare-related questions using a conversational interface |
-| RAG-Based Medical Search | Retrieve relevant information from medical PDF documents |
-| Source References | Display supporting document names, page numbers, and similarity scores |
-| Medication Reminders | Create and view medicine reminders |
-| Dose Tracking | Mark medication doses as taken |
-| Alerts | Retrieve medication-related alerts |
-| Voice Assistance | Speech input and text-to-speech support |
-| Patient Assignment | Admins can assign patients to healthworkers and doctors |
-| Healthworker Dashboard | View assigned patients and their available history |
-| Doctor Dashboard | View assigned patients and their details |
-| Admin Dashboard | Manage users, roles, patient assignments, and system information |
-| System Monitoring | Check database, AI, email, demo mode, secret key, and Google sign-in configuration |
-| Progressive Web App | Installable web application with service-worker support |
+| Feature                    | Description                                                                        |
+| -------------------------- | ---------------------------------------------------------------------------------- |
+| User Authentication        | Secure registration, login, and JWT-based authentication                           |
+| Email OTP Verification     | Verify email addresses using six-digit OTP codes before account creation           |
+| Forgot Password            | Reset forgotten passwords through email OTP verification                           |
+| Mobile Number Validation   | Validate Indian mobile numbers using a 10-digit format starting with 6–9           |
+| Google Sign-In             | Authentication through Google                                                      |
+| Role-Based Access          | Separate access for Patients, Healthworkers, Doctors, and Admins                   |
+| Prescription Understanding | Upload prescription images and extract medicine information using AI               |
+| Multilingual Support       | Simple explanations in supported Indian languages                                  |
+| AI Healthcare Assistant    | Ask healthcare-related questions using a conversational interface                  |
+| RAG-Based Medical Search   | Retrieve relevant information from medical PDF documents                           |
+| Source References          | Display supporting document names, page numbers, and similarity scores             |
+| Medication Reminders       | Create and view medicine reminders                                                 |
+| Dose Tracking              | Mark medication doses as taken                                                     |
+| Alerts                     | Retrieve medication-related alerts                                                 |
+| Voice Assistance           | Speech input and text-to-speech support                                            |
+| Patient Assignment         | Admins can assign patients to healthworkers and doctors                            |
+| Healthworker Dashboard     | View assigned patients and their available history                                 |
+| Doctor Dashboard           | View assigned patients and their details                                           |
+| Admin Dashboard            | Manage users, roles, patient assignments, and system information                   |
+| System Monitoring          | Check database, AI, email, demo mode, secret key, and Google sign-in configuration |
+| Progressive Web App        | Installable web application with service-worker support                            |
 
 ## Role-Based Access Management
 
 VaidyaVani supports four user roles:
 
-| Role | Permissions |
-|---|---|
-| Patient | Access personal healthcare features, prescriptions, and reminders |
-| Healthworker | View patients assigned by the administrator and access their available history |
-| Doctor | View patients assigned by the administrator and access their details |
-| Admin | Manage users, update roles, assign patients, and access administrative statistics |
+| Role         | Permissions                                                                       |
+| ------------ | --------------------------------------------------------------------------------- |
+| Patient      | Access personal healthcare features, prescriptions, and reminders                 |
+| Healthworker | View patients assigned by the administrator and access their available history    |
+| Doctor       | View patients assigned by the administrator and access their details              |
+| Admin        | Manage users, update roles, assign patients, and access administrative statistics |
 
 ### Admin Capabilities
 
@@ -89,6 +89,20 @@ VaidyaVani implements email-based OTP verification to improve account security.
 4. The user verifies the OTP.
 5. The user creates a new password.
 6. The password is securely updated.
+
+### Admin-Approved Password Reset
+
+VaidyaVani also supports an admin-reviewed password-reset workflow for users who request assistance.
+
+1. A user submits a password-reset request.
+2. The request is recorded and made available for admin review.
+3. The administrator reviews the request and approves or rejects it.
+4. When approved, the user receives a secure, time-limited password-reset link through the registered email address.
+5. The user opens the link and enters a new password.
+6. The backend validates the reset token and securely updates the user's password.
+7. The user can then sign in using the new password.
+
+This workflow provides an additional administrative approval step for password recovery.
 
 ### Email Service Configuration
 
@@ -155,35 +169,35 @@ Answer with Source References
 
 ### Current RAG Configuration
 
-| Setting | Value |
-|---|---|
-| Embedding Model | `text-embedding-3-small` |
-| Vector Dimensions | 1536 |
-| Chunk Size | 1000 characters |
-| Chunk Overlap | 200 characters |
-| Retrieval Limit | Top 3 results |
-| Similarity Threshold | 0.50 |
-| Vector Storage | JSON-based |
+| Setting              | Value                    |
+| -------------------- | ------------------------ |
+| Embedding Model      | `text-embedding-3-small` |
+| Vector Dimensions    | 1536                     |
+| Chunk Size           | 1000 characters          |
+| Chunk Overlap        | 200 characters           |
+| Retrieval Limit      | Top 3 results            |
+| Similarity Threshold | 0.50                     |
+| Vector Storage       | JSON-based               |
 
 The similarity threshold is an experimental retrieval setting and requires further evaluation before production medical use.
 
 ## Technology Stack
 
-| Category | Technologies |
-|---|---|
-| Backend | Python, FastAPI |
-| Frontend | HTML, CSS, JavaScript |
-| Database | SQLAlchemy, SQLite / PostgreSQL |
-| AI Integration | OpenAI API |
-| Embeddings | OpenAI `text-embedding-3-small` |
-| RAG | PyPDF, custom chunking, cosine similarity |
-| Authentication | JWT |
-| Password Security | bcrypt |
-| Email Service | Brevo SMTP |
-| OTP Verification | Python smtplib, Email OTP |
-| HTTP Client | HTTPX |
-| PWA | Service Workers, Web App Manifest |
-| Deployment | Render |
+| Category          | Technologies                              |
+| ----------------- | ----------------------------------------- |
+| Backend           | Python, FastAPI                           |
+| Frontend          | HTML, CSS, JavaScript                     |
+| Database          | SQLAlchemy, SQLite / PostgreSQL           |
+| AI Integration    | OpenAI API                                |
+| Embeddings        | OpenAI `text-embedding-3-small`           |
+| RAG               | PyPDF, custom chunking, cosine similarity |
+| Authentication    | JWT                                       |
+| Password Security | bcrypt                                    |
+| Email Service     | Brevo SMTP                                |
+| OTP Verification  | Python smtplib, Email OTP                 |
+| HTTP Client       | HTTPX                                     |
+| PWA               | Service Workers, Web App Manifest         |
+| Deployment        | Render                                    |
 
 ## Project Structure
 
@@ -349,45 +363,45 @@ Open the application:
 
 ### Authentication
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/config` | Retrieve application authentication configuration |
-| POST | `/api/register/send-otp` | Send email verification OTP during registration |
-| POST | `/api/register/verify-otp` | Verify OTP and create a new account |
-| POST | `/api/signin` | Authenticate an existing user |
-| POST | `/api/forgot` | Request password-reset OTP |
-| POST | `/api/reset` | Reset password after OTP verification |
-| POST | `/api/set-password` | Set account password |
-| POST | `/api/google` | Google authentication |
+| Method | Endpoint                   | Description                                       |
+| ------ | -------------------------- | ------------------------------------------------- |
+| GET    | `/api/config`              | Retrieve application authentication configuration |
+| POST   | `/api/register/send-otp`   | Send email verification OTP during registration   |
+| POST   | `/api/register/verify-otp` | Verify OTP and create a new account               |
+| POST   | `/api/signin`              | Authenticate an existing user                     |
+| POST   | `/api/forgot`              | Request password-reset OTP                        |
+| POST   | `/api/reset`               | Reset password after OTP verification             |
+| POST   | `/api/set-password`        | Set account password                              |
+| POST   | `/api/google`              | Google authentication                             |
 
 **Note:** The legacy `/api/register` endpoint is disabled. New registrations must use email OTP verification.
 
 ### Healthcare
 
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/api/prescriptions` | Upload and analyze a prescription |
-| POST | `/api/ask` | Ask a healthcare question |
-| GET | `/api/reminders` | Retrieve medication reminders |
-| POST | `/api/reminders` | Create a medication reminder |
-| POST | `/api/reminders/{rid}/taken` | Mark a dose as taken |
-| GET | `/api/alerts` | Retrieve medication alerts |
+| Method | Endpoint                     | Description                       |
+| ------ | ---------------------------- | --------------------------------- |
+| POST   | `/api/prescriptions`         | Upload and analyze a prescription |
+| POST   | `/api/ask`                   | Ask a healthcare question         |
+| GET    | `/api/reminders`             | Retrieve medication reminders     |
+| POST   | `/api/reminders`             | Create a medication reminder      |
+| POST   | `/api/reminders/{rid}/taken` | Mark a dose as taken              |
+| GET    | `/api/alerts`                | Retrieve medication alerts        |
 
 ### Dashboard and Administration
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/dash/users` | Retrieve registered users (Admin only) |
-| POST | `/api/dash/users/{uid}/role` | Update a user's role (Admin only) |
-| GET | `/api/dash/system` | Retrieve system status (Admin only) |
-| GET | `/api/dash/doctors` | Retrieve doctors for assignment |
-| POST | `/api/dash/assign-doctor` | Assign a patient to a doctor |
-| GET | `/api/dash/doctor-assignments` | Retrieve doctor assignments |
-| GET | `/api/dash/workers` | Retrieve healthworkers |
-| POST | `/api/dash/assign` | Assign a patient to a healthworker |
-| GET | `/api/dash/assignments` | Retrieve healthworker assignments |
-| GET | `/api/dash/patients` | Retrieve patients visible to the logged-in staff member |
-| GET | `/api/dash/patients/{pid}` | Retrieve an authorized patient's details |
+| Method | Endpoint                       | Description                                             |
+| ------ | ------------------------------ | ------------------------------------------------------- |
+| GET    | `/api/dash/users`              | Retrieve registered users (Admin only)                  |
+| POST   | `/api/dash/users/{uid}/role`   | Update a user's role (Admin only)                       |
+| GET    | `/api/dash/system`             | Retrieve system status (Admin only)                     |
+| GET    | `/api/dash/doctors`            | Retrieve doctors for assignment                         |
+| POST   | `/api/dash/assign-doctor`      | Assign a patient to a doctor                            |
+| GET    | `/api/dash/doctor-assignments` | Retrieve doctor assignments                             |
+| GET    | `/api/dash/workers`            | Retrieve healthworkers                                  |
+| POST   | `/api/dash/assign`             | Assign a patient to a healthworker                      |
+| GET    | `/api/dash/assignments`        | Retrieve healthworker assignments                       |
+| GET    | `/api/dash/patients`           | Retrieve patients visible to the logged-in staff member |
+| GET    | `/api/dash/patients/{pid}`     | Retrieve an authorized patient's details                |
 
 Additional authentication and dashboard endpoints are available through the application routers.
 

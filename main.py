@@ -1,5 +1,5 @@
-
 """VaidyaVani - AI healthcare communication assistant (FastAPI backend)."""
+
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 import os
 from dotenv import load_dotenv
@@ -37,6 +37,8 @@ from sqlalchemy import (
     String,
     Text,
     Date,
+    DateTime,
+    Boolean,
     ForeignKey,
     inspect,
     text,
@@ -46,7 +48,6 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import declarative_base, sessionmaker, Session
 
 from rag.rag_service import get_relevant_context
-
 
 # ---------------------------------------------------------------------------
 # Configuration
@@ -140,63 +141,77 @@ class DoseLog(Base):
     reminder_id = Column(Integer)
     day = Column(String)
 
+
 class PatientAssignment(Base):
     __tablename__ = "patient_assignments"
 
     id = Column(Integer, primary_key=True)
 
-    patient_id = Column(
-        Integer,
-        ForeignKey("users.id"),
-        unique=True,
-        nullable=False
-    )
+    patient_id = Column(Integer, ForeignKey("users.id"), unique=True, nullable=False)
 
-    worker_id = Column(
-        Integer,
-        ForeignKey("users.id"),
-        nullable=False
-    )
+    worker_id = Column(Integer, ForeignKey("users.id"), nullable=False)
 
-    assigned_by = Column(
-        Integer,
-        ForeignKey("users.id"),
-        nullable=False
-    )
+    assigned_by = Column(Integer, ForeignKey("users.id"), nullable=False)
 
-    assigned_at = Column(
-        String,
-        default=lambda: dt.datetime.now().isoformat()
-    )
+    assigned_at = Column(String, default=lambda: dt.datetime.now().isoformat())
+
 
 class DoctorAssignment(Base):
     __tablename__ = "doctor_assignments"
 
     id = Column(Integer, primary_key=True)
 
-    patient_id = Column(
-        Integer,
-        ForeignKey("users.id"),
-        unique=True,
-        nullable=False
+    patient_id = Column(Integer, ForeignKey("users.id"), unique=True, nullable=False)
+
+    doctor_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+
+    assigned_by = Column(Integer, ForeignKey("users.id"), nullable=False)
+
+    assigned_at = Column(String, default=lambda: dt.datetime.now().isoformat())
+
+
+class AccountStatus(Base):
+    __tablename__ = "account_status"
+
+    user_id = Column(Integer, ForeignKey("users.id"), primary_key=True)
+    is_active = Column(Boolean, default=True, nullable=False)
+    updated_at = Column(
+        DateTime, default=dt.datetime.utcnow, onupdate=dt.datetime.utcnow
+    )
+    updated_by = Column(Integer, ForeignKey("users.id"), nullable=True)
+
+
+class PasswordResetRequest(Base):
+    __tablename__ = "password_reset_requests"
+
+    id = Column(Integer, primary_key=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    message = Column(Text, nullable=True)
+    status = Column(String, default="pending", nullable=False)
+    created_at = Column(DateTime, default=dt.datetime.utcnow)
+    reviewed_at = Column(DateTime, nullable=True)
+    reviewed_by = Column(Integer, ForeignKey("users.id"), nullable=True)
+
+
+class ApprovedPasswordReset(Base):
+    __tablename__ = "approved_password_resets"
+
+    id = Column(Integer, primary_key=True)
+
+    request_id = Column(
+        Integer, ForeignKey("password_reset_requests.id"), unique=True, nullable=False
     )
 
-    doctor_id = Column(
-        Integer,
-        ForeignKey("users.id"),
-        nullable=False
-    )
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
 
-    assigned_by = Column(
-        Integer,
-        ForeignKey("users.id"),
-        nullable=False
-    )
+    token_hash = Column(String(64), nullable=False)
 
-    assigned_at = Column(
-        String,
-        default=lambda: dt.datetime.now().isoformat()
-    )
+    expires_at = Column(DateTime, nullable=False)
+
+    used_at = Column(DateTime, nullable=True)
+
+    created_at = Column(DateTime, default=dt.datetime.utcnow)
+
 
 # Create tables that do not already exist.
 Base.metadata.create_all(engine)
@@ -205,6 +220,7 @@ Base.metadata.create_all(engine)
 # ---------------------------------------------------------------------------
 # Database schema compatibility
 # ---------------------------------------------------------------------------
+
 
 def ensure_profile_columns():
     """
@@ -217,18 +233,15 @@ def ensure_profile_columns():
     if not inspector.has_table("users"):
         return
 
-    existing_columns = {
-        column["name"]
-        for column in inspector.get_columns("users")
-    }
+    existing_columns = {column["name"] for column in inspector.get_columns("users")}
 
     required_columns = {
-    "date_of_birth": "DATE",
-    "sex": "VARCHAR(20)",
-    "address": "TEXT",
-    "blood_group": "VARCHAR(5)",
-    "email": "VARCHAR(255)",
-}
+        "date_of_birth": "DATE",
+        "sex": "VARCHAR(20)",
+        "address": "TEXT",
+        "blood_group": "VARCHAR(5)",
+        "email": "VARCHAR(255)",
+    }
 
     with engine.begin() as connection:
 
@@ -238,8 +251,7 @@ def ensure_profile_columns():
 
                 connection.execute(
                     text(
-                        f"ALTER TABLE users "
-                        f"ADD COLUMN {column_name} {column_type}"
+                        f"ALTER TABLE users " f"ADD COLUMN {column_name} {column_type}"
                     )
                 )
 
@@ -253,6 +265,7 @@ bearer_scheme = HTTPBearer(auto_error=False)
 # Database and authentication helpers
 # ---------------------------------------------------------------------------
 
+
 def db():
     session = SessionLocal()
 
@@ -262,10 +275,13 @@ def db():
         session.close()
 
 
+def is_account_active(s: Session, user_id: int) -> bool:
+    status = s.get(AccountStatus, user_id)
+    return status is None or status.is_active
+
+
 def hp(password):
-    return hashlib.sha256(
-        (password + SECRET).encode()
-    ).hexdigest()
+    return hashlib.sha256((password + SECRET).encode()).hexdigest()
 
 
 def me(
@@ -278,34 +294,28 @@ def me(
 
         token = credentials.credentials
 
-        uid = jwt.decode(
-            token,
-            SECRET,
-            algorithms=["HS256"]
-        )["uid"]
+        uid = jwt.decode(token, SECRET, algorithms=["HS256"])["uid"]
 
         user = s.get(User, uid)
 
         if user is None:
             raise ValueError("User not found")
 
+        if not is_account_active(s, user.id):
+            raise ValueError("Account is deactivated")
+
         return user
 
     except Exception as e:
         print("AUTHENTICATION ERROR:", repr(e))
-        raise HTTPException(
-            status_code=401,
-            detail="Please log in again"
-        )
+        raise HTTPException(status_code=401, detail="Please log in again")
 
 
 # ---------------------------------------------------------------------------
 # Time helpers
 # ---------------------------------------------------------------------------
 
-TIME_RE = re.compile(
-    r"^\s*([01]?\d|2[0-3])\s*:\s*([0-5]\d)\s*$"
-)
+TIME_RE = re.compile(r"^\s*([01]?\d|2[0-3])\s*:\s*([0-5]\d)\s*$")
 
 
 def parse_time(value):
@@ -325,6 +335,7 @@ def parse_time(value):
 # ---------------------------------------------------------------------------
 # Request schemas
 # ---------------------------------------------------------------------------
+
 
 class Reg(BaseModel):
     name: str
@@ -364,6 +375,7 @@ class ReminderCreate(BaseModel):
 # Authentication APIs
 # ---------------------------------------------------------------------------
 
+
 @app.post("/api/register")
 def register(
     r: Reg,
@@ -371,14 +383,14 @@ def register(
 ):
     raise HTTPException(
         status_code=403,
-        detail="Email verification required. Please register using email OTP."
+        detail="Email verification required. Please register using email OTP.",
     )
 
     if r.role not in ("patient", "doctor", "worker"):
         raise HTTPException(
-        status_code=403,
-        detail="Invalid registration role",
-    )
+            status_code=403,
+            detail="Invalid registration role",
+        )
 
     if s.query(User).filter_by(phone=r.phone).first():
         raise HTTPException(
@@ -405,17 +417,25 @@ def login(
     s: Session = Depends(db),
 ):
 
-    user = s.query(User).filter_by(
-        phone=r.phone,
-        password=hp(r.password),
-    ).first()
+    user = (
+        s.query(User)
+        .filter_by(
+            phone=r.phone,
+            password=hp(r.password),
+        )
+        .first()
+    )
 
     if not user:
         raise HTTPException(
             status_code=401,
             detail="Wrong phone or password",
         )
-
+    if not is_account_active(s, user.id):
+        raise HTTPException(
+            status_code=403,
+            detail="Your account has been deactivated. Contact the administrator.",
+        )
     token = jwt.encode(
         {"uid": user.id},
         SECRET,
@@ -435,6 +455,7 @@ def login(
 # Patient Profile APIs
 # ---------------------------------------------------------------------------
 
+
 @app.get("/api/profile")
 def get_profile(
     u: User = Depends(me),
@@ -448,10 +469,7 @@ def get_profile(
         "language": u.language,
         "lang_code": u.lang_code,
         "caregiver": u.caregiver,
-        "date_of_birth": (
-            u.date_of_birth.isoformat()
-            if u.date_of_birth else None
-        ),
+        "date_of_birth": (u.date_of_birth.isoformat() if u.date_of_birth else None),
         "sex": u.sex,
         "address": u.address,
         "blood_group": u.blood_group,
@@ -613,10 +631,7 @@ def update_profile(
             "id": u.id,
             "name": u.name,
             "phone": u.phone,
-            "date_of_birth": (
-                u.date_of_birth.isoformat()
-                if u.date_of_birth else None
-            ),
+            "date_of_birth": (u.date_of_birth.isoformat() if u.date_of_birth else None),
             "sex": u.sex,
             "address": u.address,
             "blood_group": u.blood_group,
@@ -654,30 +669,31 @@ def gem(parts, system=None, json_mode=False):
     for part in parts:
 
         if "text" in part:
-            content.append({
-                "type": "text",
-                "text": part["text"],
-            })
+            content.append(
+                {
+                    "type": "text",
+                    "text": part["text"],
+                }
+            )
 
         else:
             mime_type, image_data = part["image"]
 
-            content.append({
-                "type": "image_url",
-                "image_url": {
-                    "url": f"data:{mime_type};base64,{image_data}"
-                },
-            })
+            content.append(
+                {
+                    "type": "image_url",
+                    "image_url": {"url": f"data:{mime_type};base64,{image_data}"},
+                }
+            )
 
-    messages = (
-        [{"role": "system", "content": system}]
-        if system else []
+    messages = [{"role": "system", "content": system}] if system else []
+
+    messages.append(
+        {
+            "role": "user",
+            "content": content,
+        }
     )
-
-    messages.append({
-        "role": "user",
-        "content": content,
-    })
 
     body = {
         "model": OMODEL,
@@ -685,9 +701,7 @@ def gem(parts, system=None, json_mode=False):
     }
 
     if json_mode:
-        body["response_format"] = {
-            "type": "json_object"
-        }
+        body["response_format"] = {"type": "json_object"}
 
     try:
 
@@ -741,7 +755,8 @@ async def upload(
 
     mime_type = (
         file.content_type
-        if file.content_type in (
+        if file.content_type
+        in (
             "image/jpeg",
             "image/png",
             "image/webp",
@@ -759,12 +774,7 @@ async def upload(
             json_mode=True,
         )
 
-        cleaned_text = (
-            response_text.strip()
-            .strip("`")
-            .removeprefix("json")
-            .strip()
-        )
+        cleaned_text = response_text.strip().strip("`").removeprefix("json").strip()
 
         data = json.loads(cleaned_text)
 
@@ -796,9 +806,7 @@ async def upload(
                 if parsed is None:
                     continue
 
-                reminder_time = (
-                    f"{parsed[0]:02d}:{parsed[1]:02d}"
-                )
+                reminder_time = f"{parsed[0]:02d}:{parsed[1]:02d}"
 
                 s.add(
                     Reminder(
@@ -819,6 +827,7 @@ async def upload(
 # ---------------------------------------------------------------------------
 # RAG-powered AI question answering API
 # ---------------------------------------------------------------------------
+
 
 @app.post("/api/ask")
 def ask(
@@ -898,25 +907,20 @@ def ask(
         f"You are VaidyaVani, a medical information assistant "
         f"for rural India. Answer in {u.language} using simple "
         "language and at most 4 short sentences. "
-
         "STRICT SOURCE RULES: "
         "Use only the supplied prescription and medical reference "
         "information. Never invent medicine names, doses, symptoms, "
         "treatments, or medical facts. "
-
         "The prescription tells you what medicines were recorded. "
         "It does not automatically tell you what each medicine is for. "
         "Explain a medicine's purpose only when the medical reference "
         "information supports that explanation. "
-
         "If prescription information is available but medical references "
         "do not explain a medicine, clearly say that its purpose cannot "
         "be confirmed from the available documents. Ask the patient to "
         "confirm with their doctor or pharmacist. "
-
         "If no prescription is available, do not pretend that one "
         "was uploaded. "
-
         "Never diagnose a patient or change medicine doses. "
         "When the patient asks for exact prescription details, "
         "report only the information explicitly present in the prescription. "
@@ -925,11 +929,9 @@ def ask(
         "Never fill in missing dosage information. "
         "If any detail is unclear or missing, explicitly say it is not "
         "clearly available in the uploaded prescription. "
-
         "For emergency warning signs such as heavy bleeding, "
         "breathlessness, or unconsciousness, advise immediate emergency "
         "medical help and calling 108 in India. "
-
         "Always advise patients to confirm medical decisions "
         "with their doctor."
     )
@@ -960,29 +962,57 @@ Patient's question:
 # Reminder APIs
 # ---------------------------------------------------------------------------
 
+
 @app.get("/api/reminders")
 def get_reminders(
     u: User = Depends(me),
     s: Session = Depends(db),
 ):
+    # Always calculate reminder times using Indian Standard Time.
+    ist = dt.timezone(dt.timedelta(hours=5, minutes=30))
+    now = dt.datetime.now(ist)
+
+    today = now.date().isoformat()
+    current_minutes = now.hour * 60 + now.minute
 
     reminders = (
-        s.query(Reminder)
-        .filter_by(user_id=u.id)
-        .order_by(Reminder.time.asc())
-        .all()
+        s.query(Reminder).filter_by(user_id=u.id).order_by(Reminder.time.asc()).all()
     )
 
-    return [
-        {
-            "id": reminder.id,
-            "medicine": reminder.medicine,
-            "time": reminder.time,
-            "taken_on": reminder.taken_on,
-            "alerted_on": reminder.alerted_on,
-        }
-        for reminder in reminders
-    ]
+    result = []
+
+    for reminder in reminders:
+        parsed = parse_time(reminder.time)
+
+        if reminder.taken_on == today:
+            status = "taken"
+
+        elif parsed is None:
+            status = "upcoming"
+
+        else:
+            scheduled_minutes = parsed[0] * 60 + parsed[1]
+            minutes_passed = current_minutes - scheduled_minutes
+
+            if minutes_passed < 0:
+                status = "upcoming"
+            elif minutes_passed <= 60:
+                status = "due"
+            else:
+                status = "missed"
+
+        result.append(
+            {
+                "id": reminder.id,
+                "medicine": reminder.medicine,
+                "time": reminder.time,
+                "taken_on": reminder.taken_on,
+                "alerted_on": reminder.alerted_on,
+                "status": status,
+            }
+        )
+
+    return result
 
 
 @app.post("/api/reminders")
@@ -1043,10 +1073,14 @@ def taken(
     today = dt.date.today().isoformat()
     reminder.taken_on = today
 
-    existing_log = s.query(DoseLog).filter_by(
-        reminder_id=reminder.id,
-        day=today,
-    ).first()
+    existing_log = (
+        s.query(DoseLog)
+        .filter_by(
+            reminder_id=reminder.id,
+            day=today,
+        )
+        .first()
+    )
 
     if not existing_log:
 
@@ -1067,6 +1101,7 @@ def taken(
 # Alerts API
 # ---------------------------------------------------------------------------
 
+
 @app.get("/api/alerts")
 def alerts(
     u: User = Depends(me),
@@ -1084,15 +1119,13 @@ def alerts(
         .all()
     )
 
-    return [
-        f"{reminder.medicine} at {reminder.time}"
-        for reminder in user_alerts
-    ]
+    return [f"{reminder.medicine} at {reminder.time}" for reminder in user_alerts]
 
 
 # ---------------------------------------------------------------------------
 # Admin dashboard API
 # ---------------------------------------------------------------------------
+
 
 @app.get("/api/admin/stats")
 def stats(
@@ -1113,19 +1146,16 @@ def stats(
 
         language = prescription.language
 
-        by_language[language] = (
-            by_language.get(language, 0) + 1
-        )
+        by_language[language] = by_language.get(language, 0) + 1
 
     today = dt.date.today().isoformat()
     all_reminders = s.query(Reminder).all()
 
     adherence = (
         round(
-            100 * sum(
-                reminder.taken_on == today
-                for reminder in all_reminders
-            ) / len(all_reminders)
+            100
+            * sum(reminder.taken_on == today for reminder in all_reminders)
+            / len(all_reminders)
         )
         if all_reminders
         else 0
@@ -1142,6 +1172,7 @@ def stats(
 # ---------------------------------------------------------------------------
 # Frontend and static files
 # ---------------------------------------------------------------------------
+
 
 @app.get("/")
 def index():

@@ -290,6 +290,28 @@ nav.bar button span{font-size:21px}nav.bar button.on{color:var(--deep);backgroun
       <button class="go" id="fpb" onclick="forgotStep()">Send code</button>
       <div style="text-align:center;margin-top:12px"><button class="linkb" onclick="mode('login')">Back to log in</button></div>
     </div>
+
+<div id="approvedResetForm" class="hide">
+  <h2 style="margin-top:18px">Create New Password</h2>
+  <p class="fine">Your password reset request has been approved. Create your new password below.</p>
+
+  <label for="approvedNewPassword">New Password</label>
+  <input id="approvedNewPassword" type="password"
+         minlength="6" autocomplete="new-password"
+         placeholder="At least 6 characters">
+
+  <label for="approvedConfirmPassword">Confirm New Password</label>
+  <input id="approvedConfirmPassword" type="password"
+         minlength="6" autocomplete="new-password"
+         placeholder="Re-enter your password">
+
+  <button class="go" onclick="completeApprovedPasswordReset()">
+    Update Password
+  </button>
+
+  <p id="approvedResetStatus" style="margin-top:10px"></p>
+</div>
+
     <div id="gArea"><div class="or"><span>or</span></div><div id="gbtn" style="display:flex;justify-content:center"></div>
       <button class="gfb" id="gfb" onclick="toast('Google sign-in is not set up yet. Add your Google Client ID in auth_extra.py.')"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg> Continue with Google</button></div>
     <p class="fine">VaidyaVani explains prescriptions. It does not replace your doctor.</p>
@@ -406,11 +428,75 @@ nav.bar button span{font-size:21px}nav.bar button.on{color:var(--deep);backgroun
 <div id="doctorAssignmentList">
   Loading assignments...
 </div>
+
 <div class="card" style="margin-top:16px">
   <h2>👥 User Management</h2>
-  <p style="color:var(--muted)">View registered users and manage their roles.</p>
-  <div id="adminUsers">Loading users...</div>
+  <p style="color:var(--muted)">
+    Create accounts and manage registered users.
+  </p>
+
+  <div class="card" style="margin-top:14px">
+    <h3>➕ Create New Account</h3>
+
+    <form id="adminCreateUserForm" onsubmit="createAdminUser(event)">
+      <div class="grid">
+        <div>
+          <label>Full Name</label>
+          <input id="adminNewName" type="text" placeholder="Enter full name" required>
+        </div>
+
+        <div>
+          <label>Email Address</label>
+          <input id="adminNewEmail" type="email" placeholder="Enter email" required>
+        </div>
+
+        <div>
+          <label>Mobile Number</label>
+          <input id="adminNewPhone" type="tel" maxlength="10"
+                 pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number" required>
+        </div>
+
+        <div>
+          <label>Account Role</label>
+          <select id="adminNewRole" required>
+            <option value="patient">Patient</option>
+            <option value="doctor">Doctor</option>
+            <option value="worker">Health Worker</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Password</label>
+          <input id="adminNewPassword" type="password"
+                 minlength="6" placeholder="Minimum 6 characters" required>
+        </div>
+
+        <div>
+          <label>Confirm Password</label>
+          <input id="adminConfirmPassword" type="password"
+                 minlength="6" placeholder="Re-enter password" required>
+        </div>
+      </div>
+
+      <button type="submit" style="margin-top:14px">
+        Create Account
+      </button>
+    </form>
+
+    <p id="adminCreateMessage" style="margin-top:10px"></p>
+  </div>
+
+  <div style="margin-top:20px">
+    <h3>Registered Users</h3>
+    <div id="adminUsers">Loading users...</div>
+  </div>
+
+  <div style="margin-top:20px">
+    <h3>🔐 Password Reset Requests</h3>
+    <div id="adminResetRequests">Loading requests...</div>
+  </div>
 </div>
+
   </div>
 </div>
     <div id="t5" class="sec hide"><h2 style="font-size:28px;margin-bottom:12px">Health library</h2><div class="cats" id="cats"></div><div class="libg" id="lib"></div></div>
@@ -460,12 +546,35 @@ nav.bar button span{font-size:21px}nav.bar button.on{color:var(--deep);backgroun
       <label>Address</label>
       <textarea id="profileAddress" rows="3"></textarea>
 
+
       <button type="submit">Save Profile</button>
     </form>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>🔐 Need Help Resetting Your Password?</h3>
+    <p style="color:var(--muted)">
+      Send a request to the administrator for password reset assistance.
+    </p>
+
+    <form id="passwordHelpForm" onsubmit="requestPasswordHelp(event)">
+      <label>Reason (optional)</label>
+      <textarea id="passwordHelpMessage" rows="3"
+        maxlength="500"
+        placeholder="Explain your password reset issue..."></textarea>
+
+      <button type="submit">Send Request to Admin</button>
+    </form>
+
+    <p id="passwordHelpStatus" style="margin-top:10px"></p>
+    <div id="myPasswordResetRequests" style="margin-top:16px">
+  <p style="color:var(--muted)">Your password reset request status will appear here.</p>
+</div>
   </div>
 </div>
 
 <div id="t9" class="sec hide">
+
   <div class="card" id="doctorPatientList">
     <h2>🩺 Doctor Dashboard</h2>
     <p style="color:var(--muted)">
@@ -598,8 +707,26 @@ async function onGoogle(resp) {
   });
 
   localStorage.setItem("vv", JSON.stringify(S));
-  show();
+
   toast("Signed in successfully.");
+}
+
+const approvedToken = new URLSearchParams(window.location.search)
+  .get("approved_reset");
+
+if (approvedToken) {
+  $("auth").classList.remove("hide");
+  $("app").classList.add("hide");
+  document.body.classList.remove("inapp");
+
+  $("fLogin").classList.add("hide");
+  $("fReg").classList.add("hide");
+  $("fForgot").classList.add("hide");
+  $("gArea").classList.add("hide");
+
+  $("approvedResetForm").classList.remove("hide");
+  $("approvedResetStatus").textContent =
+    "Enter and confirm your new password.";
 }
 
 if (!S) {
@@ -713,7 +840,7 @@ function show(){if(!S)return;
   $("av").textContent=(S.name.trim()[0]||"U").toUpperCase();$("uname").textContent=nm;$("ubadge").textContent=RN[S.role]||S.role;
   $("mname").textContent=nm;$("mrole").textContent=(RN[S.role]||S.role)+" · 🌐 "+S.language;
   buildNav();setHome();vsel();renderV();renderPx();renderLib();renderFA();loadRems();setInterval(loadRems,30000)}
-  
+
 
 function buildNav() {
   const items = NAV.filter(n => {
@@ -788,6 +915,9 @@ function go(t) {
   scrollTo(0, 0);
 
   if (t === "t0" || t === "t2") loadRems();
+  if (t === "t0" && S.role !== "admin") {
+  loadMyPasswordResetRequests();
+}
 
   if (t === "t4") {
   loadStats();
@@ -799,7 +929,8 @@ function go(t) {
   if (S.role === "admin") {
   loadAssignmentPanel();
   loadAdminUsers();
-  }
+  loadResetRequests();
+}
 
   if (S.role === "worker") {
     loadWorkerPatients();
@@ -885,7 +1016,7 @@ async function loadRems(){const rs=await api("/api/reminders",{headers:hdr()});h
 async function took(id){await api(`/api/reminders/${id}/taken`,{method:"POST",headers:hdr()});loadRems()}
 async function loadStats(){const d=await api("/api/admin/stats",{headers:hdr()});
   $("stats").innerHTML=`<div class="stat"><div><b>${d.patients}</b>Patients</div><div><b>${d.prescriptions}</b>Prescriptions explained</div><div><b>${d.adherence_today_pct}%</b>Taken today</div></div>${Object.entries(d.by_language).map(([l,n])=>`<span class="chip">${esc(l)}: ${n}</span>`).join("")||"<p>No prescriptions yet.</p>"}`}
-  
+
 /* ---- patient assignment ---- */
 
 async function loadAdminUsers() {
@@ -902,15 +1033,31 @@ async function loadAdminUsers() {
       ? users.map(u => `
           <div class="med">
             <b>${esc(u.name)}</b>
+            <p>Email: ${esc(u.email || "Not available")}</p>
             <p>Phone: ${esc(u.phone)}</p>
-            <p>Current role: <span class="chip">${esc(u.role)}</span></p>
+            <p>
+              Role: <span class="chip">${esc(u.role)}</span>
+            </p>
+            <p>
+              Status:
+              <span class="chip">
+                ${u.is_active ? "Active" : "Deactivated"}
+              </span>
+            </p>
+
             <select id="role-${u.id}">
               ${["patient","worker","doctor","admin"].map(role =>
                 `<option value="${role}" ${u.role === role ? "selected" : ""}>${role}</option>`
               ).join("")}
             </select>
+
             <button class="sm" onclick="updateUserRole(${u.id})">
               Update Role
+            </button>
+
+            <button class="sm ${u.is_active ? "alt" : ""}"
+              onclick="toggleUserStatus(${u.id}, ${!u.is_active})">
+              ${u.is_active ? "Deactivate Account" : "Reactivate Account"}
             </button>
           </div>
         `).join("")
@@ -921,6 +1068,35 @@ async function loadAdminUsers() {
     console.error("User loading failed:", error);
   }
 }
+
+
+async function toggleUserStatus(uid, is_active) {
+  if (S.role !== "admin") return;
+
+  const action = is_active ? "reactivate" : "deactivate";
+
+  if (!confirm(`Are you sure you want to ${action} this account?`)) {
+    return;
+  }
+
+  try {
+    const result = await api(`/api/dash/users/${uid}/status`, {
+      method: "POST",
+      headers: {
+        ...hdr(),
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ is_active })
+    });
+
+    toast(result.message || "Account status updated.");
+    await loadAdminUsers();
+
+  } catch (error) {
+    console.error("Account status update failed:", error);
+  }
+}
+
 
 async function updateUserRole(uid) {
   if (S.role !== "admin") return;
@@ -944,6 +1120,130 @@ async function updateUserRole(uid) {
     console.error("Role update failed:", error);
   }
 }
+
+async function createAdminUser(event) {
+  event.preventDefault();
+
+  if (S.role !== "admin") return;
+
+  const name = $("adminNewName").value.trim();
+  const email = $("adminNewEmail").value.trim();
+  const phone = $("adminNewPhone").value.trim();
+  const role = $("adminNewRole").value;
+  const password = $("adminNewPassword").value;
+  const confirmPassword = $("adminConfirmPassword").value;
+  const message = $("adminCreateMessage");
+
+  if (password !== confirmPassword) {
+    message.textContent = "Passwords do not match.";
+    return;
+  }
+
+  if (password.length < 6) {
+    message.textContent = "Password must be at least 6 characters.";
+    return;
+  }
+
+  message.textContent = "Creating account...";
+
+  try {
+    const result = await api("/api/dash/users", {
+      method: "POST",
+      headers: {
+        ...hdr(),
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        name,
+        email,
+        phone,
+        password,
+        role
+      })
+    });
+
+    message.textContent = result.message || "Account created successfully.";
+
+    $("adminCreateUserForm").reset();
+
+    await loadAdminUsers();
+
+  } catch (error) {
+    message.textContent = error.message || "Unable to create account.";
+    console.error("Admin account creation failed:", error);
+  }
+}
+
+async function loadResetRequests() {
+  if (S.role !== "admin") return;
+  const box = $("adminResetRequests");
+  box.textContent = "Loading requests...";
+
+  try {
+    const requests = await api("/api/dash/password-reset-requests", {
+      headers: hdr()
+    });
+
+    box.innerHTML = requests.length
+      ? requests.map(r => `
+          <div class="med">
+            <b>${esc(r.name)}</b>
+            <p>Email: ${esc(r.email)}</p>
+            <p>Phone: ${esc(r.phone)}</p>
+            <p>Message: ${esc(r.message || "No message provided")}</p>
+            <p>Status: <span class="chip">${esc(r.status)}</span></p>
+
+            ${r.status === "pending" ? `
+              <button class="sm" onclick="reviewResetRequest(${r.id}, 'approve')">
+                Approve & Generate Reset Link
+              </button>
+              <button class="sm alt" onclick="reviewResetRequest(${r.id}, 'reject')">
+                Reject
+              </button>
+            ` : ""}
+          </div>
+        `).join("")
+      : "<p>No password reset requests found.</p>";
+
+  } catch (error) {
+    box.textContent = "Unable to load password reset requests.";
+    console.error("Reset request loading failed:", error);
+  }
+}
+
+async function reviewResetRequest(id, action) {
+  if (S.role !== "admin") return;
+
+  const label = action === "approve"
+    ? "approve this request and generate a secure reset link for the patient"
+    : "reject this request";
+
+  if (!confirm(`Are you sure you want to ${label}?`)) {
+    return;
+  }
+
+  try {
+    const result = await api(
+      `/api/dash/password-reset-requests/${id}/review`,
+      {
+        method: "POST",
+        headers: {
+          ...hdr(),
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ action })
+      }
+    );
+
+    toast(result.message || "Request reviewed successfully.");
+    await loadResetRequests();
+
+  } catch (error) {
+    console.error("Reset request review failed:", error);
+    toast(error.message || "Unable to review request.");
+  }
+}
+
 
 async function loadAssignmentPanel() {
   if (S.role !== "admin") {
@@ -1336,6 +1636,147 @@ toast(result.message || "Profile updated successfully");
   }
 }
 
+
+async function requestPasswordHelp(event) {
+  event.preventDefault();
+
+  const message = $("passwordHelpMessage").value.trim();
+  const status = $("passwordHelpStatus");
+
+  status.textContent = "Sending request...";
+
+  try {
+    const result = await api("/api/password-reset/request", {
+      method: "POST",
+      headers: {
+        ...hdr(),
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ message })
+    });
+
+    status.textContent = result.message || "Request sent successfully.";
+
+    $("passwordHelpForm").reset();
+
+  } catch (error) {
+    status.textContent = error.message || "Unable to send request.";
+    console.error("Password help request failed:", error);
+  }
+}
+
+
+async function loadMyPasswordResetRequests() {
+  if (!S || S.role === "admin") return;
+
+  const box = $("myPasswordResetRequests");
+  if (!box) return;
+
+  box.textContent = "Loading your requests...";
+
+  try {
+    const requests = await api("/api/password-reset/my-requests", {
+      headers: hdr()
+    });
+
+    if (!requests.length) {
+      box.innerHTML = '<p style="color:var(--muted)">You have not submitted any password reset requests.</p>';
+      return;
+    }
+
+    box.innerHTML = requests.map(r => {
+      const status = esc(r.status);
+
+      return `
+        <div style="border:1px solid #2563eb;border-radius:10px;padding:12px;margin-top:10px">
+          <b>Password Reset Request #${r.id}</b>
+          <p>Status: <b>${status}</b></p>
+          <p>Submitted: ${esc(r.created_at || "Date unavailable")}</p>
+          ${r.status === "approved" && r.reset_url ? `
+            <p>Your request is approved. Click below to create your new password.</p>
+            <a href="${esc(r.reset_url)}"
+               style="display:inline-block;border:1px solid #2563eb;border-radius:8px;padding:10px;color:#2563eb;text-decoration:none">
+              Open Secure Password Reset
+            </a>
+          ` : ""}
+          ${r.status === "completed" ? "<p>Your password has been changed successfully.</p>" : ""}
+          ${r.status === "rejected" ? "<p>Your request was rejected by the administrator.</p>" : ""}
+          ${r.status === "pending" ? "<p>Your request is waiting for administrator review.</p>" : ""}
+        </div>
+      `;
+    }).join("");
+
+  } catch (error) {
+    box.textContent = "Unable to load your password reset requests.";
+    console.error("Password reset status error:", error);
+  }
+}
+
+
+async function completeApprovedPasswordReset() {
+  const status = $("approvedResetStatus");
+  const newPassword = $("approvedNewPassword").value;
+  const confirmPassword = $("approvedConfirmPassword").value;
+
+  const token = new URLSearchParams(window.location.search)
+    .get("approved_reset");
+
+  if (!token) {
+    status.textContent = "Invalid or missing reset link.";
+    return;
+  }
+
+  if (newPassword.length < 6) {
+    status.textContent = "Password must be at least 6 characters.";
+    return;
+  }
+
+  if (newPassword !== confirmPassword) {
+    status.textContent = "Passwords do not match.";
+    return;
+  }
+
+  status.textContent = "Updating your password...";
+
+  try {
+    const result = await api("/api/password-reset/approved/complete", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        token: token,
+        new_password: newPassword
+      })
+    });
+
+    status.textContent = result.message || "Password changed successfully. Please log in.";
+
+$("approvedNewPassword").value = "";
+$("approvedConfirmPassword").value = "";
+
+// Hide approved password reset form
+$("approvedResetForm").classList.add("hide");
+
+// Remove reset token from URL
+window.history.replaceState({}, document.title, window.location.pathname);
+
+// Show normal login form
+$("fLogin").classList.remove("hide");
+$("fReg").classList.add("hide");
+$("fForgot").classList.add("hide");
+$("gArea").classList.remove("hide");
+
+// Keep authentication page visible
+$("auth").classList.remove("hide");
+$("app").classList.add("hide");
+document.body.classList.remove("inapp");
+
+  } catch (error) {
+    status.textContent = error.message || "Unable to reset password.";
+    console.error("Approved password reset failed:", error);
+  }
+}
+
+
 async function setPw(){await api("/api/set-password",{method:"POST",headers:{...hdr(),"Content-Type":"application/json"},body:JSON.stringify({new_password:$("npw").value})});
   $("npw").value="";$("pwm").classList.add("hide");toast("Password saved. You can now log in with your email or phone.")}
 function sos(){go("t6")}
@@ -1344,7 +1785,9 @@ function sos(){go("t6")}
   for(let i=0;i<16;i++){const e=document.createElement("span");e.className="fl";e.textContent=ic[i%ic.length];
     e.style.cssText=`left:${Math.random()*96}%;font-size:${20+Math.random()*22}px;animation-duration:${16+Math.random()*16}s;animation-delay:-${Math.random()*28}s`;bg.appendChild(e)}})();
 if("Notification" in window&&Notification.permission==="default")Notification.requestPermission();
-show();
+if (!approvedToken) {
+  show();
+}
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");
 </script>
 <script>

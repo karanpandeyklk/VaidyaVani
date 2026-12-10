@@ -5,7 +5,7 @@ import re
 import time
 import secrets
 import hashlib
-
+import datetime as dt
 import httpx
 import jwt
 
@@ -13,8 +13,16 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
-from main import User, db, hp, SECRET, me
-
+from main import (
+    User,
+    db,
+    hp,
+    SECRET,
+    me,
+    is_account_active,
+    PasswordResetRequest,
+    ApprovedPasswordReset,
+)
 
 router = APIRouter()
 
@@ -72,6 +80,10 @@ class GoogleIn(BaseModel):
     role: str = "patient"
     language: str = "Hindi"
     lang_code: str = "hi-IN"
+
+
+class PasswordResetHelp(BaseModel):
+    message: str = ""
 
 
 def normalize_email(value: str) -> str:
@@ -149,13 +161,60 @@ def send_email_otp(recipient: str, otp: str, purpose: str) -> None:
 
     if response.status_code not in (200, 201, 202):
         print(
-            f"BREVO API ERROR: HTTP {response.status_code}: "
-            f"{response.text[:300]}"
+            f"BREVO API ERROR: HTTP {response.status_code}: " f"{response.text[:300]}"
         )
         raise HTTPException(
             status_code=502,
             detail="Unable to send the email right now. Please try again later.",
         )
+
+
+def send_admin_notification(subject: str, message: str) -> None:
+    api_key = os.getenv("BREVO_API_KEY", "").strip()
+    sender_email = os.getenv("BREVO_SENDER_EMAIL", "").strip()
+    sender_name = os.getenv("BREVO_SENDER_NAME", "VaidyaVani").strip()
+    admin_email = os.getenv("ADMIN_NOTIFICATION_EMAIL", "").strip()
+
+    if not admin_email:
+        print("ADMIN NOTIFICATION SKIPPED: ADMIN_NOTIFICATION_EMAIL is not configured.")
+        return
+
+    if not api_key or not sender_email:
+        print("ADMIN NOTIFICATION FAILED: Brevo is not configured.")
+        return
+
+    payload = {
+        "sender": {
+            "name": sender_name,
+            "email": sender_email,
+        },
+        "to": [{"email": admin_email}],
+        "subject": subject,
+        "textContent": message,
+    }
+
+    try:
+        response = httpx.post(
+            "https://api.brevo.com/v3/smtp/email",
+            headers={
+                "accept": "application/json",
+                "api-key": api_key,
+                "content-type": "application/json",
+            },
+            json=payload,
+            timeout=20,
+        )
+
+        if response.status_code not in (200, 201, 202):
+            print(
+                f"ADMIN NOTIFICATION ERROR: "
+                f"HTTP {response.status_code}: {response.text[:300]}"
+            )
+        else:
+            print("ADMIN NOTIFICATION SENT SUCCESSFULLY.")
+
+    except httpx.RequestError as exc:
+        print(f"ADMIN NOTIFICATION CONNECTION ERROR: {type(exc).__name__}")
 
 
 def create_otp(email: str, purpose: str) -> str:
@@ -373,27 +432,46 @@ def signin(r: SignIn, s: Session = Depends(db)):
 
     if "@" in identifier:
         email = normalize_email(identifier)
-        user = s.query(User).filter_by(
-            email=email,
-            password=hp(r.password),
-        ).first()
+        user = (
+            s.query(User)
+            .filter_by(
+                email=email,
+                password=hp(r.password),
+            )
+            .first()
+        )
 
         # Compatibility with older Google accounts.
         if not user:
-            user = s.query(User).filter_by(
-                phone="google:" + email,
-                password=hp(r.password),
-            ).first()
+            user = (
+                s.query(User)
+                .filter_by(
+                    phone="google:" + email,
+                    password=hp(r.password),
+                )
+                .first()
+            )
     else:
-        user = s.query(User).filter_by(
-            phone=identifier,
-            password=hp(r.password),
-        ).first()
+        user = (
+            s.query(User)
+            .filter_by(
+                phone=identifier,
+                password=hp(r.password),
+            )
+            .first()
+        )
 
     if not user:
         raise HTTPException(
             status_code=401,
             detail="Wrong email/phone or password.",
+        )
+
+    # Block deactivated accounts.
+    if not is_account_active(s, user.id):
+        raise HTTPException(
+            status_code=403,
+            detail="Your account has been deactivated. Contact the administrator.",
         )
 
     return login_payload(user)
@@ -417,6 +495,47 @@ def set_password(r: NewPw, u: User = Depends(me), s: Session = Depends(db)):
 # ---------------------------------------------------------------------
 # Forgot password: send OTP only to an email associated with an account.
 # ---------------------------------------------------------------------
+
+
+@router.post("/api/password-reset/request")
+def request_password_reset(
+    r: PasswordResetHelp,
+    s: Session = Depends(db),
+    user: User = Depends(me),
+):
+    if user.role == "admin":
+        raise HTTPException(
+            status_code=400,
+            detail="Admin accounts should use the existing password reset process.",
+        )
+
+    pending = (
+        s.query(PasswordResetRequest)
+        .filter_by(
+            user_id=user.id,
+            status="pending",
+        )
+        .first()
+    )
+
+    if pending:
+        raise HTTPException(
+            status_code=409,
+            detail="You already have a pending password reset request.",
+        )
+
+    reset_request = PasswordResetRequest(
+        user_id=user.id,
+        message=r.message.strip()[:500],
+        status="pending",
+    )
+
+    s.add(reset_request)
+    s.commit()
+
+    return {
+        "message": "Your password reset request has been sent to the administrator."
+    }
 
 
 @router.post("/api/forgot")
@@ -567,4 +686,190 @@ def google(g: GoogleIn, s: Session = Depends(db)):
         user.email = email
         s.commit()
 
+    # Block deactivated Google accounts.
+    if not is_account_active(s, user.id):
+        raise HTTPException(
+            status_code=403,
+            detail="Your account has been deactivated. Contact the administrator.",
+        )
+
     return login_payload(user)
+
+
+# ---------------------------------------------------------------------
+# Admin-approved password reset using a secure, single-use link.
+# ---------------------------------------------------------------------
+
+
+class ApprovedResetComplete(BaseModel):
+    token: str
+    new_password: str
+
+
+def approved_reset_token(reset):
+    """Reconstruct the same signed token while it remains valid."""
+    expiry = int(reset.expires_at.replace(tzinfo=dt.timezone.utc).timestamp())
+
+    payload = {
+        "sub": str(reset.user_id),
+        "rid": reset.request_id,
+        "uid": reset.user_id,
+        "purpose": "approved_password_reset",
+        "exp": expiry,
+    }
+
+    return jwt.encode(payload, SECRET, algorithm="HS256")
+
+
+def create_approved_reset_record(s, reset_request):
+    """Create a secure, 24-hour password reset record."""
+
+    expires_at = dt.datetime.utcnow().replace(microsecond=0) + dt.timedelta(hours=24)
+
+    reset = ApprovedPasswordReset(
+        request_id=reset_request.id,
+        user_id=reset_request.user_id,
+        token_hash="0" * 64,
+        expires_at=expires_at,
+    )
+
+    s.add(reset)
+    s.flush()
+
+    token = approved_reset_token(reset)
+    reset.token_hash = hashlib.sha256(token.encode()).hexdigest()
+
+    return reset
+
+
+@router.get("/api/password-reset/my-requests")
+def my_password_reset_requests(
+    s: Session = Depends(db),
+    user: User = Depends(me),
+):
+    if user.role == "admin":
+        raise HTTPException(403, "Not allowed.")
+
+    requests = (
+        s.query(PasswordResetRequest)
+        .filter_by(user_id=user.id)
+        .order_by(PasswordResetRequest.created_at.desc())
+        .all()
+    )
+
+    result = []
+
+    for request in requests:
+        item = {
+            "id": request.id,
+            "status": request.status,
+            "message": request.message,
+            "created_at": (
+                request.created_at.isoformat() if request.created_at else None
+            ),
+            "reset_url": None,
+        }
+
+        if request.status == "approved":
+            reset = (
+                s.query(ApprovedPasswordReset)
+                .filter_by(
+                    request_id=request.id,
+                    user_id=user.id,
+                )
+                .first()
+            )
+
+            if reset and not reset.used_at and reset.expires_at > dt.datetime.utcnow():
+                token = approved_reset_token(reset)
+
+                token_hash = hashlib.sha256(token.encode()).hexdigest()
+
+                if token_hash == reset.token_hash:
+                    item["reset_url"] = "/?approved_reset=" + token
+
+        result.append(item)
+
+    return result
+
+
+@router.post("/api/password-reset/approved/complete")
+def complete_approved_password_reset(
+    r: ApprovedResetComplete,
+    s: Session = Depends(db),
+):
+    if len(r.new_password) < 6:
+        raise HTTPException(
+            400,
+            "Password must be at least 6 characters.",
+        )
+
+    try:
+        payload = jwt.decode(
+            r.token,
+            SECRET,
+            algorithms=["HS256"],
+        )
+    except jwt.InvalidTokenError:
+        raise HTTPException(
+            400,
+            "This reset link is invalid or has expired.",
+        )
+
+    if payload.get("purpose") != "approved_password_reset":
+        raise HTTPException(400, "Invalid reset link.")
+
+    user_id = payload.get("uid")
+    request_id = payload.get("rid")
+
+    if not isinstance(user_id, int) or not isinstance(request_id, int):
+        raise HTTPException(400, "Invalid reset link.")
+
+    reset_request = s.get(PasswordResetRequest, request_id)
+
+    if (
+        not reset_request
+        or reset_request.user_id != user_id
+        or reset_request.status != "approved"
+    ):
+        raise HTTPException(
+            400,
+            "This password reset request is no longer valid.",
+        )
+
+    reset = (
+        s.query(ApprovedPasswordReset)
+        .filter_by(
+            request_id=request_id,
+            user_id=user_id,
+        )
+        .first()
+    )
+
+    if not reset or reset.used_at or reset.expires_at <= dt.datetime.utcnow():
+        raise HTTPException(
+            400,
+            "This reset link has expired or has already been used.",
+        )
+
+    token_hash = hashlib.sha256(r.token.encode()).hexdigest()
+
+    if token_hash != reset.token_hash:
+        raise HTTPException(400, "Invalid reset link.")
+
+    user = s.get(User, user_id)
+
+    if not user:
+        raise HTTPException(404, "User account not found.")
+
+    user.password = hp(r.new_password)
+    reset.used_at = dt.datetime.utcnow()
+    reset_request.status = "completed"
+
+    s.commit()
+
+    return {
+        "ok": True,
+        "message": "Password changed successfully.",
+        "status": "completed",
+    }
