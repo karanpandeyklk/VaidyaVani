@@ -1,0 +1,67 @@
+    <div id="t4" class="sec hide">
+  <div class="card">
+    <h2>Programme overview</h2>
+    <div id="stats"></div>
+  </div>
+  <div class="card hide" id="workerPatientPanel" style="margin-top:16px">
+  <h2>?? My Assigned Patients</h2>
+  <p style="color:var(--muted)">View your assigned patients and their medical history.</p>
+  <div id="workerPatients">Loading patients...</div>
+</div>
+
+<div class="card hide" id="workerPatientDetails" style="margin-top:16px">
+  <button class="alt" onclick="loadWorkerPatients()">? Back to patients</button>
+  <div id="workerPatientInfo" style="margin-top:18px"></div>
+</div>
+
+  <div class="card hide" id="assignmentPanel" style="margin-top:16px">
+    <h2>Patient Assignment</h2>
+    <p style="color:var(--muted)">Assign patients to healthworkers.</p>
+
+    <label for="assignPatient">Select Patient</label>
+    <select id="assignPatient">
+      <option value="">Loading patients...</option>
+    </select>
+
+    <label for="assignWorker">Select Healthworker</label>
+    <select id="assignWorker">
+      <option value="">Loading healthworkers...</option>
+    </select>
+
+    <button onclick="assignPatientToWorker()">Assign Patient</button>
+
+    <h3 style="margin-top:20px">Current Assignments</h3>
+    <div id="assignmentList">Loading assignments...</div>
+    <hr style="margin:24px 0">
+
+<h2>Doctor Assignment</h2>
+<p style="color:var(--muted)">
+  Assign patients to registered doctors.
+</p>
+
+<label for="assignDoctorPatient">Select Patient</label>
+<select id="assignDoctorPatient">
+  <option value="">Select patient</option>
+</select>
+
+<label for="assignDoctor">Select Doctor</label>
+<select id="assignDoctor">
+  <option value="">Loading doctors...</option>
+</select>
+
+<button onclick="assignPatientToDoctor()">
+  Assign to Doctor
+</button>
+
+<h3 style="margin-top:20px">Current Doctor Assignments</h3>
+<div id="doctorAssignmentList">
+  Loading assignments...
+</div>
+<div class="card" style="margin-top:16px">
+  <h2>?? User Management</h2>
+  <p style="color:var(--muted)">View registered users and manage their roles.</p>
+  <div id="adminUsers">Loading users...</div>
+</div>
+  </div>
+</div>
+    <div id="t5" class="sec hide"><h2 style="font-size:28px;margin-bottom:12px">Health library</h2><div class="cats" id="cats"></div><div class="libg" id="lib"></div></div>

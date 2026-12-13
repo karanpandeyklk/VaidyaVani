@@ -315,10 +315,10 @@ def register_send_otp(r: RegisterStart, s: Session = Depends(db)):
             detail="Password must be at least 6 characters.",
         )
 
-    if r.role not in ("patient", "doctor", "worker"):
+    if r.role != "patient":
         raise HTTPException(
             status_code=403,
-            detail="Invalid registration role.",
+            detail="Only patients can register publicly. Contact the administrator for staff accounts.",
         )
 
     if s.query(User).filter_by(phone=phone).first():
@@ -345,7 +345,7 @@ def register_send_otp(r: RegisterStart, s: Session = Depends(db)):
         "name": r.name.strip(),
         "phone": phone,
         "password": hp(r.password),
-        "role": r.role,
+        "role": "patient",
         "language": r.language,
         "lang_code": r.lang_code,
         "caregiver": r.caregiver,
@@ -376,6 +376,12 @@ def register_verify_otp(r: RegisterVerify, s: Session = Depends(db)):
         raise HTTPException(
             status_code=400,
             detail="Registration session expired. Please register again.",
+        )
+    if pending.get("role") != "patient":
+        PENDING_REGISTRATIONS.pop(email, None)
+        raise HTTPException(
+            status_code=403,
+            detail="Only patient accounts can be registered publicly.",
         )
 
     if s.query(User).filter_by(phone=pending["phone"]).first():
@@ -668,7 +674,7 @@ def google(g: GoogleIn, s: Session = Depends(db)):
     user = s.query(User).filter_by(phone=google_phone).first()
 
     if not user:
-        role = g.role if g.role in ("patient", "worker") else "patient"
+        role = "patient"
 
         user = User(
             name=data.get("name") or email.split("@")[0],

@@ -102,9 +102,9 @@
 
   function build() {
     var main = document.querySelector("main");
-    if (!main || document.getElementById("t7")) return;
+    if (!main || document.getElementById("t11")) return;
     var sec = document.createElement("div");
-    sec.id = "t7"; sec.className = "sec hide";
+    sec.id = "t11"; sec.className = "sec hide";
     sec.innerHTML = '<div class="abt">' + TEAM.map(person).join("") +
       '<div class="card"><h3>About VaidyaVani</h3><p style="margin:0 0 12px">' + esc(ABOUT.text) + '</p>' +
       '<div>' + ABOUT.tech.map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join("") + '</div>' +
@@ -116,42 +116,36 @@
   }
 
   function addNav() {
-    var tn = document.getElementById("tnav");
-    if (tn && !tn.querySelector('[data-t="t7"]')) {
-      var b = document.createElement("button");
-      b.dataset.t = "t7"; b.textContent = "👤 About";
-      b.onclick = function () { window.go("t7"); };
-      tn.appendChild(b);
-    }
     var mn = document.getElementById("menu");
+
     if (mn && !mn.querySelector("[data-about]")) {
       var m = document.createElement("button");
-      m.dataset.about = "1"; m.textContent = "👤 About developer";
-      m.onclick = function () { window.go("t7"); };
+      m.dataset.about = "1";
+      m.textContent = "About Developer";
+      m.onclick = function () { window.go("t11"); };
+
       mn.insertBefore(m, mn.querySelector(".out"));
     }
-    var hr = document.querySelector("header.top .hr"), me = hr && hr.querySelector(".me");
-    if (hr && me && !hr.querySelector("[data-about-btn]")) {
-      var h = document.createElement("button");
-      h.className = "bell"; h.dataset.aboutBtn = "1";
-      h.title = "About the developer"; h.setAttribute("aria-label", "About the developer");
-      h.textContent = "ℹ️";
-      h.onclick = function () { window.go("t7"); };
-      hr.insertBefore(h, me);
-    }
+  }  build();
+  addNav();
+
+  if (typeof window.go === "function") {
+    var origGo = window.go;
+
+    window.go = function (t) {
+      var r = origGo.apply(this, arguments);
+      var s = document.getElementById("t11");
+      if (s) s.classList.toggle("hide", t !== "t11");
+      return r;
+    };
   }
 
-  if (typeof window.go !== "function") return;
-  var origGo = window.go;
-  window.go = function (t) {
-    var r = origGo.apply(this, arguments);
-    var s = document.getElementById("t7");
-    if (s) s.classList.toggle("hide", t !== "t7");
-    return r;
-  };
   if (typeof window.buildNav === "function") {
     var origNav = window.buildNav;
-    window.buildNav = function () { var r = origNav.apply(this, arguments); addNav(); return r; };
+    window.buildNav = function () {
+      var r = origNav.apply(this, arguments);
+      addNav();
+      return r;
+    };
   }
-  build(); addNav();
 })();

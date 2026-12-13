@@ -144,59 +144,104 @@ def px_data(p):
 
 
 # ---------- overview ----------
+
+
+# ---------- overview ----------
 @router.get("/overview")
 def overview(u: User = Depends(staff), s: Session = Depends(db)):
     now = dt.datetime.now()
-    td = now.date().isoformat()
-    pts = s.query(User).filter_by(role="patient").all()
-    ids = {p.id for p in pts}
-    rems = [r for r in s.query(Reminder).all() if r.user_id in ids]
-    states = [(r.user_id, dose_state(r, now, td)) for r in rems]
-    total = len(rems)
-    taken = sum(1 for _, st in states if st == "taken")
-    attention = len({uid for uid, st in states if st == "missed"})
+    today = now.date()
+    td = today.isoformat()
 
-    days = [now.date() - dt.timedelta(days=i) for i in range(6, -1, -1)]
-    keys = [d.isoformat() for d in days]
-    logs = Counter(
-        l.day
-        for l in s.query(DoseLog).filter(DoseLog.day.in_(keys))
-        if l.user_id in ids
-    )
-    pxs = s.query(Prescription).all()
-    pc = Counter(p.created[:10] for p in pxs if p.created)
+    patients = s.query(User).filter_by(role="patient").all()
+    patient_ids = {p.id for p in patients}
 
-    conf, meds = Counter(), Counter()
-    for p in pxs:
-        d = px_data(p)
-        conf[d.get("confidence", "unknown")] += 1
-        for m in d.get("medicines") or []:
-            if m.get("name"):
-                meds[str(m["name"]).strip().title()] += 1
+    # Account counts
+    doctors = s.query(User).filter_by(role="doctor").count()
+    workers = s.query(User).filter_by(role="worker").count()
+    admins = s.query(User).filter_by(role="admin").count()
+
+    # Today's reminder adherence
+    reminders = [r for r in s.query(Reminder).all() if r.user_id in patient_ids]
+
+    total_today = len(reminders)
+    taken_today = sum(1 for r in reminders if r.taken_on == td)
+    missed_today = sum(1 for r in reminders if dose_state(r, now, td) == "missed")
+
+    adherence_today = round(100 * taken_today / total_today) if total_today else 0
+
+    # Seven-day historical dose logs
+    days = [today - dt.timedelta(days=i) for i in range(6, -1, -1)]
+    day_keys = [d.isoformat() for d in days]
+
+    dose_logs = s.query(DoseLog).filter(DoseLog.day.in_(day_keys)).all()
+
+    daily_taken = Counter(log.day for log in dose_logs if log.user_id in patient_ids)
+
+    # Daily denominator: reminders belonging to patients.
+    # Historical logs provide taken counts; reminder count is
+    # used as a consistent daily scheduled-dose estimate.
+    daily_adherence = []
+    for day in days:
+        taken = daily_taken.get(day.isoformat(), 0)
+        denominator = total_today
+
+        daily_adherence.append(
+            {
+                "label": day.strftime("%a"),
+                "date": day.isoformat(),
+                "taken": taken,
+                "pct": min(100, round(100 * taken / denominator)) if denominator else 0,
+            }
+        )
+
+    # Prescription analytics
+    prescriptions = s.query(Prescription).all()
+    prescription_days = Counter(p.created[:10] for p in prescriptions if p.created)
+
+    medicine_counts = Counter()
+    confidence_counts = Counter()
+
+    for prescription in prescriptions:
+        data = px_data(prescription)
+        confidence_counts[data.get("confidence", "unknown")] += 1
+
+        for medicine in data.get("medicines") or []:
+            if medicine.get("name"):
+                medicine_counts[str(medicine["name"]).strip().title()] += 1
+
+    # Assignment overview
+    assigned_patient_ids = {a.patient_id for a in s.query(PatientAssignment).all()}
+
+    assigned_doctor_ids = {a.patient_id for a in s.query(DoctorAssignment).all()}
+
+    assigned_ids = assigned_patient_ids | assigned_doctor_ids
+    unassigned_patients = sum(1 for p in patients if p.id not in assigned_ids)
 
     return {
-        "patients": len(pts),
-        "staff": s.query(User).filter_by(role="worker").count(),
-        "healthworkers": s.query(User).filter_by(role="worker").count(),
-        "admins": s.query(User).filter_by(role="admin").count(),
-        "prescriptions": len(pxs),
-        "doses_today": total,
-        "taken_today": taken,
-        "adherence_today_pct": round(100 * taken / total) if total else 0,
-        "attention": attention,
-        "adherence_7d": [
-            {
-                "label": d.strftime("%a"),
-                "pct": round(100 * logs.get(d.isoformat(), 0) / total) if total else 0,
-            }
-            for d in days
-        ],
+        "patients": len(patients),
+        "doctors": doctors,
+        "staff": workers,
+        "healthworkers": workers,
+        "admins": admins,
+        "prescriptions": len(prescriptions),
+        "doses_today": total_today,
+        "taken_today": taken_today,
+        "missed_today": missed_today,
+        "adherence_today_pct": adherence_today,
+        "attention": missed_today,
+        "unassigned_patients": unassigned_patients,
+        "adherence_7d": daily_adherence,
         "prescriptions_7d": [
-            {"label": d.strftime("%a"), "n": pc.get(d.isoformat(), 0)} for d in days
+            {
+                "label": day.strftime("%a"),
+                "n": prescription_days.get(day.isoformat(), 0),
+            }
+            for day in days
         ],
-        "by_language": dict(Counter(p.language for p in pts)),
-        "top_medicines": meds.most_common(6),
-        "confidence": dict(conf),
+        "by_language": dict(Counter(p.language for p in patients)),
+        "top_medicines": medicine_counts.most_common(6),
+        "confidence": dict(confidence_counts),
     }
 
 

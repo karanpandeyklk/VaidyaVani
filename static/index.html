@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -9,7 +9,10 @@
 <title>VaidyaVani · Your medicine, in your language</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Noto+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap">
 <style>
-
+html {
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+}
 :root{--deep:#073B3A;--teal:#0E7C7B;--mint:#E3F2EF;--mint2:#F3FAF8;--white:#fff;--line:#C9E0DB;--amber:#F2B53C;--red:#D2433F;--text:#143331;--muted:#5B7774}
 *{box-sizing:border-box}
 body{margin:0;background:var(--mint2);color:var(--text);font:16.5px/1.55 "Noto Sans","Noto Sans Devanagari",sans-serif}
@@ -18,6 +21,55 @@ button{font:600 16px/1 inherit;font-family:inherit;border:0;border-radius:12px;p
 button:hover{background:#0B6665}button.alt{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 input,select{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--text)}
+
+/* Password reset message textarea */
+#passwordHelpMessage {
+  display: block;
+  width: 100%;
+  min-height: 125px;
+  max-width: 100%;
+  padding: 15px 16px;
+  margin-top: 8px;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  background: #ffffff;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.6;
+  resize: vertical;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.25s ease,
+              box-shadow 0.25s ease,
+              background 0.25s ease;
+}
+
+#passwordHelpMessage::placeholder {
+  color: #899a9a;
+  opacity: 0.85;
+}
+
+#passwordHelpMessage:hover {
+  border-color: var(--teal);
+  background: #fbfefd;
+}
+
+#passwordHelpMessage:focus {
+  border-color: var(--teal);
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(14, 124, 123, 0.13);
+}
+
+@media (max-width: 600px) {
+  #passwordHelpMessage {
+    min-height: 115px;
+    padding: 13px;
+    font-size: 14px;
+    border-radius: 13px;
+  }
+}
+
 label{display:block;font-weight:600;font-size:14.5px;margin:14px 0 5px}
 .hide{display:none!important}
 
@@ -68,7 +120,10 @@ body.inapp .veil{opacity:1}
 .role small{display:block;font-weight:400;color:var(--muted);font-size:12px}
 .formbox .go{width:100%;margin-top:20px;padding:16px;font-size:17px}
 .fine{color:var(--muted);font-size:13.5px;margin:14px 0 0}
-
+#passwordHelpForm button[type="submit"] {
+  display: block;
+  margin-top: 16px;
+}
 .linkb{background:none;color:var(--teal);padding:4px 2px;font-size:14.5px;font-weight:600;border-radius:6px}.linkb:hover{background:none;text-decoration:underline}
 .or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13.5px;margin:18px 0 12px}.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
 .gfb{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#3c4043;border:1.5px solid #dadce0;border-radius:30px;padding:12px;font-size:15.5px}.gfb:hover{background:#f7f8f8}
@@ -94,18 +149,177 @@ header.top{position:sticky;top:0;z-index:20;background:#073B3Af5;backdrop-filter
     border-radius: 10px;
 }
 .tnav button:hover{background:#ffffff1a}.tnav button.on{background:#ffffff26;color:#fff}
-.hr{display:flex;align-items:center;gap:8px;margin-left:auto}
-.sosb{background:var(--red);padding:9px 13px;font-size:14px;border-radius:10px}
-.bell{position:relative;background:#ffffff1a;padding:9px 11px;font-size:17px;border-radius:10px}
-.bell i{position:absolute;top:-6px;right:-6px;background:var(--amber);color:var(--deep);font:700 11px/1 "Noto Sans",sans-serif;border-radius:10px;padding:3px 6px}
+.hr{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-left:auto;
+  flex-shrink:0;
+  min-width:max-content;
+}
+
+.sosb{
+  background:var(--red);
+  padding:9px 13px;
+  font-size:14px;
+  border-radius:10px;
+  flex-shrink:0;
+  min-width:48px;
+}
+
+.bell{
+  position:relative;
+  display:grid;
+  place-items:center;
+  width:42px;
+  height:40px;
+  box-sizing:border-box;
+  flex-shrink:0;
+  background:#ffffff1a;
+  padding:0;
+  font-size:17px;
+  border-radius:10px;
+}
+
+.bell i{
+  position:absolute;
+  top:-6px;
+  right:-6px;
+  min-width:17px;
+  text-align:center;
+  box-sizing:border-box;
+  background:var(--amber);
+  color:var(--deep);
+  font:700 11px/1 "Noto Sans",sans-serif;
+  border-radius:10px;
+  padding:3px 5px;
+}
 .me{position:relative}
 .meb{display:flex;align-items:center;gap:9px;background:transparent;padding:3px 10px 3px 3px;border-radius:30px;border:1.5px solid #ffffff33}
 .av{width:34px;height:34px;border-radius:50%;background:var(--amber);color:var(--deep);display:grid;place-items:center;font-weight:700}
 .mn{display:none;text-align:left;line-height:1.15}.mn b{font-size:14px;display:block}.mn small{font-size:11.5px;opacity:.75;font-weight:400}
-.menu{position:absolute;right:0;top:50px;background:#fff;color:var(--text);border-radius:14px;box-shadow:0 14px 40px #0005;min-width:230px;padding:8px}
-.menu .mi{padding:8px 12px;font-size:13.5px;color:var(--muted)}.menu .mi b{color:var(--text);display:block;font-size:15.5px}
-.menu button{width:100%;background:transparent;color:var(--text);text-align:left;padding:10px 12px;font-weight:500}.menu button:hover{background:var(--mint)}
-.menu button.out{color:var(--red)}
+/* ---------- Profile dropdown ---------- */
+.menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 270px;
+  max-width: calc(100vw - 24px);
+  background: #ffffff;
+  color: var(--text);
+
+  /* Rounded border matching navbar */
+  border: 1px solid var(--deep);
+  border-radius: 22px;
+
+  box-shadow: 0 16px 40px rgba(7, 59, 58, 0.16);
+  padding: 10px;
+  z-index: 25;
+  transform-origin: top right;
+  animation: menuAppear 0.18s ease-out;
+}
+
+@keyframes menuAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-7px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.menu .mi {
+  padding: 12px 13px;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 12.5px;
+  border-bottom: 1px solid var(--line);
+}
+
+.menu .mi b {
+  display: block;
+  color: var(--deep);
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.menu .mi span {
+  display: block;
+  color: var(--teal);
+  font-size: 12px;
+  text-transform: capitalize;
+}
+
+.menu button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 13px;
+  margin: 3px 0;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 11px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.menu button span {
+  width: 23px;
+  text-align: center;
+  font-size: 17px;
+}
+.menu button {
+  transition: background 0.22s ease, color 0.22s ease,
+              box-shadow 0.22s ease, transform 0.22s ease;
+}
+
+.menu button:hover {
+  background: #D5EAE5;
+  color: #073B3A;
+  box-shadow: inset 0 0 0 1px rgba(7, 59, 58, 0.08);
+  transform: translateX(2px);
+}
+
+.menu-divider {
+  height: 1px;
+  background: var(--line);
+  margin: 7px 5px;
+}
+
+.menu button.out {
+  color: var(--red);
+}
+.menu button.out:hover {
+  background: #FCE3E1;
+  color: #A61B16;
+  box-shadow: inset 0 0 0 1px rgba(166, 27, 22, 0.10);
+}
+
+.meb:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .menu {
+    width: 255px;
+    right: -2px;
+    border-radius: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu {
+    animation: none;
+  }
+}
 main{max-width:1080px;margin:0 auto;padding:18px 16px 110px}
 .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 8px 24px #073B3A0F}
 .card h2{font-size:24px;margin-bottom:6px}.card h3{font-size:21px;margin-bottom:10px}
@@ -166,9 +380,460 @@ main{max-width:1080px;margin:0 auto;padding:18px 16px 110px}
 .call b{display:block;font:400 34px/1.1 "DM Serif Display",serif}.call.alt2{background:var(--deep)}
 .fa{background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin-bottom:10px}
 .fa summary{cursor:pointer;font-weight:600;padding:12px 0;font-size:17px}.fa p{margin:0 0 12px}
-.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
-.stat div{background:var(--mint);border-radius:14px;padding:14px 8px;text-align:center;font-size:13px;color:var(--muted)}
-.stat b{display:block;font:400 32px "DM Serif Display",serif;color:var(--deep)}
+
+/* Dashboard statistic cards */
+.stat {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.stat div {
+  background: var(--mint);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 8px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  min-width: 0;
+}
+
+.stat b {
+  display: block;
+  font: 400 28px "DM Serif Display", serif;
+  color: var(--deep);
+}
+
+/* Admin dashboard layout */
+
+/* Doctor dashboard */
+/* Compact two-column Doctor Dashboard */
+
+#doctorPatientList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+
+#doctorPatientList > .card:first-child {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 10px 14px;
+}
+
+#doctorPatientList > .card:first-child h2 {
+  font-size: 19px;
+  margin: 0 0 3px;
+}
+
+#doctorPatientList > .card:first-child p {
+  font-size: 11px;
+  margin: 0;
+}
+/* Modern Doctor Patient Overview */
+#doctorPatientInfo {
+  width: 100%;
+  min-width: 0;
+}
+
+#doctorPatientInfo .doctor-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+  align-items: stretch;
+}
+
+#doctorPatientInfo .doctor-detail-panel {
+  min-width: 0;
+  min-height: 280px;
+  max-height: 58vh;
+  overflow-y: auto;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 3px 12px rgba(0,0,0,.035);
+  transition: border-color .2s, transform .2s;
+}
+
+#doctorPatientInfo .doctor-detail-panel:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+#doctorPatientInfo .doctor-detail-panel h3 {
+  font-size: 14px;
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+#doctorPatientInfo .doctor-detail-panel p {
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  margin: 8px 0;
+}
+
+#doctorPatientInfo .doctor-detail-panel .med {
+  display: block;
+  padding: 10px;
+  margin-top: 9px;
+  border-radius: 9px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+#doctorPatientInfo .doctor-detail-panel .med b {
+  font-size: 12px;
+}
+
+@media(max-width: 950px) {
+  #doctorPatientInfo .doctor-detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #doctorPatientInfo .doctor-detail-panel:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media(max-width: 600px) {
+  #doctorPatientInfo .doctor-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  #doctorPatientInfo .doctor-detail-panel,
+  #doctorPatientInfo .doctor-detail-panel:last-child {
+    grid-column: auto;
+    min-height: auto;
+    max-height: 260px;
+    padding: 13px;
+  }
+}
+
+#doctorPatientInfo .doctor-detail-panel h3 {
+  font-size: 14px;
+  margin: 0 0 10px;
+}
+
+#doctorPatientInfo .doctor-detail-panel p {
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+#doctorPatientInfo .doctor-detail-panel .med {
+  padding: 8px;
+  margin-top: 7px;
+}
+
+@media(max-width: 700px) {
+  #doctorPatientInfo .doctor-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #doctorPatientInfo .doctor-detail-panel {
+    height: auto;
+    max-height: 280px;
+  }
+}
+/* KPI cards: compact button-like tiles */
+#doctorPatientList .grid {
+  grid-column: 1;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 !important;
+}
+
+#doctorPatientList .grid > .card {
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--card);
+  cursor: default;
+  transition: border-color .2s, transform .2s;
+}
+
+#doctorPatientList .grid > .card:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+#doctorPatientList .grid p {
+  font-size: 11px;
+  font-weight: 500;
+  margin: 0;
+  color: var(--muted);
+}
+
+#doctorPatientList .grid h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 6px 0;
+  line-height: 1.2;
+}
+
+#doctorPatientList .grid .chip {
+  font-size: 9px;
+  padding: 3px 7px;
+  border-radius: 20px;
+}
+
+#doctorPatientList .grid > .card:hover {
+  border-color: var(--primary);
+}
+
+#doctorPatientList .grid p {
+  font-size: 11px;
+  margin: 0;
+}
+
+#doctorPatientList .grid h2 {
+  font-size: 21px;
+  margin: 4px 0;
+}
+
+#doctorPatientList .grid .chip {
+  font-size: 9px;
+  padding: 2px 6px;
+}
+/* Doctor patient medication status */
+
+#doctorPatients .doctor-dose-status {
+  font-weight: 600;
+  border-radius: 20px;
+  padding: 4px 8px;
+}
+
+#doctorPatients .doctor-dose-status.has-missed {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+#doctorPatients .doctor-dose-status.no-missed {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+/* Compact patient-wise adherence */
+
+#doctorAdherenceChart .doctor-adherence-row {
+  margin-top: 12px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--card);
+}
+
+#doctorAdherenceChart .doctor-adherence-row b,
+#doctorAdherenceChart .doctor-adherence-row span {
+  font-size: 11px;
+}
+
+#doctorAdherenceChart .doctor-adherence-row > div:last-child {
+  margin-top: 6px !important;
+}
+#doctorAdherenceChart .doctor-adherence-badge {
+  display: inline-block;
+  padding: 3px 7px;
+  border-radius: 20px;
+  font-size: 9px !important;
+  font-weight: 600;
+}
+
+#doctorAdherenceChart .excellent {
+  background: #dcfce7;
+  color: #166534;
+}
+
+#doctorAdherenceChart .moderate {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+#doctorAdherenceChart .low {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+#doctorAdherenceChart .no-data {
+  background: var(--line);
+  color: var(--muted);
+}
+/* Adherence below KPI cards */
+#doctorPatientList > .card:nth-child(3) {
+  grid-column: 1;
+  grid-row: 3;
+  margin: 0;
+  padding: 12px;
+  min-width: 0;
+}
+
+/* Assigned patients occupy the entire right column */
+#doctorPatientList > .card:nth-child(4) {
+  grid-column: 2;
+  grid-row: 2 / span 2;
+  margin: 0;
+  padding: 12px;
+  min-width: 0;
+}
+
+#doctorPatientList h3 {
+  font-size: 14px;
+  margin: 0 0 9px;
+}
+
+#doctorPatientList > .card:nth-child(4) > p {
+  font-size: 10px;
+  margin: 0 0 8px;
+}
+
+#doctorPatients .med {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  flex-wrap: wrap;
+  transition: border-color .2s, transform .2s;
+}
+
+#doctorPatients .med:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+#doctorPatients .med b {
+  font-size: 12px;
+  flex: 1;
+  min-width: 100px;
+}
+
+#doctorPatients .med .chip {
+  font-size: 9px;
+  padding: 4px 7px;
+  white-space: nowrap;
+}
+
+#doctorPatients .med button {
+  margin-left: auto;
+  padding: 6px 10px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  #doctorPatients .med {
+    gap: 6px;
+    padding: 9px;
+  }
+
+  #doctorPatients .med b {
+    flex-basis: 100%;
+  }
+
+  #doctorPatients .med button {
+    margin-left: 0;
+  }
+}
+
+#doctorPatients .med b {
+  font-size: 11px;
+}
+
+#doctorPatients .med .chip {
+  font-size: 9px;
+  padding: 2px 5px;
+}
+
+#doctorPatients .med button {
+  margin-left: auto;
+  padding: 5px 8px;
+  font-size: 10px;
+}
+
+#doctorAdherenceChart {
+  font-size: 11px;
+}
+
+#doctorAdherenceChart h4 {
+  font-size: 12px;
+  margin: 12px 0 7px;
+}
+
+#doctorAdherenceChart p {
+  font-size: 10px;
+  margin-bottom: 0;
+}
+/* Doctor patient search and filters */
+
+.doctor-patient-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.doctor-patient-tools input {
+  width: 100%;
+  max-width: 100%;
+  padding: 9px 11px;
+  font-size: 12px;
+  border-radius: 8px;
+}
+
+.doctor-filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.doctor-filter {
+  font-size: 10px;
+  padding: 6px 9px;
+}
+
+.doctor-filter.active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+/* Mobile layout */
+@media (max-width: 760px) {
+  #doctorPatientList {
+    grid-template-columns: 1fr;
+  }
+
+  #doctorPatientList > .card:first-child,
+  #doctorPatientList .grid,
+  #doctorPatientList > .card:nth-child(3),
+  #doctorPatientList > .card:nth-child(4) {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 380px) {
+  #doctorPatientList .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
 nav.bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:15}
 nav.bar button{flex:1;max-width:130px;background:transparent;color:var(--muted);font-size:12px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:12px}
 nav.bar button span{font-size:21px}nav.bar button.on{color:var(--deep);background:var(--mint)}
@@ -182,8 +847,1449 @@ nav.bar button span{font-size:21px}nav.bar button.on{color:var(--deep);backgroun
  .c8{grid-column:span 8}.c4{grid-column:span 4}.c6{grid-column:span 6}.tiles{grid-template-columns:repeat(4,1fr)}.libg{grid-template-columns:1fr 1fr}.calls{grid-template-columns:repeat(4,1fr)}#toast{bottom:24px}}
 @media (max-width:420px){.logo small{display:none}.welcome h2{font-size:23px}.ring{width:84px;height:84px}}
 @media (prefers-reduced-motion:reduce){.wecg path{animation:none;stroke-dashoffset:0}.d-due,.tile{animation:none;transition:none}}
+
+/* Profile page split layout */
+.profile-layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 1fr) minmax(0, 2fr);
+  gap: 20px;
+  align-items: stretch;
+  padding: 14px;
+}
+
+.profile-visual {
+  position: relative;
+  min-height: 620px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--mint);
+}
+
+.profile-visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.profile-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.08),
+    rgba(7, 59, 58, 0.18)
+  );
+  pointer-events: none;
+}
+
+.profile-image-text {
+  position: absolute;
+  top: 28px;
+  left: 20px;
+  right: 20px;
+  z-index: 1;
+  max-width: 230px;
+  color: #087c7b;
+  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9);
+}
+
+.profile-image-text h2 {
+  margin: 0 0 12px;
+  font-size: clamp(25px, 3vw, 38px);
+  line-height: 1.2;
+}
+
+.profile-image-text p {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.profile-content {
+  min-width: 0;
+  padding: 12px;
+}
+
+/* Responsive layout */
+@media (max-width: 850px) {
+  .profile-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-visual {
+    min-height: 380px;
+  }
+}
+
+@media (max-width: 600px) {
+  .profile-layout {
+    padding: 10px;
+    gap: 12px;
+  }
+
+  .profile-visual {
+    min-height: 300px;
+  }
+
+  .profile-image-text {
+    top: 20px;
+    left: 18px;
+  }
+}
+
+/* Final compact profile layout */
+.profile-layout {
+  grid-template-columns: minmax(360px, 40%) minmax(0, 60%);
+  gap: 14px;
+  padding: 12px;
+  align-items: start;
+}
+
+.profile-visual {
+  min-height: 0;
+  height: 520px;
+  border-radius: 16px;
+}
+
+.profile-visual img {
+  object-fit: cover;
+  object-position: center top;
+}
+
+.profile-image-text {
+  top: auto !important;
+  bottom: 22px !important;
+  left: 18px;
+  right: 18px;
+  max-width: 210px;
+  color: #fff;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
+}
+
+.profile-image-text h2 {
+  font-size: 23px;
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+
+.profile-image-text p {
+  font-size: 12px;
+  margin: 0;
+}
+
+.profile-content {
+  padding: 8px;
+}
+
+.profile-content h2 {
+  margin-top: 4px;
+  margin-bottom: 6px;
+}
+
+.profile-content > p {
+  margin-top: 4px;
+  margin-bottom: 10px;
+}
+
+.profile-content form label {
+  margin: 8px 0 3px;
+  font-size: 13px;
+}
+
+.profile-content form input,
+.profile-content form select {
+  padding: 9px 11px;
+  border-radius: 9px;
+}
+
+.profile-content form textarea {
+  padding: 9px 11px;
+  min-height: 65px;
+}
+
+/* Smaller screens */
+@media (max-width: 850px) {
+  .profile-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-visual {
+    height: 350px;
+  }
+}
+
+@media (max-width: 600px) {
+  .profile-visual {
+    height: 290px;
+  }
+
+  .profile-image-text h2 {
+    font-size: 20px;
+  }
+}
+
+.profile-content #profileAddress {
+  display: block;
+  width: 100%;
+  min-height: 42px;
+  height: 42px;
+  padding: 9px 12px;
+  margin-top: 3px;
+  box-sizing: border-box;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.25s ease,
+              box-shadow 0.25s ease,
+              background 0.25s ease;
+}
+
+.profile-content #profileAddress:hover {
+  border-color: var(--teal);
+  background: #fbfefd;
+}
+/* Compact back button */
+#doctorPatientDetails {
+  position: relative;
+}
+/* Reduce top spacing in patient details */
+#doctorPatientDetails {
+  margin-top: 6px !important;
+  padding-top: 8px !important;
+}
+
+#doctorPatientInfo {
+  margin-top: 4px !important;
+}
+
+#doctorPatientInfo > h2 {
+  margin-top: 0;
+  margin-bottom: 5px;
+  font-size: 19px;
+}
+
+#doctorPatientInfo > .chip {
+  display: inline-block;
+  margin-bottom: 2px;
+}
+
+#doctorPatientInfo .doctor-detail-grid {
+  margin-top: 7px;
+  gap: 10px;
+}
+/* Compact content inside patient detail cards */
+#doctorPatientInfo .doctor-detail-panel .med {
+  padding: 9px 10px;
+  margin-top: 8px;
+  border-radius: 9px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+#doctorPatientInfo .doctor-detail-panel .med p {
+  margin: 4px 0;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+#doctorPatientInfo .doctor-detail-panel .chip {
+  display: inline-block;
+  font-size: 10px;
+  padding: 4px 7px;
+  margin: 3px 2px 0 0;
+  border-radius: 20px;
+}
+
+#doctorPatientInfo .doctor-detail-panel h3 {
+  position: sticky;
+  top: -16px;
+  background: var(--card);
+  z-index: 2;
+  padding: 5px 0 10px;
+}
+
+#doctorPatientInfo .doctor-detail-panel {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+/* Personal information: clean compact rows */
+#doctorPatientInfo .doctor-detail-panel:first-child p {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 0;
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
+}
+
+#doctorPatientInfo .doctor-detail-panel:first-child p:last-child {
+  border-bottom: none;
+}
+
+#doctorPatientInfo .doctor-detail-panel:first-child p b {
+  color: var(--muted);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+#doctorPatientInfo .doctor-detail-panel:first-child p {
+  overflow-wrap: anywhere;
+}
+/* Modern compact assigned patient cards */
+#doctorPatients .med {
+  display: grid;
+  grid-template-columns: minmax(100px, 1.2fr) auto minmax(110px, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 13px;
+  margin-top: 9px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--primary);
+  border-radius: 11px;
+  background: var(--card);
+  transition: .2s ease;
+}
+
+#doctorPatients .med:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,.06);
+}
+
+#doctorPatients .med b {
+  font-size: 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#doctorPatients .med .chip {
+  font-size: 10px;
+  padding: 5px 8px;
+  white-space: normal;
+  text-align: center;
+}
+
+#doctorPatients .med button {
+  margin: 0;
+  padding: 7px 11px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+@media(max-width: 750px) {
+  #doctorPatients .med {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  #doctorPatients .med button {
+    justify-self: end;
+  }
+}
+
+@media(max-width: 420px) {
+  #doctorPatients .med {
+    grid-template-columns: 1fr;
+  }
+
+  #doctorPatients .med button {
+    justify-self: stretch;
+    width: 100%;
+  }
+}
+/* Doctor patient search and filter toolbar */
+#doctorPatientSearch {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font-size: 12px;
+  background: var(--card);
+  outline: none;
+}
+
+#doctorPatientSearch:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(22,115,95,.10);
+}
+
+.doctor-filter {
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+  color: var(--muted);
+  font-size: 10px;
+  transition: .2s ease;
+  white-space: nowrap;
+}
+
+.doctor-filter:hover,
+.doctor-filter.active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+@media(max-width:480px) {
+  .doctor-filter {
+    padding: 7px 9px;
+    font-size: 9px;
+  }
+}
+
+#doctorPatientDetails > .doctor-back-btn {
+  display: block;
+  width: fit-content;
+  margin-left: auto;
+  margin-bottom: 4px;
+  padding: 6px 11px;
+  font-size: 11px;
+  border-radius: 8px;
+  line-height: 1.2;
+}
+
+#doctorPatientDetails > .doctor-back-btn span {
+  margin-right: 4px;
+}
+.profile-content #profileAddress:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 4px rgba(14, 124, 123, 0.13);
+}
+
+/* Taller profile image */
+.profile-visual {
+  height: 620px;
+  min-height: 620px;
+}
+
+/* More space between form fields */
+.profile-content form label {
+  margin-top: 13px;
+  margin-bottom: 6px;
+}
+
+.profile-content form input,
+.profile-content form select,
+.profile-content form textarea {
+  margin-bottom: 5px;
+}
+
+/* Better spacing before Save Profile button */
+.profile-content form button[type="submit"] {
+  display: block;
+  width: 100%;
+  margin-top: 22px;
+  padding: 12px 16px;
+  border-radius: 10px;
+}
+
+/* Responsive image height */
+@media (max-width: 850px) {
+  .profile-visual {
+    height: 400px;
+    min-height: 400px;
+  }
+}
+
+@media (max-width: 600px) {
+  .profile-visual {
+    height: 330px;
+    min-height: 330px;
+  }
+}
+
+/* Reduce the entire profile card height */
+.profile-layout {
+  min-height: unset;
+  height: auto;
+  padding: 8px;
+  gap: 12px;
+  align-items: stretch;
+}
+
+/* Reduce image panel height */
+.profile-visual {
+  height: 390px;
+  min-height: 390px;
+}
+
+/* Compact right-side profile section */
+.profile-content {
+  padding: 4px 10px;
+  min-height: 0;
+}
+
+.profile-content h2 {
+  margin: 0 0 3px;
+  font-size: 21px;
+}
+
+.profile-content > p {
+  margin: 0 0 5px;
+  font-size: 13px;
+}
+
+/* Compact all profile fields */
+.profile-content form label {
+  margin: 5px 0 2px;
+  font-size: 12.5px;
+}
+
+.profile-content form input,
+.profile-content form select {
+  height: 36px;
+  padding: 6px 10px;
+  margin: 0;
+  font-size: 13px;
+}
+
+/* Compact address */
+.profile-content #profileAddress {
+  height: 36px;
+  min-height: 36px;
+  padding: 6px 10px;
+}
+
+/* Smaller Save Profile button */
+.profile-content form button[type="submit"] {
+  display: inline-block;
+  width: auto;
+  min-width: 120px;
+  padding: 9px 18px;
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+/* Mobile */
+@media (max-width: 850px) {
+  .profile-visual {
+    height: 340px;
+    min-height: 340px;
+  }
+}
+
+  .profile-visual {
+    height: 485px;
+    min-height: 485px;
+  }
+/* Doctor Dashboard filter buttons - fixed visibility */
+#doctorPatientList .doctor-filter {
+  background: #f1f5f9 !important;
+  color: #1e293b !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 20px;
+  padding: 8px 13px;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 1 !important;
+  box-shadow: none !important;
+  transition: background .2s ease, color .2s ease;
+}
+
+/* Hover state */
+#doctorPatientList .doctor-filter:hover {
+  background: #e2e8f0 !important;
+  color: #0f172a !important;
+  border-color: #94a3b8 !important;
+}
+
+/* Selected filter */
+#doctorPatientList .doctor-filter.active,
+#doctorPatientList .doctor-filter.active:hover {
+  background: #16735f !important;
+  color: #ffffff !important;
+  border-color: #16735f !important;
+}
+
+/* Keyboard focus */
+#doctorPatientList .doctor-filter:focus-visible {
+  outline: 2px solid #16735f;
+  outline-offset: 2px;
+}
+
+@media(max-width:480px) {
+  #doctorPatientList .doctor-filter {
+    padding: 7px 10px;
+    font-size: 10px;
+  }
+}
+/* Compact Doctor Dashboard KPI cards */
+#doctorPatientList > .grid > .card {
+  padding: 13px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+#doctorPatientList > .grid > .card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(0,0,0,.06);
+}
+
+#doctorPatientList > .grid > .card p {
+  font-size: 11px;
+  margin: 0 0 7px;
+  color: var(--muted);
+}
+
+#doctorPatientList > .grid > .card h2 {
+  font-size: 25px;
+  margin: 3px 0 7px;
+  line-height: 1.2;
+}
+
+#doctorPatientList > .grid > .card .chip {
+  font-size: 9px;
+  padding: 4px 8px;
+}
+
+@media(max-width:480px) {
+  #doctorPatientList > .grid > .card {
+    padding: 10px;
+  }
+
+  #doctorPatientList > .grid > .card h2 {
+    font-size: 21px;
+  }
+}
+/* Doctor Dashboard KPI heading visibility */
+#doctorPatientList > .grid > .card p {
+  color: var(--muted) !important;
+  font-weight: 600;
+  opacity: 1;
+}
+
+#doctorPatientList > .grid > .card h2 {
+  color: #1e293b !important;
+  font-weight: 700;
+}
+
+#doctorPatientList > .grid > .card .chip {
+  color: var(--muted) !important;
+}
+/* Only KPI card headings */
+#doctorPatientList > .grid > .card > p {
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+
+/* Keep KPI numbers unchanged */
+#doctorPatientList > .grid > .card > h2 {
+  color: var(--text) !important;
+}
+
+/* Keep KPI chips unchanged */
+#doctorPatientList > .grid > .card > .chip {
+  color: var(--muted) !important;
+}
+/* Doctor dashboard section headings */
+#doctorPatientList > .card h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 12px;
+}
+/* Doctor KPI cards - subtle accent */
+#doctorPatientList > .grid > .card {
+  border-top: 3px solid var(--primary);
+}
+
+#doctorPatientList > .grid > .card:hover {
+  border-top-color: #0f766e;
+}
+/* Doctor KPI cards - mobile layout */
+@media (max-width: 600px) {
+  #doctorPatientList > .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px;
+  }
+
+  #doctorPatientList > .grid > .card {
+    min-width: 0;
+    padding: 11px 9px;
+  }
+
+  #doctorPatientList > .grid > .card h2 {
+    font-size: 21px;
+  }
+
+  #doctorPatientList > .grid > .card p {
+    font-size: 10px;
+    line-height: 1.4;
+  }
+}
+/* Doctor Dashboard - final responsive polish */
+
+/* Consistent section spacing */
+#doctorPatientList > .card,
+#doctorPatientList > .grid {
+  min-width: 0;
+}
+
+#doctorPatientList > .card {
+  border-radius: 13px;
+}
+
+/* Keep dashboard content aligned */
+#doctorPatientList .grid {
+  gap: 12px;
+}
+
+/* Patient list heading */
+#doctorPatients {
+  min-width: 0;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  #doctorPatientList {
+    gap: 12px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  #doctorPatientList > .card {
+    padding: 12px;
+  }
+
+  #doctorPatientList > .grid {
+    gap: 9px;
+  }
+
+  #doctorPatientList > .card h3 {
+    font-size: 13px;
+  }
+
+  #doctorPatients .med {
+    padding: 10px;
+  }
+
+  #doctorPatientSearch {
+    font-size: 12px;
+  }
+}
+/* Doctor Patient Details - panel polish */
+#doctorPatientInfo .doctor-detail-panel {
+  border-top: 3px solid var(--primary);
+}
+
+#doctorPatientInfo .doctor-detail-panel h3 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+#doctorPatientInfo .doctor-detail-panel .med {
+  padding: 10px;
+  margin-top: 9px;
+  border-radius: 10px;
+  transition: border-color .2s, transform .2s;
+}
+
+#doctorPatientInfo .doctor-detail-panel .med:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+#doctorPatientInfo .doctor-detail-panel .empty {
+  padding: 12px;
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+@media(max-width:600px) {
+  #doctorPatientInfo .doctor-detail-panel {
+    border-top-width: 2px;
+  }
+}
+#doctorPatients,
+#doctorAdherenceChart,
+#doctorHealthAlerts {
+  scroll-margin-top: 90px;
+}
+
+#tnav button {
+  white-space: nowrap;
+}
+/* Doctor Navbar - professional styling */
+body.doctor-mode #tnav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex-wrap: nowrap;
+}
+
+body.doctor-mode #tnav button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 10px 11px;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all .2s ease;
+}
+
+body.doctor-mode #tnav button:hover {
+  background: var(--line);
+  transform: translateY(-1px);
+}
+
+body.doctor-mode #tnav button.on {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+@media(max-width: 1050px) {
+  body.doctor-mode #tnav {
+    gap: 2px;
+  }
+
+  body.doctor-mode #tnav button {
+    padding: 8px 7px;
+    font-size: 10px;
+  }
+}
+/* More menu visibility and scrolling fix */
+#morepanel:not(.hide) {
+  display: grid;
+  max-height: min(60vh, 420px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: 25;
+}
+
+#morepanel button {
+  width: 100%;
+  min-width: 0;
+}
+
+/* ===== VaidyaVani Profile - Final Compact Design ===== */
+
+.profile-layout {
+  display: grid;
+  grid-template-columns: minmax(230px, 0.8fr) minmax(0, 1.5fr);
+  gap: 20px;
+  padding: 16px;
+  align-items: stretch;
+  height: auto;
+  min-height: 0;
+  border-radius: 16px;
+}
+
+.profile-visual {
+  position: relative;
+  height: 100%;
+  min-height: 420px;
+  max-height: 520px;
+  overflow: hidden;
+  border-radius: 13px;
+}
+
+.profile-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.profile-image-text {
+  bottom: 22px !important;
+  top: auto !important;
+  left: 18px;
+  right: 18px;
+  max-width: 230px;
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0,0,0,.55);
+}
+
+.profile-image-text h2 {
+  font-size: 24px;
+  line-height: 1.25;
+  margin-bottom: 7px;
+}
+
+.profile-image-text p {
+  font-size: 12px;
+  margin: 0;
+}
+
+.profile-content {
+  min-width: 0;
+  padding: 8px 12px;
+}
+
+.profile-content h2 {
+  font-size: 23px;
+  margin: 0 0 5px;
+}
+
+.profile-content > p {
+  font-size: 13px;
+  margin: 0 0 14px;
+  color: var(--muted);
+}
+
+.profile-content form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+.profile-content form label {
+  display: block;
+  margin: 9px 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.profile-content form input,
+.profile-content form select,
+.profile-content #profileAddress {
+  width: 100%;
+  height: 40px;
+  min-height: 40px;
+  box-sizing: border-box;
+  padding: 8px 11px;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font-size: 13px;
+  background: var(--card);
+  color: var(--text);
+}
+
+.profile-content form input:focus,
+.profile-content form select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(14,124,123,.12);
+}
+
+.profile-content form button[type="submit"] {
+  width: auto;
+  min-width: 135px;
+  padding: 10px 20px;
+  margin-top: 17px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Tablet */
+@media (max-width: 850px) {
+  .profile-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-visual {
+    height: 260px;
+    min-height: 260px;
+    max-height: 260px;
+  }
+
+  .profile-content {
+    padding: 8px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .profile-layout {
+    padding: 10px;
+    gap: 12px;
+  }
+
+  .profile-visual {
+    height: 190px;
+    min-height: 190px;
+    max-height: 190px;
+  }
+
+  .profile-image-text {
+    left: 14px;
+    bottom: 13px !important;
+  }
+
+  .profile-image-text h2 {
+    font-size: 19px;
+  }
+
+  .profile-content h2 {
+    font-size: 20px;
+  }
+
+  .profile-content form input,
+  .profile-content form select,
+  .profile-content #profileAddress {
+    height: 39px;
+    min-height: 39px;
+  }
+
+  .profile-content form button[type="submit"] {
+    width: 100%;
+  }
+}
+
+.profile-completion {
+  margin: 12px 0 16px;
+}
+
+.profile-completion-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 7px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.profile-completion-info strong {
+  color: var(--primary);
+  font-size: 13px;
+}
+
+.profile-completion-track {
+  height: 7px;
+  width: 100%;
+  background: var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+#profileCompletionBar {
+  height: 100%;
+  width: 0%;
+  background: var(--primary);
+  border-radius: inherit;
+  transition: width .3s ease;
+}
+
+.profile-content form button[type="submit"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+
+.profile-content form button[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(0,0,0,.14);
+  filter: brightness(1.06);
+}
+
+.profile-content form button[type="submit"]:active {
+  transform: translateY(0);
+}
+
+.profile-content form button[type="submit"]:focus-visible {
+  outline: 3px solid rgba(14,124,123,.25);
+  outline-offset: 3px;
+}
+.profile-content form button[type="submit"]:disabled {
+  opacity: .7;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+@media (max-width: 600px) {
+  .profile-visual {
+    height: 230px;
+    min-height: 230px;
+    max-height: 230px;
+    background: #eaf5f3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .profile-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .profile-image-text {
+    left: 12px;
+    right: 12px;
+    bottom: 10px !important;
+  }
+}
+
+.profile-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.profile-heading-row h2 {
+  margin: 0 0 5px;
+}
+
+.profile-heading-row p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.profile-role-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 30px;
+  background: rgba(14,124,123,.10);
+  color: var(--primary);
+  border: 1px solid rgba(14,124,123,.20);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+/* Compact Profile Form */
+.profile-content form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+  row-gap: 5px;
+}
+
+.profile-content form label {
+  display: block;
+  margin: 7px 0 3px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.profile-content form input,
+.profile-content form select {
+  width: 100%;
+  min-width: 0;
+  height: 39px;
+  padding: 8px 11px;
+  margin: 0 0 5px;
+  border-radius: 8px;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+.profile-content form button[type="submit"] {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-top: 10px;
+}
+
+@media (max-width: 600px) {
+  .profile-content form {
+    grid-template-columns: 1fr;
+    column-gap: 0;
+  }
+}
+/* Profile input focus effect */
+.profile-content form input:focus,
+.profile-content form select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(14, 124, 123, 0.10);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.profile-content form input,
+.profile-content form select {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+/* Profile mobile spacing refinement */
+@media (max-width: 600px) {
+  .profile-layout {
+    gap: 14px;
+    padding: 12px;
+  }
+
+  .profile-content {
+    padding: 4px 2px;
+    min-width: 0;
+  }
+
+  .profile-heading-row {
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .profile-completion {
+    margin: 10px 0 14px;
+  }
+
+  .profile-visual {
+    border-radius: 12px;
+  }
+
+  .profile-content form button[type="submit"] {
+    width: 100%;
+    justify-self: stretch;
+  }
+}
+/* Health Worker Dashboard */
+
+.worker-dashboard-card {
+  margin-top: 16px;
+  padding: 22px;
+}
+
+.worker-dashboard-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.worker-eyebrow {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  color: var(--primary);
+  margin-bottom: 7px;
+}
+
+.worker-dashboard-heading h2 {
+  margin: 0 0 5px;
+}
+
+.worker-dashboard-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.worker-role-label {
+  padding: 7px 13px;
+  border-radius: 20px;
+  background: rgba(14,124,123,.10);
+  border: 1px solid rgba(14,124,123,.20);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.worker-summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 250px;
+  padding: 14px 17px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--mint);
+  margin-bottom: 24px;
+}
+
+.worker-summary-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: rgba(14,124,123,.12);
+  font-size: 20px;
+}
+
+.worker-summary div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.worker-summary span,
+.worker-summary small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.worker-summary strong {
+  font-size: 23px;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.worker-list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.worker-list-heading h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.worker-list-heading span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+#workerPatients .med {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 13px;
+  margin-bottom: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+#workerPatients .med b {
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .worker-dashboard-card {
+    padding: 15px;
+  }
+
+  .worker-dashboard-heading {
+    margin-bottom: 15px;
+  }
+
+  .worker-summary {
+    max-width: none;
+    margin-bottom: 19px;
+  }
+
+  #workerPatients .med {
+    align-items: flex-start;
+  }
+}
+
+/* Registered users: equal-height full-width cards */
+#adminUsers.admin-users-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+  align-items: stretch;
+}
+#adminUsers.admin-users-grid > .med {
+  box-sizing: border-box;
+  width: 100%;
+  height: 390px;
+  min-width: 0;
+  margin: 0;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+}
+#adminUsers .med select {
+  width: 100%;
+  margin-top: auto;
+  min-height: 38px;
+}
+#adminUsers .med button {
+  width: 100%;
+  min-height: 38px;
+  margin-top: 8px;
+}
+@media(max-width:1100px) {
+  #adminUsers.admin-users-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media(max-width:700px) {
+  #adminUsers.admin-users-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:450px) {
+  #adminUsers.admin-users-grid { grid-template-columns: 1fr; }
+}
+
+/* Full-width admin dashboard */
+@media (min-width: 900px) {
+  main:has(#adminDashboardContent:not(.hide)) {
+    max-width: 100%;
+    width: 100%;
+    padding-left: 24px;
+    padding-right: 24px;
+    box-sizing: border-box;
+  }
+  #adminDashboardContent {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+/* Registered Users - fixed equal cards */
+@media(min-width:900px){
+  main:has(#adminDashboardContent:not(.hide)){
+    max-width:1080px;width:auto;padding-left:16px;padding-right:16px;
+  }
+}
+#adminUsers.admin-users-grid{
+  width:100%;box-sizing:border-box;
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:14px;align-items:stretch;margin-top:14px;
+}
+#adminUsers.admin-users-grid>.med{
+  box-sizing:border-box;width:100%;height:390px;min-width:0;
+  margin:0;padding:14px;display:flex;flex-direction:column;
+  overflow-wrap:anywhere;
+}
+#adminUsers .med select,#adminUsers .med button{
+  box-sizing:border-box;width:100%;max-width:100%;
+  min-width:0;min-height:38px;flex-shrink:0;
+}
+#adminUsers .med select{margin-top:auto;}
+#adminUsers .med button{margin-top:8px;white-space:normal;}
+@media(max-width:900px){
+  #adminUsers.admin-users-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+@media(max-width:650px){
+  #adminUsers.admin-users-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:420px){
+  #adminUsers.admin-users-grid{grid-template-columns:1fr;}
+}
 </style>
-<link rel="stylesheet" href="/static/vv-ui.css?v=3">
+<link rel="stylesheet" href="/static/vv-ui.css?v=5">
 </head>
 <body>
 <div class="bg" id="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
@@ -237,12 +2343,12 @@ nav.bar button span{font-size:21px}nav.bar button.on{color:var(--deep);backgroun
 
     <div id="fReg" class="hide">
       <h2 style="margin-top:18px">Create your account</h2>
-      <label>I am a</label>
-      <div class="roles" id="roles">
-        <button type="button" class="role on" data-r="patient"><span class="ic">🧑‍🦱</span>Patient<small>मरीज़</small></button>
-        <button type="button" class="role" data-r="doctor"><span class="ic">🩺</span>Doctor<small>डॉक्टर</small></button>
-        <button type="button" class="role" data-r="worker"><span class="ic">⚕️</span>Health worker<small>स्वास्थ्यकर्मी</small></button>
-      </div>
+      <div class="card" style="padding:12px;margin:12px 0;background:var(--mint)">
+  <b>🧑‍🦱 Patient Registration</b>
+  <p style="margin:4px 0 0;font-size:13px;color:var(--muted)">
+    Public registration is available for patients only.
+  </p>
+</div>
       <label for="rn">Full name</label>
 <input id="rn" autocomplete="name">
 
@@ -322,8 +2428,8 @@ nav.bar button span{font-size:21px}nav.bar button.on{color:var(--deep);backgroun
     <div class="logo"><div class="mark">Rx</div><div><b>VaidyaVani</b><small>वैद्य वाणी</small></div></div>
     <nav class="tnav" id="tnav"></nav>
     <div class="hr">
-      <button class="sosb" onclick="go('t6')" title="Emergency help">🚑 108</button>
-      <button class="bell" onclick="go('t2')" title="Reminders">🔔<i id="bc" class="hide">0</i></button>
+      <button class="sosb" id="sosBtn" onclick="go('t6')" title="Emergency help">🚑 108</button>
+      <button class="bell" id="bellBtn" onclick="go('t2')" title="Reminders">🔔<i id="bc" class="hide">0</i></button>
       <div class="me"><button class="meb" id="meb"><span class="av" id="av"></span><span class="mn"><b id="uname"></b><small id="ubadge"></small></span></button>
         <div class="menu hide" id="menu">
   <div class="mi">
@@ -331,10 +2437,23 @@ nav.bar button span{font-size:21px}nav.bar button.on{color:var(--deep);backgroun
     <span id="mrole"></span>
   </div>
 
-  <button onclick="go('t8')">👤 My Profile</button>
-  <button id="mov" class="hide" onclick="go('t4')">📊 Programme overview</button>
-  <button onclick="$('pwm').classList.remove('hide');$('npw').focus()">🔑 Set or change password</button>
-  <button class="out" onclick="logout()">Log out</button>
+  <button onclick="go('t8')">
+    <span>👤</span> My Profile
+  </button>
+<button data-about="1" onclick="go('t11')">
+    <span>👨‍💻</span> About Developer
+  </button><button id="passwordHelpMenuBtn" onclick="go('t10')">
+  <span>🔐</span> Password Reset Help
+</button>
+  <button id="mov" class="hide" onclick="go('t4')">
+    <span>📊</span> Programme overview
+  </button>
+
+  <div class="menu-divider"></div>
+
+  <button class="out" onclick="logout()">
+    <span>↪</span> Log out
+  </button>
 </div>
 </div>
     </div>
@@ -370,13 +2489,93 @@ nav.bar button span{font-size:21px}nav.bar button.on{color:var(--deep);backgroun
     <div id="t3" class="sec hide"><div class="card"><h2>Ask a health question</h2>
       <input id="q" placeholder="Type, or tap Speak"><div class="actions"><button class="alt" onclick="listen()">🎤 Speak</button><button onclick="ask()">Ask</button></div><div id="ans"></div></div></div>
     <div id="t4" class="sec hide">
-  <div class="card">
-    <h2>Programme overview</h2>
-    <div id="stats"></div>
+  <div id="adminDashboardContent">
+<div class="card">
+  <h2>Admin Dashboard</h2>
+  <p class="muted">Healthcare programme overview and analytics</p>
+
+  <div id="stats"></div>
+
+<div class="admin-mini-grid" style="margin-top:14px">
+    <div class="card">
+      <h3>Doctors</h3>
+      <div id="adminDoctors" class="stat-value">—</div>
+    </div>
+
+    <div class="card">
+      <h3>Health Workers</h3>
+      <div id="adminWorkers" class="stat-value">—</div>
+    </div>
+
+    <div class="card">
+      <h3>Administrators</h3>
+      <div id="adminAdmins" class="stat-value">—</div>
+    </div>
+
+    <div class="card">
+      <h3>Unassigned Patients</h3>
+      <div id="adminUnassigned" class="stat-value">—</div>
+    </div>
+
+    <div class="card">
+      <h3>Missed Doses Today</h3>
+      <div id="adminMissed" class="stat-value">—</div>
+    </div>
   </div>
-  <div class="card hide" id="workerPatientPanel" style="margin-top:16px">
-  <h2>👥 My Assigned Patients</h2>
-  <p style="color:var(--muted)">View your assigned patients and their medical history.</p>
+</div>
+
+<div class="admin-analytics-grid" style="margin-top:16px">
+
+  <div class="card">
+    <h2>Prescription Analytics</h2>
+    <div id="adminPrescriptionAnalytics">Loading analytics...</div>
+  </div>
+
+  <div class="card">
+    <h2>Seven-Day Adherence</h2>
+    <div id="adminWeeklyAnalytics">Loading weekly activity...</div>
+  </div>
+
+</div>
+
+<div class="card" style="margin-top:16px">
+  <h2>System Health</h2>
+  <p class="muted">Monitor the status of VaidyaVani services.</p>
+  <div id="adminSystemHealth">Loading system status...</div>
+
+<div class="card" style="margin-top:16px">
+  <h2>Patients Awaiting Assignment</h2>
+  <p class="muted">Patients who do not currently have an assigned doctor or health worker.</p>
+  <div id="adminUnassignedPatients">Loading patients...</div>
+</div>
+
+</div>
+
+</div>
+  <div class="card hide worker-dashboard-card" id="workerPatientPanel">
+  <div class="worker-dashboard-heading">
+    <div>
+      <span class="worker-eyebrow">HEALTH WORKER PORTAL</span>
+      <h2>My Assigned Patients</h2>
+      <p>Manage your assigned patients and review their medical history.</p>
+    </div>
+    <span class="worker-role-label">Health Worker</span>
+  </div>
+
+  <div class="worker-summary">
+    <div class="worker-summary-icon">👥</div>
+    <div>
+      <span>My Patients</span>
+      <strong id="workerPatientCount">0</strong>
+      <small>Currently assigned to you</small>
+    </div>
+  </div>
+
+  <div class="worker-list-heading">
+    <h3>Patient Directory</h3>
+    <span>Assigned patients</span>
+  </div>
+
   <div id="workerPatients">Loading patients...</div>
 </div>
 
@@ -488,7 +2687,7 @@ nav.bar button span{font-size:21px}nav.bar button.on{color:var(--deep);backgroun
 
   <div style="margin-top:20px">
     <h3>Registered Users</h3>
-    <div id="adminUsers">Loading users...</div>
+    <div id="adminUsers" class="admin-users-grid">Loading users...</div>
   </div>
 
   <div style="margin-top:20px">
@@ -506,11 +2705,87 @@ nav.bar button span{font-size:21px}nav.bar button.on{color:var(--deep);backgroun
       <a class="call alt2" style="margin-bottom:14px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/hospital+near+me">📍 Find the nearest hospital on the map</a>
       <h3 style="font-size:22px;margin-bottom:8px">First aid</h3><div id="fa"></div>
       <div class="warn">First aid is only for the first few minutes. Call 108 or go to a hospital for anything serious.</div></div>
-      <div id="t8" class="sec hide">
+      <div id="t7" class="sec hide">
+
   <div class="card">
+    <span style="color:var(--teal);font-size:13px;font-weight:700;letter-spacing:1px">
+      ABOUT VAIDYAVANI
+    </span>
+
+    <h2 style="margin-top:8px">Healthcare guidance, made easier to understand.</h2>
+
+    <p style="color:var(--muted);margin-top:10px">
+      VaidyaVani is a digital healthcare support platform that helps people
+      understand prescriptions, manage medicines, and stay connected with
+      their healthcare team.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>What VaidyaVani offers</h3>
+
+    <ul style="padding-left:22px;line-height:2">
+      <li>
+        <strong>Prescription understanding:</strong>
+        Upload a prescription and get a simpler explanation.
+      </li>
+      <li>
+        <strong>Medicine reminders:</strong>
+        Keep track of daily medicines and doses.
+      </li>
+      <li>
+        <strong>Health information:</strong>
+        Explore the health library and emergency guidance.
+      </li>
+      <li>
+        <strong>Connected care:</strong>
+        Support coordination between patients, doctors, and health workers.
+      </li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Our purpose</h3>
+    <p style="color:var(--muted)">
+      To make everyday healthcare information more accessible,
+      understandable, and easier to act on.
+    </p>
+  </div>
+
+</div>
+
+  
+<div id="t8" class="sec hide">
+<div class="card profile-layout">
+
+  <div class="profile-visual">
+    <img id="profileRoleImage"
+         src="/static/images/doctor-profile.png"
+         alt="Healthcare profile illustration">
+
+    <div class="profile-image-text">
+      <h2 id="profileImageHeading">Your Health,<br>Our Priority</h2>
+      <p id="profileImageSubtext">♡ Care • Connect • Heal</p>
+    </div>
+  </div>
+
+  <div class="profile-content">
+    <div class="profile-heading-row">
+  <div>
     <h2>My Profile</h2>
     <p>View and update your personal information.</p>
-
+  </div>
+  <span id="profileRoleBadge" class="profile-role-badge">Patient</span>
+</div>
+    <div class="profile-completion">
+  <div class="profile-completion-info">
+    <span>Profile Completion</span>
+    <strong id="profileCompletionText">0%</strong>
+  </div>
+  <div class="profile-completion-track">
+    <div id="profileCompletionBar"></div>
+  </div>
+</div>
     <form id="profileForm" onsubmit="saveProfile(event)">
 
       <label>Full Name</label>
@@ -544,15 +2819,26 @@ nav.bar button span{font-size:21px}nav.bar button.on{color:var(--deep);backgroun
       </select>
 
       <label>Address</label>
-      <textarea id="profileAddress" rows="3"></textarea>
-
+<input
+  id="profileAddress"
+  type="text"
+  placeholder="Enter your full address"
+  autocomplete="street-address"
+>
 
       <button type="submit">Save Profile</button>
     </form>
   </div>
 
-  <div class="card" style="margin-top:16px">
-    <h3>🔐 Need Help Resetting Your Password?</h3>
+</div>
+
+
+
+
+</div>
+<div id="t10" class="sec hide">
+  <div class="card">
+    <h2>🔐 Password Reset Help</h2>
     <p style="color:var(--muted)">
       Send a request to the administrator for password reset assistance.
     </p>
@@ -567,26 +2853,105 @@ nav.bar button span{font-size:21px}nav.bar button.on{color:var(--deep);backgroun
     </form>
 
     <p id="passwordHelpStatus" style="margin-top:10px"></p>
+
     <div id="myPasswordResetRequests" style="margin-top:16px">
-  <p style="color:var(--muted)">Your password reset request status will appear here.</p>
-</div>
+      <p style="color:var(--muted)">
+        Your password reset request status will appear here.
+      </p>
+    </div>
   </div>
 </div>
 
 <div id="t9" class="sec hide">
 
-  <div class="card" id="doctorPatientList">
-    <h2>🩺 Doctor Dashboard</h2>
-    <p style="color:var(--muted)">
-      View your assigned patients and their health information.
-    </p>
-    <div id="doctorPatients">Loading assigned patients...</div>
+  <div id="doctorPatientList">
+
+    <div class="card">
+      <h2>🩺 Doctor Dashboard</h2>
+      <p style="color:var(--muted)">
+        Monitor assigned patients, medication adherence and patient health.
+      </p>
+    </div>
+
+    <div class="grid" style="margin-top:16px">
+
+      <div class="card">
+        <p style="color:var(--muted)">Assigned Patients</p>
+        <h2 id="doctorTotalPatients">—</h2>
+        <span class="chip">Your patients</span>
+      </div>
+
+      <div class="card">
+        <p style="color:var(--muted)">Needs Attention</p>
+        <h2 id="doctorAttentionPatients">—</h2>
+        <span class="chip">Patients with missed doses</span>
+      </div>
+
+      <div class="card">
+        <p style="color:var(--muted)">Scheduled Doses</p>
+        <h2 id="doctorTotalDoses">—</h2>
+        <span class="chip">Today's reminders</span>
+      </div>
+
+      <div class="card">
+        <p style="color:var(--muted)">Doses Taken</p>
+        <h2 id="doctorTakenDoses">—</h2>
+        <span class="chip">Today's adherence</span>
+      </div>
+
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>Medication Adherence</h3>
+      <div id="doctorAdherenceChart">
+        Loading adherence analytics...
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+  <h3>Assigned Patients</h3>
+
+  <div class="doctor-patient-tools">
+    <input
+      type="text"
+      id="doctorPatientSearch"
+      placeholder="Search patient name or ID..."
+      oninput="filterDoctorPatients()"
+    >
+
+    <div class="doctor-filter-buttons">
+      <button class="sm doctor-filter active"
+        data-filter="all"
+        onclick="setDoctorPatientFilter('all',this)">
+        All
+      </button>
+
+      <button class="sm doctor-filter"
+        data-filter="attention"
+        onclick="setDoctorPatientFilter('attention',this)">
+        Needs Attention
+      </button>
+
+      <button class="sm doctor-filter"
+        data-filter="good"
+        onclick="setDoctorPatientFilter('good',this)">
+        Good Adherence
+      </button>
+    </div>
+  </div>
+
+  <div id="doctorPatients">Loading assigned patients...</div>
+</div>
+
   </div>
 
   <div class="card hide" id="doctorPatientDetails" style="margin-top:16px">
-    <button class="alt" onclick="loadDoctorPatients()">← Back to patients</button>
+    <button class="doctor-back-btn" onclick="loadDoctorPatients()">
+  <span>←</span> Back
+</button>
     <div id="doctorPatientInfo" style="margin-top:18px"></div>
   </div>
+
 </div>
 
   </main>
@@ -612,12 +2977,19 @@ const NAV = [
   ["t3", "💬", "Ask"],
   ["t5", "📚", "Learn"],
   ["t6", "🚑", "Emergency"],
+
   ["t4", "📊", "Overview"],
-  ["t9", "🩺", "Doctor Dashboard"]
+  ["t9", "🩺", "Dashboard"],
+  ["doc-patients", "👥", "My Patients"],
+  ["doc-prescriptions", "📋", "Prescriptions"],
+  ["doc-adherence", "📈", "Adherence"],
+  ["doc-notifications", "🔔", "Notifications"],
+  ["t8", "👤", "Profile"],
+  ["t7", "ℹ️", "About Us"]
 ];
 
 // Roles that may open the Overview. buildNav() and go() both use this one list,
-const OVERVIEW_ROLES = ["admin"];
+const OVERVIEW_ROLES = ["admin", "worker"];
 const canOverview = () => !!S && OVERVIEW_ROLES.includes(S.role);
 
 // Tabs shown in the phone bottom bar. Everything else goes into the "More" menu.
@@ -700,7 +3072,7 @@ async function onGoogle(resp) {
     headers: {"Content-Type": "application/json"},
     body: JSON.stringify({
       credential: resp.credential,
-      role: reg ? role : "patient",
+      role: "patient",
       language,
       lang_code
     })
@@ -708,7 +3080,8 @@ async function onGoogle(resp) {
 
   localStorage.setItem("vv", JSON.stringify(S));
 
-  toast("Signed in successfully.");
+show();
+toast("Signed in successfully.");
 }
 
 const approvedToken = new URLSearchParams(window.location.search)
@@ -783,7 +3156,7 @@ async function register() {
     language,
     lang_code,
     caregiver: $("rc").value.trim(),
-    role
+    role: "patient"
   };
 
   await api("/api/register/send-otp", {
@@ -823,6 +3196,12 @@ function logout(){localStorage.removeItem("vv");location.reload()}
 $("meb").addEventListener("click", function () {
   $("menu").classList.toggle("hide");
 });
+function updatePasswordHelpMenu() {
+  const btn = $("passwordHelpMenuBtn");
+  if (btn) {
+    btn.classList.toggle("hide", !S || S.role === "admin");
+  }
+}
 // Close the phone "More" menu when tapping anywhere outside it
 document.addEventListener("click", function (e) {
   if (!e.target.closest("#morepanel, #morebtn")) {
@@ -833,21 +3212,50 @@ document.addEventListener("click", function (e) {
 });
 
 /* ---- shell ---- */
+let remRefreshTimer = null;
 function show(){if(!S)return;
   try{UID=JSON.parse(atob(S.token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).uid}catch(e){UID=0}
   $("auth").classList.add("hide");document.body.classList.add("inapp");$("app").classList.remove("hide");
   const nm=(S.role==="doctor"?"Dr. ":"")+S.name;
   $("av").textContent=(S.name.trim()[0]||"U").toUpperCase();$("uname").textContent=nm;$("ubadge").textContent=RN[S.role]||S.role;
   $("mname").textContent=nm;$("mrole").textContent=(RN[S.role]||S.role)+" · 🌐 "+S.language;
-  buildNav();setHome();vsel();renderV();renderPx();renderLib();renderFA();loadRems();setInterval(loadRems,30000)}
+updatePasswordHelpMenu();
+$("bellBtn").classList.toggle("hide", !["patient"].includes(S.role));
+$("sosBtn").classList.toggle("hide", !["patient"].includes(S.role));
+  buildNav();
+setHome();
+vsel();
+renderV();
+renderPx();
+renderLib();
+renderFA();
+loadRems();
+
+if (!remRefreshTimer) {
+  remRefreshTimer = setInterval(loadRems, 30000);
+}
+}
 
 
 function buildNav() {
-  const items = NAV.filter(n => {
-    if (n[0] === "t4") return canOverview();
-    if (n[0] === "t9") return S.role === "doctor";
-    return true;
-  });
+const ROLE_NAV = {
+  patient: ["t0", "t1", "t2", "t3", "t5", "t6", "t8", "t7"],
+  worker: ["t4", "t8", "t7"],
+  doctor: [
+    "t9",
+    "doc-patients",
+    "doc-prescriptions",
+    "doc-adherence",
+    "doc-notifications",
+    "t7",
+    "t8"
+  ],
+  admin:  ["t4", "t8", "t7"]
+};
+
+const allowedTabs = ROLE_NAV[S.role] || [];
+
+const items = NAV.filter(n => allowedTabs.includes(n[0]));
 
   // Laptop: every tab in the top menu
   $("tnav").innerHTML = items.map(n =>
@@ -855,8 +3263,14 @@ function buildNav() {
   ).join("");
 
   // Phone: main tabs in the bottom bar, the rest behind a "More" button
-  const barItems = items.filter(n => BAR_MAIN.includes(n[0]));
-  const moreItems = items.filter(n => !BAR_MAIN.includes(n[0]));
+const mobileMain = S.role === "patient"
+  ? ["t0", "t1", "t2", "t3", "t8"]
+  : S.role === "doctor"
+    ? ["t9", "doc-patients", "doc-adherence", "t8"]
+    : BAR_MAIN;
+
+const barItems = items.filter(n => mobileMain.includes(n[0]));
+const moreItems = items.filter(n => !mobileMain.includes(n[0]));
 
   $("bnav").innerHTML = barItems.map(n =>
     `<button type="button" data-t="${n[0]}"><span>${n[1]}</span>${n[2]}</button>`
@@ -884,11 +3298,34 @@ function buildNav() {
 
   $("mov").classList.toggle("hide", !canOverview());
 
-  go("t0");
+  // Open the correct dashboard according to user role
+const defaultTab = {
+  patient: "t0",
+  doctor: "t9",
+  worker: "t4",
+  admin: "t4"
+};
+
+go(defaultTab[S.role] || "t0");
 }
 
 
 function go(t) {
+  const navKey = t;
+
+  const doctorNavTargets = {
+    "doc-patients": "doctorPatients",
+    "doc-prescriptions": "doctorPatients",
+    "doc-adherence": "doctorAdherenceChart",
+    "doc-notifications": "doctorHealthAlerts"
+  };
+
+  if (navKey.startsWith("doc-")) {
+    if (S.role !== "doctor") {
+      return toast("You are not authorized to access this section.");
+    }
+    t = "t9";
+  }
   if (t === "t4" && !canOverview()) {
     return toast("You are not authorized to access this section.");
   }
@@ -896,41 +3333,66 @@ function go(t) {
   if (t === "t9" && S.role !== "doctor") {
     return toast("You are not authorized to access this section.");
   }
+  
 
   document.querySelectorAll("#tnav button,#bnav button,#morepanel button")
-    .forEach(x => x.classList.toggle("on", x.dataset.t === t));
+    .forEach(x => x.classList.toggle("on", x.dataset.t === navKey));
 
   // Highlight "More" when the open tab lives inside the More menu
   const mb = $("morebtn");
   if (mb) {
-    mb.classList.toggle("on", !!$("morepanel").querySelector(`[data-t="${t}"]`));
+    mb.classList.toggle("on", !!$("morepanel").querySelector(`[data-t="${navKey}"]`));
     mb.setAttribute("aria-expanded", "false");
   }
   $("morepanel").classList.add("hide");
 
-  ["t0","t1","t2","t3","t4","t5","t6","t8","t9"]
-    .forEach(id => $(id).classList.toggle("hide", id !== t));
+const pageSections = [
+  "t0","t1","t2","t3","t4","t5",
+  "t6","t7","t8","t9","t10","t11"
+];
 
+pageSections.forEach(id => {
+  const section = $(id);
+  if (section) {
+    section.classList.toggle("hide", id !== t);
+  }
+});
   $("menu").classList.add("hide");
   scrollTo(0, 0);
+    if (doctorNavTargets[navKey]) {
+    setTimeout(() => {
+      const target = $(doctorNavTargets[navKey]);
 
-  if (t === "t0" || t === "t2") loadRems();
+      if (target) {
+        target.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      }
+
+      if (navKey === "doc-prescriptions") {
+        toast("Select a patient and choose View Details to see prescription history.");
+      }
+    }, 600);
+  }
+  if (t === "t2") loadRems();
   if (t === "t0" && S.role !== "admin") {
   loadMyPasswordResetRequests();
 }
 
   if (t === "t4") {
-  loadStats();
-
+  $("adminDashboardContent").classList.toggle("hide", S.role !== "admin");
   $("assignmentPanel").classList.toggle("hide", S.role !== "admin");
+
   $("workerPatientPanel").classList.toggle("hide", S.role !== "worker");
   $("workerPatientDetails").classList.add("hide");
 
   if (S.role === "admin") {
-  loadAssignmentPanel();
-  loadAdminUsers();
-  loadResetRequests();
-}
+    loadStats();
+    loadAssignmentPanel();
+    loadAdminUsers();
+    loadResetRequests();
+  }
 
   if (S.role === "worker") {
     loadWorkerPatients();
@@ -938,7 +3400,7 @@ function go(t) {
 }
 
   if (t === "t8") loadProfile();
-
+if (t === "t10") loadMyPasswordResetRequests();
   if (t === "t9" && S.role === "doctor") {
     loadDoctorPatients();
   }
@@ -1014,8 +3476,162 @@ async function loadRems(){const rs=await api("/api/reminders",{headers:hdr()});h
     if(Notification.permission==="granted")new Notification("VaidyaVani",{body:"Time for "+r.medicine})});
   const a=await api("/api/alerts",{headers:hdr()});$("alerts").classList.toggle("hide",!a.length);$("alerts").textContent=a.length?"Caregiver alerted about: "+a.join(", "):""}
 async function took(id){await api(`/api/reminders/${id}/taken`,{method:"POST",headers:hdr()});loadRems()}
-async function loadStats(){const d=await api("/api/admin/stats",{headers:hdr()});
-  $("stats").innerHTML=`<div class="stat"><div><b>${d.patients}</b>Patients</div><div><b>${d.prescriptions}</b>Prescriptions explained</div><div><b>${d.adherence_today_pct}%</b>Taken today</div></div>${Object.entries(d.by_language).map(([l,n])=>`<span class="chip">${esc(l)}: ${n}</span>`).join("")||"<p>No prescriptions yet.</p>"}`}
+
+async function loadStats() {
+  try {
+    const d = await api("/api/dash/overview", {
+      headers: hdr()
+    });
+
+    $("stats").innerHTML = `
+      <div class="stat">
+        <div><b>${d.patients ?? 0}</b>Patients</div>
+        <div><b>${d.prescriptions ?? 0}</b>Prescriptions</div>
+        <div><b>${d.adherence_today_pct ?? 0}%</b>Today's Adherence</div>
+        <div><b>${d.attention ?? 0}</b>Patients Needing Attention</div>
+      </div>
+    `;
+
+    const setText = (id, value) => {
+      const el = $(id);
+      if (el) el.textContent = value ?? 0;
+    };
+
+    setText("adminDoctors", d.doctors);
+    setText("adminWorkers", d.healthworkers);
+    setText("adminAdmins", d.admins);
+    setText("adminUnassigned", d.unassigned_patients);
+    setText("adminMissed", d.missed_today);
+
+
+    const analytics = $("adminPrescriptionAnalytics");
+
+    if (analytics) {
+      const prescriptions = d.prescriptions_7d || [];
+      const languages = Object.entries(d.by_language || {});
+      const maxCount = Math.max(1, ...prescriptions.map(day =>Number(day.n) || 0));
+
+      analytics.innerHTML = `
+        <h3>Prescriptions Created · Last 7 Days</h3>
+
+        ${prescriptions.length ? `
+          <div style="display:flex;align-items:end;gap:10px;height:170px;padding:14px 4px 8px">
+            ${prescriptions.map(day => {
+              const count = Number(day.n) || 0;
+              const height = Math.max(4, count / maxCount * 120);
+
+              return `
+                <div style="flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:7px">
+                  <b style="font-size:11px">${count}</b>
+                  <div title="${esc(day.label)}: ${count} prescriptions"
+                    style="width:100%;max-width:38px;height:${height}px;background:linear-gradient(180deg,#54b99c,#16735f);border-radius:7px 7px 2px 2px">
+                  </div>
+                  <span style="font-size:11px;color:var(--muted)">${esc(day.label)}</span>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        ` : "<p>No prescription activity available.</p>"}
+
+        <h3 style="margin-top:18px">Patients by Language</h3>
+        ${languages.length ? languages.map(([language, count]) => `
+          <div style="margin:10px 0">
+            <div style="display:flex;justify-content:space-between;font-size:13px">
+              <span>${esc(language)}</span><b>${count}</b>
+            </div>
+            <div style="height:8px;background:var(--line);border-radius:8px;margin-top:5px;overflow:hidden">
+              <div style="height:100%;width:${Math.min(100, Math.max(0, Number(count) || 0) / Math.max(1, ...languages.map(item => Number(item[1]) || 0)) * 100)}%;background:var(--teal);border-radius:8px"></div>
+            </div>
+          </div>
+       
+        `).join("") : "<p>No language data available.</p>"}
+
+        <h3 style="margin-top:18px">Frequently Prescribed Medicines</h3>
+        ${(d.top_medicines || []).length
+          ? d.top_medicines.map(([name, count]) => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)">
+              <span>${esc(name)}</span>
+              <b>${count}</b>
+            </div>
+          `).join("")
+          : "<p>No medicine data available.</p>"}
+      `;
+
+    }
+
+    const weekly = $("adminWeeklyAnalytics");
+    if (weekly) {
+      const days = d.adherence_7d || [];
+
+      weekly.innerHTML = days.length
+        ? `
+          <div style="display:flex;align-items:end;gap:10px;height:190px;padding:16px 4px 4px">
+            ${days.map(day => {
+              const value = Math.min(100, Math.max(0, Number(day.pct) || 0));
+              const height = value === 0 ? 3 : value * 1.45;
+
+              return `
+                <div style="flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:7px">
+                  <b style="font-size:11px">${value}%</b>
+                  <div title="${esc(day.label)}: ${value}%"
+                    style="width:100%;max-width:38px;height:${height}px;background:var(--teal);border-radius:7px 7px 2px 2px">
+                  </div>
+                  <span style="font-size:11px;color:var(--muted)">${esc(day.label)}</span>
+                </div>
+              `;
+            }).join("")}
+          </div>
+          <p style="font-size:12px;color:var(--muted)">
+            Daily adherence · Historical percentages are estimates.
+          </p>
+        `
+        : "<p>No weekly activity available.</p>";
+    }
+
+    if (S.role === "admin") {
+      const healthBox = $("adminSystemHealth");
+
+      if (healthBox) {
+        try {
+          const system = await api("/api/dash/system", {
+            headers: hdr()
+          });
+
+          const checks = system.checks || system;
+
+          healthBox.innerHTML = Object.entries(checks)
+            .map(([name, value]) => {
+              const status = typeof value === "object" && value !== null
+                ? (value.status ?? value.ok ?? value.enabled ?? "Available")
+                : value;
+
+              const healthy =
+                status === true ||
+                ["ok", "healthy", "available", "connected", "enabled"]
+                  .includes(String(status).toLowerCase());
+
+              return `
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border,#ddd)">
+                  <b>${esc(name.replaceAll("_", " ").replace(/\b\w/g, c => c.toUpperCase()))}</b>
+                  <span class="chip">${healthy ? "✓ " : "• "}${esc(String(status))}</span>
+                </div>
+              `;
+            }).join("") || "<p>No system checks available.</p>";
+
+        } catch (error) {
+          healthBox.textContent = "Unable to load system health.";
+          console.error("System health error:", error);
+        }
+      }
+    }
+
+  } 
+  
+  catch (error) {
+    console.error("Dashboard analytics error:", error);
+    $("stats").innerHTML = "<p>Unable to load dashboard statistics.</p>";
+  }
+}
 
 /* ---- patient assignment ---- */
 
@@ -1302,6 +3918,35 @@ async function loadAssignmentPanel() {
         `).join("")
       : "<p>No doctor assignments yet.</p>";
 
+    // Show patients without a Health Worker or Doctor.
+    const assignedPatientIds = new Set([
+      ...assignments.map(a => Number(a.patient_id)),
+      ...doctorAssignments.map(a => Number(a.patient_id))
+    ]);
+
+    const unassignedPatients = patients.filter(
+      p => !assignedPatientIds.has(Number(p.id))
+    );
+
+    const unassignedBox = $("adminUnassignedPatients");
+
+    if (unassignedBox) {
+      unassignedBox.innerHTML = unassignedPatients.length
+        ? unassignedPatients.map(p => `
+            <div class="chip" style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0;padding:12px">
+              <div>
+                <b>${esc(p.name)}</b>
+                <div style="font-size:12px;opacity:.75">
+                  Patient ID: ${p.id}
+                </div>
+              </div>
+              <span class="badge">Unassigned</span>
+            </div>
+          `).join("")
+        : "<p>All patients have been assigned.</p>";
+    }
+
+
   } catch (error) {
     console.error("Assignment loading failed:", error);
   }
@@ -1383,7 +4028,7 @@ async function loadWorkerPatients() {
     const patients = await api("/api/dash/patients", {
       headers: hdr()
     });
-
+$("workerPatientCount").textContent = patients.length;
     $("workerPatients").innerHTML = patients.length
       ? patients.map(p => `
           <div class="med">
@@ -1398,6 +4043,7 @@ async function loadWorkerPatients() {
 
   } catch (error) {
     $("workerPatients").textContent = "Unable to load patients.";
+    $("workerPatientCount").textContent = "—";
     console.error("Healthworker patient loading failed:", error);
   }
 }
@@ -1451,6 +4097,61 @@ async function viewWorkerPatient(pid) {
     toast("Unable to load patient history.");
   }
 }
+
+let doctorPatientData = [];
+let doctorPatientFilter = "all";
+
+function setDoctorPatientFilter(filter, button) {
+  doctorPatientFilter = filter;
+
+  document.querySelectorAll(".doctor-filter").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  button.classList.add("active");
+  filterDoctorPatients();
+}
+
+function filterDoctorPatients() {
+  const search = (
+    $("doctorPatientSearch")?.value || ""
+  ).trim().toLowerCase();
+
+  const filtered = doctorPatientData.filter(p => {
+    const matchesSearch =
+      String(p.name || "").toLowerCase().includes(search) ||
+      String(p.id).includes(search);
+
+    const missed = Number(p.missed || 0);
+
+    const matchesFilter =
+      doctorPatientFilter === "all" ||
+      (doctorPatientFilter === "attention" && missed > 0) ||
+      (doctorPatientFilter === "good" && missed === 0);
+
+    return matchesSearch && matchesFilter;
+  });
+
+  $("doctorPatients").innerHTML = filtered.length
+    ? filtered.map(p => `
+        <div class="med">
+          <b>👤 ${esc(p.name)}</b>
+          <span class="chip">ID: ${p.id}</span>
+          ${p.last_prescription
+  ? `<span class="chip">Last Prescription: ${esc(p.last_prescription)}</span>`
+  : `<span class="chip">No Prescription History</span>`}
+          <span class="chip doctor-dose-status ${Number(p.missed || 0) > 0 ? "has-missed" : "no-missed"}">
+  ${Number(p.missed || 0) > 0
+    ? `${Number(p.missed)} missed doses`
+    : "No missed doses"}
+</span>
+          <button class="sm" onclick="viewDoctorPatient(${p.id})">
+            View Details
+          </button>
+        </div>
+      `).join("")
+    : '<p class="empty">No matching patients found.</p>';
+}
 async function loadDoctorPatients() {
   if (S.role !== "doctor") {
     return toast("You are not authorized to access this section.");
@@ -1459,29 +4160,110 @@ async function loadDoctorPatients() {
   $("doctorPatientDetails").classList.add("hide");
   $("doctorPatientList").classList.remove("hide");
   $("doctorPatients").textContent = "Loading assigned patients...";
+  $("doctorAdherenceChart").textContent = "Loading adherence analytics...";
 
   try {
     const patients = await api("/api/dash/patients", {
       headers: hdr()
     });
 
-    $("doctorPatients").innerHTML = patients.length
-      ? patients.map(p => `
-          <div class="med">
-            <b>👤 ${esc(p.name)}</b>
-            <span class="chip">Patient ID: ${p.id}</span>
-            <button class="sm" onclick="viewDoctorPatient(${p.id})">
-              View Details
-            </button>
+    const totalPatients = patients.length;
+    const attentionPatients = patients.filter(
+      p => Number(p.missed || 0) > 0
+    ).length;
+
+    const totalDoses = patients.reduce(
+      (sum, p) => sum + Number(p.doses || 0), 0
+    );
+
+    const takenDoses = patients.reduce(
+      (sum, p) => sum + Number(p.taken || 0), 0
+    );
+
+    const adherence = totalDoses
+      ? Math.round((takenDoses / totalDoses) * 100)
+      : 0;
+
+    $("doctorTotalPatients").textContent = totalPatients;
+    $("doctorAttentionPatients").textContent = attentionPatients;
+    $("doctorTotalDoses").textContent = totalDoses;
+    $("doctorTakenDoses").textContent = takenDoses;
+
+    $("doctorAdherenceChart").innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <b>Overall Dose Adherence</b>
+        <strong>${adherence}%</strong>
+      </div>
+
+      <div style="height:12px;background:var(--line);border-radius:20px;overflow:hidden">
+        <div style="height:100%;width:${adherence}%;background:var(--primary);border-radius:20px;transition:width .3s"></div>
+      </div>
+
+      <p style="color:var(--muted);margin-top:10px">
+        ${takenDoses} doses taken out of ${totalDoses} scheduled doses.
+      </p>
+      <div id="doctorHealthAlerts" style="margin-top:16px;padding:10px;background:var(--bg);border-radius:9px">
+  <b style="font-size:12px">Health Alerts</b>
+  <p style="margin-top:6px">
+    ${attentionPatients
+      ? `⚠️ ${attentionPatients} patient(s) have missed medication doses.`
+      : "✓ No patients currently need attention."}
+  </p>
+</div>
+
+      <h4 style="margin-top:20px">Patient-wise Adherence</h4>
+
+      ${patients.length ? patients.map(p => {
+        const doses = Number(p.doses || 0);
+        const taken = Number(p.taken || 0);
+        const pct = doses ? Math.round((taken / doses) * 100) : 0;
+        const adherenceLabel = !doses
+  ? "No Data"
+  : pct >= 90
+    ? "Excellent"
+    : pct >= 70
+      ? "Moderate"
+      : "Low";
+
+const adherenceClass = !doses
+  ? "no-data"
+  : pct >= 90
+    ? "excellent"
+    : pct >= 70
+      ? "moderate"
+      : "low";
+        return `
+          <div class="doctor-adherence-row">
+            <div style="display:flex;justify-content:space-between;gap:10px">
+              <b>${esc(p.name)}</b>
+<span>${pct}%</span>
+<span class="doctor-adherence-badge ${adherenceClass}">
+  ${adherenceLabel}
+</span>
+            </div>
+            <div style="height:8px;background:var(--line);border-radius:20px;overflow:hidden;margin-top:7px">
+              <div style="height:100%;width:${pct}%;background:var(--primary);border-radius:20px"></div>
+            </div>
           </div>
-        `).join("")
-      : '<p class="empty">No patients have been assigned to you yet.</p>';
+        `;
+      }).join("") : '<p class="empty">No patient data available.</p>'}
+    `;
+
+    doctorPatientData = patients;
+filterDoctorPatients();
+
+if (!patients.length) {
+  $("doctorPatients").innerHTML =
+    '<p class="empty">No patients have been assigned to you yet.</p>';
+}
 
   } catch (error) {
     $("doctorPatients").textContent = "Unable to load assigned patients.";
+    $("doctorAdherenceChart").textContent = "Unable to load adherence analytics.";
     console.error("Doctor patient loading failed:", error);
   }
 }
+
 
 async function viewDoctorPatient(pid) {
   if (S.role !== "doctor") {
@@ -1493,36 +4275,77 @@ async function viewDoctorPatient(pid) {
       headers: hdr()
     });
 
-    const details = Object.entries(p)
-      .filter(([key]) => key !== "id")
-      .map(([key, value]) => {
-        const label = key
-          .replace(/_/g, " ")
-          .replace(/\b\w/g, c => c.toUpperCase());
+    const prescriptions = Array.isArray(p.prescriptions)
+      ? p.prescriptions
+      : [];
 
-        let display = value;
+    const doses = Array.isArray(p.doses) ? p.doses : [];
 
-        if (value === null || value === undefined || value === "") {
-          display = "Not available";
-        } else if (typeof value === "object") {
-          display = JSON.stringify(value, null, 2);
-        }
+    const prescriptionHTML = prescriptions.length
+      ? prescriptions.map((rx, index) => `
+          <div class="med" style="display:block;margin-top:12px">
+            <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+              <b>📄 Prescription ${index + 1}: ${esc(rx.diagnosis || "Prescription")}</b>
+              <span class="chip">${esc(rx.date || "Date unavailable")}</span>
+            </div>
 
-        return `
-          <div class="med">
-            <b>${esc(label)}</b>
-            <p style="white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0">
-              ${esc(display)}
+            <p style="font-size:11px;color:var(--muted);margin:8px 0">
+              Reading confidence: ${esc(rx.confidence || "Not available")}
             </p>
-          </div>
-        `;
-      }).join("");
 
-    $("doctorPatientInfo").innerHTML = `
-      <h2>Patient Details</h2>
-      <span class="chip">Patient ID: ${p.id}</span>
-      ${details || '<p class="empty">No additional patient information available.</p>'}
-    `;
+            <b style="font-size:12px">Medicines</b>
+
+            ${(rx.medicines || []).length
+              ? rx.medicines.map(m => `
+                  <div style="padding:9px;margin-top:7px;background:var(--bg);border-radius:8px">
+                    <b>💊 ${esc(m.name || "Medicine")}</b>
+                    <p style="margin:4px 0;font-size:12px">
+                      Dose: ${esc(m.dose || "Not specified")}
+                      · Duration: ${esc(m.days || "Not specified")}
+                    </p>
+                  </div>
+                `).join("")
+              : '<p class="empty">No medicine details available.</p>'}
+          </div>
+        `).join("")
+      : '<p class="empty">No prescription history available. Prescriptions will appear here after the patient uploads one.</p>';
+
+    const doseHTML = doses.length
+      ? doses.map(d => `
+          <div class="med">
+            <b>💊 ${esc(d.medicine)}</b>
+            <span class="chip">${esc(d.time)}</span>
+            <span class="chip">${esc(d.status)}</span>
+          </div>
+        `).join("")
+      : '<p class="empty">No scheduled medicines.</p>';
+
+  $("doctorPatientInfo").innerHTML = `
+  <h2>Patient Details</h2>
+  <span class="chip">Patient ID: ${p.id}</span>
+
+  <div class="doctor-detail-grid">
+
+    <div class="doctor-detail-panel">
+      <h3>👤 Personal Information</h3>
+      <p><b>Name:</b> ${esc(p.name || "Not available")}</p>
+      <p><b>Phone:</b> ${esc(p.phone || "Not available")}</p>
+      <p><b>Language:</b> ${esc(p.language || "Not available")}</p>
+      <p><b>Caregiver:</b> ${esc(p.caregiver || "Not available")}</p>
+    </div>
+
+    <div class="doctor-detail-panel">
+      <h3>💊 Medication Schedule</h3>
+      ${doseHTML}
+    </div>
+
+    <div class="doctor-detail-panel">
+      <h3>📄 Prescription History (${prescriptions.length})</h3>
+      ${prescriptionHTML}
+    </div>
+
+  </div>
+`;
 
     $("doctorPatientList").classList.add("hide");
     $("doctorPatientDetails").classList.remove("hide");
@@ -1531,6 +4354,7 @@ async function viewDoctorPatient(pid) {
 
   } catch (error) {
     console.error("Patient details loading failed:", error);
+    toast("Unable to load patient details.");
   }
 }
 
@@ -1556,8 +4380,37 @@ function renderLib(){const hi=S.language==="Hindi",cs=["All",...new Set(LIB.map(
   $("lib").innerHTML=LIB.filter(x=>cat==="All"||x[0]===cat).map(x=>{const t=hi?x[2]:x[1];return `<div class="card li"><span class="chip">${x[0]}</span><p>${esc(t)}</p><button class="alt sm" style="margin:0" data-t="${esc(t)}" data-l="${hi?"hi-IN":"en-IN"}" onclick="speak(this.dataset.t,this.dataset.l)">🔊 Listen</button></div>`}).join("")}
 function renderFA(){const hi=S.language==="Hindi";
   $("fa").innerHTML=FA.map(x=>{const t=hi?x[2]:x[1];return `<details class="fa"><summary>${x[0]}</summary><p>${esc(t)}</p><button class="alt sm" style="margin:0 0 12px" data-t="${esc(t)}" data-l="${hi?"hi-IN":"en-IN"}" onclick="speak(this.dataset.t,this.dataset.l)">🔊 Listen</button></details>`}).join("")}
+
 async function loadProfile() {
   try {
+    const image = $("profileRoleImage");
+    const heading = $("profileImageHeading");
+    const subtext = $("profileImageSubtext");
+    const roleBadge = $("profileRoleBadge");
+
+const roleNames = {
+  patient: "Patient",
+  doctor: "Doctor",
+  worker: "Health Worker",
+  admin: "Administrator"
+};
+
+if (roleBadge) {
+  roleBadge.textContent = roleNames[S?.role] || "User";
+}
+
+    if (S && S.role === "doctor") {
+      image.src = "/static/images/doctor-profile.png";
+      image.alt = "Doctor wearing a white coat, glasses and stethoscope";
+      heading.innerHTML = "Your Health,<br>Our Priority";
+    } else {
+      image.src = "/static/images/patient-profile.png";
+      image.alt = "Patient wellness illustration";
+      heading.innerHTML = "Your Wellness,<br>Our Mission";
+    }
+
+    subtext.textContent = "Care • Connect • Heal";
+
     const data = await api("/api/profile", {
       headers: hdr()
     });
@@ -1569,14 +4422,55 @@ async function loadProfile() {
     $("profileBlood").value = data.blood_group || "";
     $("profileAddress").value = data.address || "";
 
+    // Calculate completion after loading saved profile data
+    requestAnimationFrame(() => {
+      updateProfileCompletion();
+    });
+
   } catch (error) {
     console.error("Profile loading error:", error);
   }
 }
 
 
+function updateProfileCompletion() {
+  const fields = [
+    "profileName",
+    "profilePhone",
+    "profileDob",
+    "profileSex",
+    "profileBlood",
+    "profileAddress"
+  ];
+
+  const completed = fields.filter(id => {
+    const field = $(id);
+
+    return field && String(field.value || "").trim() !== "";
+  }).length;
+
+  const percentage = Math.round(
+    (completed / fields.length) * 100
+  );
+
+  $("profileCompletionText").textContent = percentage + "%";
+  $("profileCompletionBar").style.width = percentage + "%";
+}
+
+["profileName", "profilePhone", "profileDob",
+ "profileSex", "profileBlood", "profileAddress"].forEach(id => {
+  $(id).addEventListener("input", updateProfileCompletion);
+  $(id).addEventListener("change", updateProfileCompletion);
+});
+
+
 async function saveProfile(event) {
   event.preventDefault();
+
+  const submitButton = event.submitter ||
+    $("profileForm").querySelector('button[type="submit"]');
+
+  const originalText = submitButton.textContent;
 
   const profileData = {
     name: $("profileName").value.trim(),
@@ -1586,6 +4480,9 @@ async function saveProfile(event) {
     blood_group: $("profileBlood").value || null,
     address: $("profileAddress").value.trim() || null
   };
+
+  submitButton.disabled = true;
+  submitButton.textContent = "Saving...";
 
   try {
     const result = await api("/api/profile", {
@@ -1597,42 +4494,42 @@ async function saveProfile(event) {
       body: JSON.stringify(profileData)
     });
 
-    // Update the locally stored user details
-S.name = result.profile.name;
-localStorage.setItem("vv", JSON.stringify(S));
+    // Update session details
+    S.name = result.profile.name;
+    S.phone = result.profile.phone;
 
-// Update dashboard and header
-$("uname").textContent = (S.role === "doctor" ? "Dr. " : "") + S.name;
-$("mname").textContent = (S.role === "doctor" ? "Dr. " : "") + S.name;
-$("av").textContent = (S.name.trim()[0] || "U").toUpperCase();
-$("hello").textContent =
-  (new Date().getHours() < 12 ? "Good morning, " :
-   new Date().getHours() < 17 ? "Good afternoon, " : "Good evening, ") +
-  (S.role === "doctor" ? "Dr. " : "") + S.name;
+    localStorage.setItem("vv", JSON.stringify(S));
 
-// Sync updated details with the current session
-S.name = result.profile.name;
-S.phone = result.profile.phone;
+    // Update header and dashboard
+    const displayName =
+      (S.role === "doctor" ? "Dr. " : "") + S.name;
 
-localStorage.setItem("vv", JSON.stringify(S));
+    $("uname").textContent = displayName;
+    $("mname").textContent = displayName;
+    $("av").textContent =
+      (S.name.trim()[0] || "U").toUpperCase();
 
-// Update header
-const displayName = (S.role === "doctor" ? "Dr. " : "") + S.name;
-$("uname").textContent = displayName;
-$("mname").textContent = displayName;
-$("av").textContent = (S.name.trim()[0] || "U").toUpperCase();
+    const hour = new Date().getHours();
 
-// Update dashboard greeting
-const hour = new Date().getHours();
-const greeting = hour < 12 ? "Good morning, " :
-                 hour < 17 ? "Good afternoon, " : "Good evening, ";
+    const greeting =
+      hour < 12 ? "Good morning, " :
+      hour < 17 ? "Good afternoon, " :
+      "Good evening, ";
 
-$("hello").textContent = greeting + displayName;
+    $("hello").textContent = greeting + displayName;
 
-toast(result.message || "Profile updated successfully");
+    // Refresh profile completion
+    updateProfileCompletion();
+
+    toast(result.message || "Profile updated successfully");
 
   } catch (error) {
     console.error("Profile update error:", error);
+    toast(error.message || "Unable to update profile. Please try again.");
+
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = originalText;
   }
 }
 
@@ -1796,6 +4693,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");
 <script>
   window.SHYAMLAL_CONFIG = { topGap: 90 };
 </script>
-<script src="/static/vv-ui.js?v=3" defer></script>
+<script src="/static/vv-ui.js?v=4" defer></script>
 <script src="/static/shyamlal.js?v=3" defer></script>
 </body></html>
+
