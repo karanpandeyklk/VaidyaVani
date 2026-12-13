@@ -59,6 +59,11 @@ VaidyaVani supports four user roles:
 - Assign patients to doctors.
 - View administrative statistics.
 - Monitor system configuration and service readiness.
+- View registered users in an organized card-based layout.
+- Update user roles and activate or deactivate accounts.
+- Review password-reset requests through the admin dashboard.
+- Approve or reject password-reset requests.
+- Generate secure password-reset links for approved requests.
 
 ### Access Control
 
@@ -103,6 +108,9 @@ VaidyaVani also supports an admin-reviewed password-reset workflow for users who
 7. The user can then sign in using the new password.
 
 This workflow provides an additional administrative approval step for password recovery.
+
+Administrators can view individual reset requests, review user details,
+and use dedicated Approve and Reject actions from the dashboard.
 
 ### Email Service Configuration
 
