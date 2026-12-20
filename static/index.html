@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#073B3A">
 <link rel="manifest" href="/static/manifest.json">
 <link rel="apple-touch-icon" href="/static/icon-192.png">
-<title>VaidyaVani � Your medicine, in your language</title>
+<title>VaidyaVani · Your medicine, in your language</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Noto+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap">
 <style>
 html {
@@ -15,14 +15,12 @@ html {
 }
 :root{--deep:#073B3A;--teal:#0E7C7B;--mint:#E3F2EF;--mint2:#F3FAF8;--white:#fff;--line:#C9E0DB;--amber:#F2B53C;--red:#D2433F;--text:#143331;--muted:#5B7774}
 *{box-sizing:border-box}
-body{margin:0;background:var(--mint2);color:var(--text);font:16.5px/1.55 "Noto Sans","Noto Sans Devanagari",sans-serif}
+body{margin:0;background:var(--mint2);color:var(--text);font:16.5px/1.55 "Noto Sans","Noto Sans Devanagari","Nirmala UI","Mangal",sans-serif}
 h1,h2,h3{font-family:"DM Serif Display",serif;font-weight:400;margin:0}
 button{font:600 16px/1 inherit;font-family:inherit;border:0;border-radius:12px;padding:14px 18px;cursor:pointer;background:var(--teal);color:#fff}
 button:hover{background:#0B6665}button.alt{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 input,select{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--text)}
-
-/* Password reset message textarea */
 #passwordHelpMessage {
   display: block;
   width: 100%;
@@ -56,7 +54,6 @@ input,select{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-
   line-height:1.5;
   overflow-y:auto;
 }
-
 @media(max-width:600px){
   #helpDescription{
     min-height:100px;
@@ -67,22 +64,15 @@ input,select{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-
   color: #899a9a;
   opacity: 0.85;
 }
-
 #passwordHelpMessage:hover {
   border-color: var(--teal);
   background: #fbfefd;
 }
-
 #passwordHelpMessage:focus {
   border-color: var(--teal);
   background: #ffffff;
   box-shadow: 0 0 0 4px rgba(14, 124, 123, 0.13);
 }
-
-/* Health Worker Patient Details */
-
-
-/* Health Worker Patient Details - Three Column Layout */
 #workerPatientDetails {
   width: 100%;
   max-width: 1050px;
@@ -91,19 +81,16 @@ input,select{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-
   box-sizing: border-box;
   overflow: hidden;
 }
-
 #workerPatientInfo {
   width: 100%;
   min-width: 0;
 }
-
 .worker-patient-details {
   display: flex;
   flex-direction: column;
   width: 100%;
   min-width: 0;
 }
-
 .worker-patient-header {
   display: flex;
   align-items: center;
@@ -112,24 +99,19 @@ input,select{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-
   gap: 12px;
   padding: 8px 0 20px;
 }
-
 .worker-patient-header h2 {
   margin: 6px 0 10px;
   font-size: 24px;
 }
-
-/* Arrange the four sections into three columns */
 .worker-patient-details {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
 align-items: start;
   gap: 18px;
 }
-
 .worker-patient-header {
   grid-column: 1 / -1;
 }
-
 .worker-patient-section {
   min-width: 0;
   box-sizing: border-box;
@@ -144,39 +126,32 @@ align-items: start;
   gap: 12px;
   min-width: 0;
 }
-
-
 .worker-patient-section h3 {
   margin: 0 0 14px;
   font-size: 16px;
 }
-
 .worker-patient-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 12px;
 }
-
 .worker-patient-field {
   min-width: 0;
   padding: 8px 0;
   overflow-wrap: anywhere;
 }
-
 .worker-patient-field small {
   display: block;
   color: var(--muted);
   margin-bottom: 6px;
   font-size: 12px;
 }
-
 .worker-patient-field strong {
   display: block;
   font-size: 14px;
   overflow-wrap: anywhere;
   word-break: break-word;
 }
-
 .worker-patient-record {
   min-width: 0;
   padding: 12px 0;
@@ -184,18 +159,15 @@ align-items: start;
   border-top: 1px solid var(--line);
   overflow-wrap: anywhere;
 }
-
 .worker-patient-record:first-of-type {
   border-top: none;
 }
-
 .worker-patient-record p {
   margin: 7px 0;
   font-size: 13px;
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
-
 .worker-status {
   display: inline-block;
   padding: 5px 10px;
@@ -216,12 +188,10 @@ align-items: start;
   box-shadow: 0 3px 12px rgba(16, 185, 129, 0.05);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-
 .worker-patient-section:hover {
   border-color: rgba(16, 185, 129, 0.5);
   box-shadow: 0 5px 16px rgba(16, 185, 129, 0.1);
 }
-
 .worker-patient-section h3 {
   margin: 0 0 14px;
   padding-bottom: 10px;
@@ -247,12 +217,10 @@ align-items: start;
   box-shadow: 0 4px 14px rgba(16, 185, 129, 0.10);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-
 .worker-patient-section:hover {
   border-color: rgba(16, 185, 129, 0.75);
   box-shadow: 0 6px 18px rgba(16, 185, 129, 0.16);
 }
-
 .worker-patient-section h3 {
   margin: 0 0 14px;
   padding-bottom: 10px;
@@ -260,7 +228,6 @@ align-items: start;
   color: var(--primary);
   border-bottom: 2px solid rgba(16, 185, 129, 0.4);
 }
-
 .worker-patient-field {
   min-width: 0;
   padding: 10px;
@@ -269,56 +236,42 @@ align-items: start;
   border-radius: 10px;
   overflow-wrap: anywhere;
 }
-/* Tablet */
 @media (max-width: 900px) {
   #workerPatientDetails {
     max-width: 100%;
   }
-
   .worker-patient-details {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-
-/* Mobile */
 @media (max-width: 600px) {
   #workerPatientDetails {
     padding: 13px;
   }
-
   .worker-patient-details {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
-
   .worker-patient-header h2 {
     font-size: 21px;
   }
-
   .worker-patient-section {
     padding: 15px;
   }
-
   .worker-patient-record {
     padding: 10px 0;
   }
 }
-
 @media (max-width: 380px) {
   #workerPatientDetails {
     padding: 10px;
   }
-
   .worker-patient-header h2 {
     font-size: 19px;
   }
 }
-
-
 label{display:block;font-weight:600;font-size:14.5px;margin:14px 0 5px}
 .hide{display:none!important}
-
-/* ---------- animated background (whole site) ---------- */
 .bg{position:fixed;inset:0;z-index:-2;overflow:hidden;background:linear-gradient(160deg,#052E2D 0%,#0A5E5C 55%,#0E7C7B 100%)}
 .blob{position:absolute;border-radius:50%;filter:blur(70px);animation:drift 20s ease-in-out infinite alternate}
 .b1{width:440px;height:440px;background:#F2B53C;top:-140px;right:-120px;opacity:.28}
@@ -333,8 +286,6 @@ label{display:block;font-weight:600;font-size:14.5px;margin:14px 0 5px}
 .veil{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(243,250,248,.78),rgba(243,250,248,.93));opacity:0;pointer-events:none;transition:opacity .6s}
 body.inapp .veil{opacity:1}
 @media (prefers-reduced-motion:reduce){.blob,.fl,.ecgbg,.hero .mark,.formbox{animation:none}}
-
-/* ---------- auth ---------- */
 #auth{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:30px 16px}
 .left{display:contents}.hero{order:1}.docbox{order:2}.formbox{order:3}.langs{order:4}
 .docbox{position:relative;width:min(210px,56vw)}
@@ -373,7 +324,6 @@ body.inapp .veil{opacity:1}
 .or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13.5px;margin:18px 0 12px}.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
 .gfb{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#3c4043;border:1.5px solid #dadce0;border-radius:30px;padding:12px;font-size:15.5px}.gfb:hover{background:#f7f8f8}
 .demo{background:#FFF6DF;border:1px solid var(--amber);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:14px}
-/* ---------- app ---------- */
 body.inapp{background:#EAF5F3}
 header.top{position:sticky;top:0;z-index:20;background:#073B3Af5;backdrop-filter:blur(10px);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 16px;box-shadow:0 4px 18px #0003}
 .logo{display:flex;align-items:center;gap:10px}
@@ -402,7 +352,6 @@ header.top{position:sticky;top:0;z-index:20;background:#073B3Af5;backdrop-filter
   flex-shrink:0;
   min-width:max-content;
 }
-
 .sosb{
   background:var(--red);
   padding:9px 13px;
@@ -411,7 +360,6 @@ header.top{position:sticky;top:0;z-index:20;background:#073B3Af5;backdrop-filter
   flex-shrink:0;
   min-width:48px;
 }
-
 .bell{
   position:relative;
   display:grid;
@@ -425,7 +373,6 @@ header.top{position:sticky;top:0;z-index:20;background:#073B3Af5;backdrop-filter
   font-size:17px;
   border-radius:10px;
 }
-
 .bell i{
   position:absolute;
   top:-6px;
@@ -443,7 +390,6 @@ header.top{position:sticky;top:0;z-index:20;background:#073B3Af5;backdrop-filter
 .meb{display:flex;align-items:center;gap:9px;background:transparent;padding:3px 10px 3px 3px;border-radius:30px;border:1.5px solid #ffffff33}
 .av{width:34px;height:34px;border-radius:50%;background:var(--amber);color:var(--deep);display:grid;place-items:center;font-weight:700}
 .mn{display:none;text-align:left;line-height:1.15}.mn b{font-size:14px;display:block}.mn small{font-size:11.5px;opacity:.75;font-weight:400}
-/* ---------- Profile dropdown ---------- */
 .menu {
   position: absolute;
   top: calc(100% + 10px);
@@ -452,18 +398,14 @@ header.top{position:sticky;top:0;z-index:20;background:#073B3Af5;backdrop-filter
   max-width: calc(100vw - 24px);
   background: #ffffff;
   color: var(--text);
-
-  /* Rounded border matching navbar */
   border: 1px solid var(--deep);
   border-radius: 22px;
-
   box-shadow: 0 16px 40px rgba(7, 59, 58, 0.16);
   padding: 10px;
   z-index: 25;
   transform-origin: top right;
   animation: menuAppear 0.18s ease-out;
 }
-
 @keyframes menuAppear {
   from {
     opacity: 0;
@@ -474,7 +416,6 @@ header.top{position:sticky;top:0;z-index:20;background:#073B3Af5;backdrop-filter
     transform: translateY(0) scale(1);
   }
 }
-
 .menu .mi {
   padding: 12px 13px;
   margin-bottom: 6px;
@@ -482,7 +423,6 @@ header.top{position:sticky;top:0;z-index:20;background:#073B3Af5;backdrop-filter
   font-size: 12.5px;
   border-bottom: 1px solid var(--line);
 }
-
 .menu .mi b {
   display: block;
   color: var(--deep);
@@ -490,14 +430,12 @@ header.top{position:sticky;top:0;z-index:20;background:#073B3Af5;backdrop-filter
   font-weight: 700;
   margin-bottom: 4px;
 }
-
 .menu .mi span {
   display: block;
   color: var(--teal);
   font-size: 12px;
   text-transform: capitalize;
 }
-
 .menu button {
   display: flex;
   align-items: center;
@@ -514,7 +452,6 @@ header.top{position:sticky;top:0;z-index:20;background:#073B3Af5;backdrop-filter
   border-radius: 11px;
   transition: background 0.2s ease, color 0.2s ease;
 }
-
 .menu button span {
   width: 23px;
   text-align: center;
@@ -524,20 +461,17 @@ header.top{position:sticky;top:0;z-index:20;background:#073B3Af5;backdrop-filter
   transition: background 0.22s ease, color 0.22s ease,
               box-shadow 0.22s ease, transform 0.22s ease;
 }
-
 .menu button:hover {
   background: #D5EAE5;
   color: #073B3A;
   box-shadow: inset 0 0 0 1px rgba(7, 59, 58, 0.08);
   transform: translateX(2px);
 }
-
 .menu-divider {
   height: 1px;
   background: var(--line);
   margin: 7px 5px;
 }
-
 .menu button.out {
   color: var(--red);
 }
@@ -546,12 +480,10 @@ header.top{position:sticky;top:0;z-index:20;background:#073B3Af5;backdrop-filter
   color: #A61B16;
   box-shadow: inset 0 0 0 1px rgba(166, 27, 22, 0.10);
 }
-
 .meb:focus-visible {
   outline: 3px solid var(--amber);
   outline-offset: 3px;
 }
-
 @media (max-width: 480px) {
   .menu {
     width: 255px;
@@ -559,7 +491,6 @@ header.top{position:sticky;top:0;z-index:20;background:#073B3Af5;backdrop-filter
     border-radius: 16px;
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
   .menu {
     animation: none;
@@ -625,15 +556,12 @@ main{max-width:1080px;margin:0 auto;padding:18px 16px 110px}
 .call b{display:block;font:400 34px/1.1 "DM Serif Display",serif}.call.alt2{background:var(--deep)}
 .fa{background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin-bottom:10px}
 .fa summary{cursor:pointer;font-weight:600;padding:12px 0;font-size:17px}.fa p{margin:0 0 12px}
-
-/* Dashboard statistic cards */
 .stat {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
   margin-bottom: 14px;
 }
-
 .stat div {
   background: var(--mint);
   border: 1px solid var(--line);
@@ -644,46 +572,34 @@ main{max-width:1080px;margin:0 auto;padding:18px 16px 110px}
   color: var(--muted);
   min-width: 0;
 }
-
 .stat b {
   display: block;
   font: 400 28px "DM Serif Display", serif;
   color: var(--deep);
 }
-
-/* Admin dashboard layout */
-
-/* Doctor dashboard */
-/* Compact two-column Doctor Dashboard */
-
 #doctorPatientList {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 12px;
   align-items: stretch;
 }
-
 #doctorPatientList > .card:first-child {
   grid-column: 1 / -1;
   margin: 0;
   padding: 10px 14px;
 }
-
 #doctorPatientList > .card:first-child h2 {
   font-size: 19px;
   margin: 0 0 3px;
 }
-
 #doctorPatientList > .card:first-child p {
   font-size: 11px;
   margin: 0;
 }
-/* Modern Doctor Patient Overview */
 #doctorPatientInfo {
   width: 100%;
   min-width: 0;
 }
-
 #doctorPatientInfo .doctor-detail-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -691,7 +607,6 @@ main{max-width:1080px;margin:0 auto;padding:18px 16px 110px}
   margin-top: 16px;
   align-items: stretch;
 }
-
 #doctorPatientInfo .doctor-detail-panel {
   min-width: 0;
   min-height: 280px;
@@ -704,26 +619,22 @@ main{max-width:1080px;margin:0 auto;padding:18px 16px 110px}
   box-shadow: 0 3px 12px rgba(0,0,0,.035);
   transition: border-color .2s, transform .2s;
 }
-
 #doctorPatientInfo .doctor-detail-panel:hover {
   border-color: var(--primary);
   transform: translateY(-2px);
 }
-
 #doctorPatientInfo .doctor-detail-panel h3 {
   font-size: 14px;
   margin: 0 0 14px;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--line);
 }
-
 #doctorPatientInfo .doctor-detail-panel p {
   font-size: 12px;
   line-height: 1.6;
   overflow-wrap: anywhere;
   margin: 8px 0;
 }
-
 #doctorPatientInfo .doctor-detail-panel .med {
   display: block;
   padding: 10px;
@@ -732,27 +643,22 @@ main{max-width:1080px;margin:0 auto;padding:18px 16px 110px}
   background: var(--bg);
   border: 1px solid var(--line);
 }
-
 #doctorPatientInfo .doctor-detail-panel .med b {
   font-size: 12px;
 }
-
 @media(max-width: 950px) {
   #doctorPatientInfo .doctor-detail-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
   #doctorPatientInfo .doctor-detail-panel:last-child {
     grid-column: 1 / -1;
   }
 }
-
 @media(max-width: 600px) {
   #doctorPatientInfo .doctor-detail-grid {
     grid-template-columns: 1fr;
     gap: 10px;
   }
-
   #doctorPatientInfo .doctor-detail-panel,
   #doctorPatientInfo .doctor-detail-panel:last-child {
     grid-column: auto;
@@ -761,33 +667,27 @@ main{max-width:1080px;margin:0 auto;padding:18px 16px 110px}
     padding: 13px;
   }
 }
-
 #doctorPatientInfo .doctor-detail-panel h3 {
   font-size: 14px;
   margin: 0 0 10px;
 }
-
 #doctorPatientInfo .doctor-detail-panel p {
   font-size: 11px;
   overflow-wrap: anywhere;
 }
-
 #doctorPatientInfo .doctor-detail-panel .med {
   padding: 8px;
   margin-top: 7px;
 }
-
 @media(max-width: 700px) {
   #doctorPatientInfo .doctor-detail-grid {
     grid-template-columns: 1fr;
   }
-
   #doctorPatientInfo .doctor-detail-panel {
     height: auto;
     max-height: 280px;
   }
 }
-/* KPI cards: compact button-like tiles */
 #doctorPatientList .grid {
   grid-column: 1;
   grid-row: 2;
@@ -796,7 +696,6 @@ main{max-width:1080px;margin:0 auto;padding:18px 16px 110px}
   gap: 8px;
   margin: 0 !important;
 }
-
 #doctorPatientList .grid > .card {
   min-width: 0;
   margin: 0;
@@ -807,71 +706,57 @@ main{max-width:1080px;margin:0 auto;padding:18px 16px 110px}
   cursor: default;
   transition: border-color .2s, transform .2s;
 }
-
 #doctorPatientList .grid > .card:hover {
   border-color: var(--primary);
   transform: translateY(-2px);
 }
-
 #doctorPatientList .grid p {
   font-size: 11px;
   font-weight: 500;
   margin: 0;
   color: var(--muted);
 }
-
 #doctorPatientList .grid h2 {
   font-size: 24px;
   font-weight: 700;
   margin: 6px 0;
   line-height: 1.2;
 }
-
 #doctorPatientList .grid .chip {
   font-size: 9px;
   padding: 3px 7px;
   border-radius: 20px;
 }
-
 #doctorPatientList .grid > .card:hover {
   border-color: var(--primary);
 }
-
 #doctorPatientList .grid p {
   font-size: 11px;
   margin: 0;
 }
-
 #doctorPatientList .grid h2 {
   font-size: 21px;
   margin: 4px 0;
 }
-
 #doctorPatientList .grid .chip {
   font-size: 9px;
   padding: 2px 6px;
 }
-/* Doctor patient medication status */
-
 #doctorPatients .doctor-dose-status {
   font-weight: 600;
   border-radius: 20px;
   padding: 4px 8px;
 }
-
 #doctorPatients .doctor-dose-status.has-missed {
   background: #fee2e2;
   color: #b91c1c;
   border: 1px solid #fecaca;
 }
-
 #doctorPatients .doctor-dose-status.no-missed {
   background: #dcfce7;
   color: #166534;
   border: 1px solid #bbf7d0;
 }
-/* Compact patient-wise adherence */
-
 #doctorAdherenceChart .doctor-adherence-row {
   margin-top: 12px;
   padding: 10px;
@@ -879,12 +764,10 @@ main{max-width:1080px;margin:0 auto;padding:18px 16px 110px}
   border-radius: 9px;
   background: var(--card);
 }
-
 #doctorAdherenceChart .doctor-adherence-row b,
 #doctorAdherenceChart .doctor-adherence-row span {
   font-size: 11px;
 }
-
 #doctorAdherenceChart .doctor-adherence-row > div:last-child {
   margin-top: 6px !important;
 }
@@ -895,27 +778,22 @@ main{max-width:1080px;margin:0 auto;padding:18px 16px 110px}
   font-size: 9px !important;
   font-weight: 600;
 }
-
 #doctorAdherenceChart .excellent {
   background: #dcfce7;
   color: #166534;
 }
-
 #doctorAdherenceChart .moderate {
   background: #fef3c7;
   color: #92400e;
 }
-
 #doctorAdherenceChart .low {
   background: #fee2e2;
   color: #b91c1c;
 }
-
 #doctorAdherenceChart .no-data {
   background: var(--line);
   color: var(--muted);
 }
-/* Adherence below KPI cards */
 #doctorPatientList > .card:nth-child(3) {
   grid-column: 1;
   grid-row: 3;
@@ -923,8 +801,6 @@ main{max-width:1080px;margin:0 auto;padding:18px 16px 110px}
   padding: 12px;
   min-width: 0;
 }
-
-/* Assigned patients occupy the entire right column */
 #doctorPatientList > .card:nth-child(4) {
   grid-column: 2;
   grid-row: 2 / span 2;
@@ -932,17 +808,14 @@ main{max-width:1080px;margin:0 auto;padding:18px 16px 110px}
   padding: 12px;
   min-width: 0;
 }
-
 #doctorPatientList h3 {
   font-size: 14px;
   margin: 0 0 9px;
 }
-
 #doctorPatientList > .card:nth-child(4) > p {
   font-size: 10px;
   margin: 0 0 8px;
 }
-
 #doctorPatients .med {
   display: flex;
   align-items: center;
@@ -955,83 +828,67 @@ main{max-width:1080px;margin:0 auto;padding:18px 16px 110px}
   flex-wrap: wrap;
   transition: border-color .2s, transform .2s;
 }
-
 #doctorPatients .med:hover {
   border-color: var(--primary);
   transform: translateY(-1px);
 }
-
 #doctorPatients .med b {
   font-size: 12px;
   flex: 1;
   min-width: 100px;
 }
-
 #doctorPatients .med .chip {
   font-size: 9px;
   padding: 4px 7px;
   white-space: nowrap;
 }
-
 #doctorPatients .med button {
   margin-left: auto;
   padding: 6px 10px;
   font-size: 10px;
   white-space: nowrap;
 }
-
 @media (max-width: 480px) {
   #doctorPatients .med {
     gap: 6px;
     padding: 9px;
   }
-
   #doctorPatients .med b {
     flex-basis: 100%;
   }
-
   #doctorPatients .med button {
     margin-left: 0;
   }
 }
-
 #doctorPatients .med b {
   font-size: 11px;
 }
-
 #doctorPatients .med .chip {
   font-size: 9px;
   padding: 2px 5px;
 }
-
 #doctorPatients .med button {
   margin-left: auto;
   padding: 5px 8px;
   font-size: 10px;
 }
-
 #doctorAdherenceChart {
   font-size: 11px;
 }
-
 #doctorAdherenceChart h4 {
   font-size: 12px;
   margin: 12px 0 7px;
 }
-
 #doctorAdherenceChart p {
   font-size: 10px;
   margin-bottom: 0;
 }
-/* Doctor patient search and filters */
-
 .doctor-patient-tools {
   display: flex;
   flex-direction: column;
   gap: 8px;
   margin-bottom: 10px;
 }
-
 .doctor-patient-tools input {
   width: 100%;
   max-width: 100%;
@@ -1039,30 +896,24 @@ main{max-width:1080px;margin:0 auto;padding:18px 16px 110px}
   font-size: 12px;
   border-radius: 8px;
 }
-
 .doctor-filter-buttons {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
-
 .doctor-filter {
   font-size: 10px;
   padding: 6px 9px;
 }
-
 .doctor-filter.active {
   background: var(--primary);
   color: white;
   border-color: var(--primary);
 }
-
-/* Mobile layout */
 @media (max-width: 760px) {
   #doctorPatientList {
     grid-template-columns: 1fr;
   }
-
   #doctorPatientList > .card:first-child,
   #doctorPatientList .grid,
   #doctorPatientList > .card:nth-child(3),
@@ -1071,15 +922,11 @@ main{max-width:1080px;margin:0 auto;padding:18px 16px 110px}
     grid-row: auto;
   }
 }
-
 @media (max-width: 380px) {
   #doctorPatientList .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-
-
-/* Modern floating mobile navigation */
 nav.bar{
   position:fixed;
   left:12px;
@@ -1153,7 +1000,6 @@ nav.bar button.on span{
 @media (min-width:900px){
   nav.bar{display:none}
 }
-/* "More" menu: phone-only list for the tabs that do not fit in the bottom bar */
 .morepanel{position:fixed;right:8px;left:8px;max-width:360px;margin-left:auto;bottom:calc(72px + env(safe-area-inset-bottom,0px));background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 40px #0004;padding:8px;z-index:16;display:grid;gap:2px}
 .morepanel button{width:100%;background:transparent;color:var(--text);text-align:left;font-weight:500;font-size:15.5px;padding:12px 14px;display:flex;align-items:center;gap:12px;border-radius:10px}
 .morepanel button span{font-size:20px}
@@ -1163,8 +1009,6 @@ nav.bar button.on span{
  .c8{grid-column:span 8}.c4{grid-column:span 4}.c6{grid-column:span 6}.tiles{grid-template-columns:repeat(4,1fr)}.libg{grid-template-columns:1fr 1fr}.calls{grid-template-columns:repeat(4,1fr)}#toast{bottom:24px}}
 @media (max-width:420px){.logo small{display:none}.welcome h2{font-size:23px}.ring{width:84px;height:84px}}
 @media (prefers-reduced-motion:reduce){.wecg path{animation:none;stroke-dashoffset:0}.d-due,.tile{animation:none;transition:none}}
-
-/* Profile page split layout */
 .profile-layout {
   display: grid;
   grid-template-columns: minmax(320px, 1fr) minmax(0, 2fr);
@@ -1172,7 +1016,6 @@ nav.bar button.on span{
   align-items: stretch;
   padding: 14px;
 }
-
 .profile-visual {
   position: relative;
   min-height: 620px;
@@ -1180,7 +1023,6 @@ nav.bar button.on span{
   border-radius: 16px;
   background: var(--mint);
 }
-
 .profile-visual img {
   position: absolute;
   inset: 0;
@@ -1189,7 +1031,6 @@ nav.bar button.on span{
   object-fit: cover;
   object-position: center center;
 }
-
 .profile-visual::after {
   content: "";
   position: absolute;
@@ -1201,7 +1042,6 @@ nav.bar button.on span{
   );
   pointer-events: none;
 }
-
 .profile-image-text {
   position: absolute;
   top: 28px;
@@ -1212,70 +1052,56 @@ nav.bar button.on span{
   color: #087c7b;
   text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9);
 }
-
 .profile-image-text h2 {
   margin: 0 0 12px;
   font-size: clamp(25px, 3vw, 38px);
   line-height: 1.2;
 }
-
 .profile-image-text p {
   margin: 0;
   font-size: 15px;
   font-weight: 600;
 }
-
 .profile-content {
   min-width: 0;
   padding: 12px;
 }
-
-/* Responsive layout */
 @media (max-width: 850px) {
   .profile-layout {
     grid-template-columns: 1fr;
   }
-
   .profile-visual {
     min-height: 380px;
   }
 }
-
 @media (max-width: 600px) {
   .profile-layout {
     padding: 10px;
     gap: 12px;
   }
-
   .profile-visual {
     min-height: 300px;
   }
-
   .profile-image-text {
     top: 20px;
     left: 18px;
   }
 }
-
-/* Final compact profile layout */
 .profile-layout {
   grid-template-columns: minmax(360px, 40%) minmax(0, 60%);
   gap: 14px;
   padding: 12px;
   align-items: start;
 }
-
 .profile-visual {
   min-height: 0;
   height: 520px;
   border-radius: 16px;
 }
-
 .profile-visual img {
   object-fit: cover;
   object-position: center top;
 }
-
 .profile-image-text {
   top: auto !important;
   bottom: 22px !important;
@@ -1285,69 +1111,55 @@ nav.bar button.on span{
   color: #fff;
   text-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
 }
-
 .profile-image-text h2 {
   font-size: 23px;
   line-height: 1.25;
   margin-bottom: 6px;
 }
-
 .profile-image-text p {
   font-size: 12px;
   margin: 0;
 }
-
 .profile-content {
   padding: 8px;
 }
-
 .profile-content h2 {
   margin-top: 4px;
   margin-bottom: 6px;
 }
-
 .profile-content > p {
   margin-top: 4px;
   margin-bottom: 10px;
 }
-
 .profile-content form label {
   margin: 8px 0 3px;
   font-size: 13px;
 }
-
 .profile-content form input,
 .profile-content form select {
   padding: 9px 11px;
   border-radius: 9px;
 }
-
 .profile-content form textarea {
   padding: 9px 11px;
   min-height: 65px;
 }
-
-/* Smaller screens */
 @media (max-width: 850px) {
   .profile-layout {
     grid-template-columns: 1fr;
   }
-
   .profile-visual {
     height: 350px;
   }
 }
-
 @media (max-width: 600px) {
   .profile-visual {
     height: 290px;
   }
-
   .profile-image-text h2 {
     font-size: 20px;
   }
 }
-
 .profile-content #profileAddress {
   display: block;
   width: 100%;
@@ -1367,41 +1179,33 @@ nav.bar button.on span{
               box-shadow 0.25s ease,
               background 0.25s ease;
 }
-
 .profile-content #profileAddress:hover {
   border-color: var(--teal);
   background: #fbfefd;
 }
-/* Compact back button */
 #doctorPatientDetails {
   position: relative;
 }
-/* Reduce top spacing in patient details */
 #doctorPatientDetails {
   margin-top: 6px !important;
   padding-top: 8px !important;
 }
-
 #doctorPatientInfo {
   margin-top: 4px !important;
 }
-
 #doctorPatientInfo > h2 {
   margin-top: 0;
   margin-bottom: 5px;
   font-size: 19px;
 }
-
 #doctorPatientInfo > .chip {
   display: inline-block;
   margin-bottom: 2px;
 }
-
 #doctorPatientInfo .doctor-detail-grid {
   margin-top: 7px;
   gap: 10px;
 }
-/* Compact content inside patient detail cards */
 #doctorPatientInfo .doctor-detail-panel .med {
   padding: 9px 10px;
   margin-top: 8px;
@@ -1409,13 +1213,11 @@ nav.bar button.on span{
   background: var(--bg);
   border: 1px solid var(--line);
 }
-
 #doctorPatientInfo .doctor-detail-panel .med p {
   margin: 4px 0;
   font-size: 11px;
   line-height: 1.5;
 }
-
 #doctorPatientInfo .doctor-detail-panel .chip {
   display: inline-block;
   font-size: 10px;
@@ -1423,7 +1225,6 @@ nav.bar button.on span{
   margin: 3px 2px 0 0;
   border-radius: 20px;
 }
-
 #doctorPatientInfo .doctor-detail-panel h3 {
   position: sticky;
   top: -16px;
@@ -1431,12 +1232,10 @@ nav.bar button.on span{
   z-index: 2;
   padding: 5px 0 10px;
 }
-
 #doctorPatientInfo .doctor-detail-panel {
   scrollbar-width: thin;
   scrollbar-color: var(--line) transparent;
 }
-/* Personal information: clean compact rows */
 #doctorPatientInfo .doctor-detail-panel:first-child p {
   display: flex;
   justify-content: space-between;
@@ -1447,21 +1246,17 @@ nav.bar button.on span{
   border-bottom: 1px solid var(--line);
   font-size: 11px;
 }
-
 #doctorPatientInfo .doctor-detail-panel:first-child p:last-child {
   border-bottom: none;
 }
-
 #doctorPatientInfo .doctor-detail-panel:first-child p b {
   color: var(--muted);
   font-weight: 600;
   flex-shrink: 0;
 }
-
 #doctorPatientInfo .doctor-detail-panel:first-child p {
   overflow-wrap: anywhere;
 }
-/* Modern compact assigned patient cards */
 #doctorPatients .med {
   display: grid;
   grid-template-columns: minmax(100px, 1.2fr) auto minmax(110px, 1fr) auto;
@@ -1475,54 +1270,45 @@ nav.bar button.on span{
   background: var(--card);
   transition: .2s ease;
 }
-
 #doctorPatients .med:hover {
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(0,0,0,.06);
 }
-
 #doctorPatients .med b {
   font-size: 12px;
   min-width: 0;
   overflow-wrap: anywhere;
 }
-
 #doctorPatients .med .chip {
   font-size: 10px;
   padding: 5px 8px;
   white-space: normal;
   text-align: center;
 }
-
 #doctorPatients .med button {
   margin: 0;
   padding: 7px 11px;
   font-size: 10px;
   white-space: nowrap;
 }
-
 @media(max-width: 750px) {
   #doctorPatients .med {
     grid-template-columns: 1fr 1fr;
     gap: 8px;
   }
-
   #doctorPatients .med button {
     justify-self: end;
   }
 }
-
 @media(max-width: 420px) {
   #doctorPatients .med {
     grid-template-columns: 1fr;
   }
-
   #doctorPatients .med button {
     justify-self: stretch;
     width: 100%;
   }
 }
-/* Doctor patient search and filter toolbar */
 #doctorPatientSearch {
   width: 100%;
   min-width: 0;
@@ -1533,12 +1319,10 @@ nav.bar button.on span{
   background: var(--card);
   outline: none;
 }
-
 #doctorPatientSearch:focus {
   border-color: var(--primary);
   box-shadow: 0 0 0 3px rgba(22,115,95,.10);
 }
-
 .doctor-filter {
   padding: 7px 12px;
   border: 1px solid var(--line);
@@ -1549,21 +1333,18 @@ nav.bar button.on span{
   transition: .2s ease;
   white-space: nowrap;
 }
-
 .doctor-filter:hover,
 .doctor-filter.active {
   background: var(--primary);
   color: white;
   border-color: var(--primary);
 }
-
 @media(max-width:480px) {
   .doctor-filter {
     padding: 7px 9px;
     font-size: 9px;
   }
 }
-
 #doctorPatientDetails > .doctor-back-btn {
   display: block;
   width: fit-content;
@@ -1574,7 +1355,6 @@ nav.bar button.on span{
   border-radius: 8px;
   line-height: 1.2;
 }
-
 #doctorPatientDetails > .doctor-back-btn span {
   margin-right: 4px;
 }
@@ -1582,26 +1362,19 @@ nav.bar button.on span{
   border-color: var(--teal);
   box-shadow: 0 0 0 4px rgba(14, 124, 123, 0.13);
 }
-
-/* Taller profile image */
 .profile-visual {
   height: 620px;
   min-height: 620px;
 }
-
-/* More space between form fields */
 .profile-content form label {
   margin-top: 13px;
   margin-bottom: 6px;
 }
-
 .profile-content form input,
 .profile-content form select,
 .profile-content form textarea {
   margin-bottom: 5px;
 }
-
-/* Better spacing before Save Profile button */
 .profile-content form button[type="submit"] {
   display: block;
   width: 100%;
@@ -1609,23 +1382,18 @@ nav.bar button.on span{
   padding: 12px 16px;
   border-radius: 10px;
 }
-
-/* Responsive image height */
 @media (max-width: 850px) {
   .profile-visual {
     height: 400px;
     min-height: 400px;
   }
 }
-
 @media (max-width: 600px) {
   .profile-visual {
     height: 330px;
     min-height: 330px;
   }
 }
-
-/* Reduce the entire profile card height */
 .profile-layout {
   min-height: unset;
   height: auto;
@@ -1633,35 +1401,26 @@ nav.bar button.on span{
   gap: 12px;
   align-items: stretch;
 }
-
-/* Reduce image panel height */
 .profile-visual {
   height: 390px;
   min-height: 390px;
 }
-
-/* Compact right-side profile section */
 .profile-content {
   padding: 4px 10px;
   min-height: 0;
 }
-
 .profile-content h2 {
   margin: 0 0 3px;
   font-size: 21px;
 }
-
 .profile-content > p {
   margin: 0 0 5px;
   font-size: 13px;
 }
-
-/* Compact all profile fields */
 .profile-content form label {
   margin: 5px 0 2px;
   font-size: 12.5px;
 }
-
 .profile-content form input,
 .profile-content form select {
   height: 36px;
@@ -1669,15 +1428,11 @@ nav.bar button.on span{
   margin: 0;
   font-size: 13px;
 }
-
-/* Compact address */
 .profile-content #profileAddress {
   height: 36px;
   min-height: 36px;
   padding: 6px 10px;
 }
-
-/* Smaller Save Profile button */
 .profile-content form button[type="submit"] {
   display: inline-block;
   width: auto;
@@ -1686,20 +1441,16 @@ nav.bar button.on span{
   margin-top: 10px;
   font-size: 13px;
 }
-
-/* Mobile */
 @media (max-width: 850px) {
   .profile-visual {
     height: 340px;
     min-height: 340px;
   }
 }
-
   .profile-visual {
     height: 485px;
     min-height: 485px;
   }
-/* Doctor Dashboard filter buttons - fixed visibility */
 #doctorPatientList .doctor-filter {
   background: #f1f5f9 !important;
   color: #1e293b !important;
@@ -1712,104 +1463,81 @@ nav.bar button.on span{
   box-shadow: none !important;
   transition: background .2s ease, color .2s ease;
 }
-
-/* Hover state */
 #doctorPatientList .doctor-filter:hover {
   background: #e2e8f0 !important;
   color: #0f172a !important;
   border-color: #94a3b8 !important;
 }
-
-/* Selected filter */
 #doctorPatientList .doctor-filter.active,
 #doctorPatientList .doctor-filter.active:hover {
   background: #16735f !important;
   color: #ffffff !important;
   border-color: #16735f !important;
 }
-
-/* Keyboard focus */
 #doctorPatientList .doctor-filter:focus-visible {
   outline: 2px solid #16735f;
   outline-offset: 2px;
 }
-
 @media(max-width:480px) {
   #doctorPatientList .doctor-filter {
     padding: 7px 10px;
     font-size: 10px;
   }
 }
-/* Compact Doctor Dashboard KPI cards */
 #doctorPatientList > .grid > .card {
   padding: 13px 14px;
   border-radius: 12px;
   border: 1px solid var(--line);
   transition: transform .2s ease, box-shadow .2s ease;
 }
-
 #doctorPatientList > .grid > .card:hover {
   transform: translateY(-2px);
   box-shadow: 0 5px 14px rgba(0,0,0,.06);
 }
-
 #doctorPatientList > .grid > .card p {
   font-size: 11px;
   margin: 0 0 7px;
   color: var(--muted);
 }
-
 #doctorPatientList > .grid > .card h2 {
   font-size: 25px;
   margin: 3px 0 7px;
   line-height: 1.2;
 }
-
 #doctorPatientList > .grid > .card .chip {
   font-size: 9px;
   padding: 4px 8px;
 }
-
 @media(max-width:480px) {
   #doctorPatientList > .grid > .card {
     padding: 10px;
   }
-
   #doctorPatientList > .grid > .card h2 {
     font-size: 21px;
   }
 }
-/* Doctor Dashboard KPI heading visibility */
 #doctorPatientList > .grid > .card p {
   color: var(--muted) !important;
   font-weight: 600;
   opacity: 1;
 }
-
 #doctorPatientList > .grid > .card h2 {
   color: #1e293b !important;
   font-weight: 700;
 }
-
 #doctorPatientList > .grid > .card .chip {
   color: var(--muted) !important;
 }
-/* Only KPI card headings */
 #doctorPatientList > .grid > .card > p {
   color: #000000 !important;
   font-weight: 700 !important;
 }
-
-/* Keep KPI numbers unchanged */
 #doctorPatientList > .grid > .card > h2 {
   color: var(--text) !important;
 }
-
-/* Keep KPI chips unchanged */
 #doctorPatientList > .grid > .card > .chip {
   color: var(--muted) !important;
 }
-/* Doctor dashboard section headings */
 #doctorPatientList > .card h3 {
   font-size: 14px;
   font-weight: 700;
@@ -1818,8 +1546,6 @@ nav.bar button.on span{
   border-bottom: 1px solid var(--line);
   margin-bottom: 12px;
 }
-/* Doctor dashboard KPI cards - mint green theme */
-/* Doctor KPI cards - dashboard matching theme */
 #doctorPatientList > .grid > .card {
   background:#f0f8f7;
   border:1px solid #c9e2df;
@@ -1828,7 +1554,6 @@ nav.bar button.on span{
   box-shadow:0 3px 10px rgba(14,124,123,.08);
   transition:transform .2s ease,box-shadow .2s ease;
 }
-
 #doctorPatientList > .grid > .card:hover {
   background:#e8f4f2;
   border-color:#a9d2cd;
@@ -1836,101 +1561,76 @@ nav.bar button.on span{
   box-shadow:0 6px 16px rgba(14,124,123,.13);
   transform:translateY(-2px);
 }
-/* Doctor KPI cards - mobile layout */
 @media (max-width: 600px) {
   #doctorPatientList > .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 9px;
   }
-
   #doctorPatientList > .grid > .card {
     min-width: 0;
     padding: 11px 9px;
   }
-
   #doctorPatientList > .grid > .card h2 {
     font-size: 21px;
   }
-
   #doctorPatientList > .grid > .card p {
     font-size: 10px;
     line-height: 1.4;
   }
 }
-/* Doctor Dashboard - final responsive polish */
-
-/* Consistent section spacing */
 #doctorPatientList > .card,
 #doctorPatientList > .grid {
   min-width: 0;
 }
-
 #doctorPatientList > .card {
   border-radius: 13px;
 }
-
-/* Keep dashboard content aligned */
 #doctorPatientList .grid {
   gap: 12px;
 }
-
-/* Patient list heading */
 #doctorPatients {
   min-width: 0;
 }
-
-/* Tablet */
 @media (max-width: 900px) {
   #doctorPatientList {
     gap: 12px;
   }
 }
-
-/* Mobile */
 @media (max-width: 600px) {
   #doctorPatientList > .card {
     padding: 12px;
   }
-
   #doctorPatientList > .grid {
     gap: 9px;
   }
-
   #doctorPatientList > .card h3 {
     font-size: 13px;
   }
-
   #doctorPatients .med {
     padding: 10px;
   }
-
   #doctorPatientSearch {
     font-size: 12px;
   }
 }
-/* Doctor Patient Details - panel polish */
 #doctorPatientInfo .doctor-detail-panel {
   border-top: 3px solid var(--primary);
 }
-
 #doctorPatientInfo .doctor-detail-panel h3 {
   font-size: 13px;
   font-weight: 700;
   color: var(--text);
 }
-
 #doctorPatientInfo .doctor-detail-panel .med {
   padding: 10px;
   margin-top: 9px;
   border-radius: 10px;
   transition: border-color .2s, transform .2s;
 }
-
 #doctorPatientInfo .doctor-detail-panel .med:hover {
   border-color: var(--primary);
   transform: translateY(-1px);
 }
-
 #doctorPatientInfo .doctor-detail-panel .empty {
   padding: 12px;
   border-radius: 9px;
@@ -1939,7 +1639,6 @@ nav.bar button.on span{
   font-size: 11px;
   text-align: center;
 }
-
 @media(max-width:600px) {
   #doctorPatientInfo .doctor-detail-panel {
     border-top-width: 2px;
@@ -1950,11 +1649,9 @@ nav.bar button.on span{
 #doctorHealthAlerts {
   scroll-margin-top: 90px;
 }
-
 #tnav button {
   white-space: nowrap;
 }
-/* Doctor Navbar - professional styling */
 body.doctor-mode #tnav {
   display: flex;
   align-items: center;
@@ -1962,7 +1659,6 @@ body.doctor-mode #tnav {
   gap: 5px;
   flex-wrap: nowrap;
 }
-
 body.doctor-mode #tnav button {
   display: inline-flex;
   align-items: center;
@@ -1975,41 +1671,33 @@ body.doctor-mode #tnav button {
   white-space: nowrap;
   transition: all .2s ease;
 }
-
 body.doctor-mode #tnav button:hover {
   background: var(--line);
   transform: translateY(-1px);
 }
-
 body.doctor-mode #tnav button.on {
   background: var(--primary);
   color: #fff;
   border-color: var(--primary);
 }
-
 @media(max-width: 1050px) {
   body.doctor-mode #tnav {
     gap: 2px;
   }
-
   body.doctor-mode #tnav button {
     padding: 8px 7px;
     font-size: 10px;
   }
 }
-
-/* Unified responsive desktop navigation */
 @media (min-width:900px) {
   header.top{
     flex-wrap:wrap;
     gap:12px 16px;
     padding:12px 20px;
   }
-
   header.top .logo{
     flex-shrink:0;
   }
-
   #tnav,
   body.doctor-mode #tnav{
     display:flex;
@@ -2021,7 +1709,6 @@ body.doctor-mode #tnav button.on {
     gap:6px;
     margin-left:8px;
   }
-
   #tnav button,
   body.doctor-mode #tnav button{
     display:inline-flex;
@@ -2044,7 +1731,6 @@ body.doctor-mode #tnav button.on {
       transform .22s ease,
       box-shadow .22s ease;
   }
-
   #tnav button:hover,
   body.doctor-mode #tnav button:hover{
     background:#ffffff18;
@@ -2052,7 +1738,6 @@ body.doctor-mode #tnav button.on {
     color:#fff;
     transform:translateY(-2px);
   }
-
   #tnav button.on,
   body.doctor-mode #tnav button.on{
     background:linear-gradient(135deg,#d5f1e9,#e8f8f2);
@@ -2060,29 +1745,24 @@ body.doctor-mode #tnav button.on {
     color:#075e58;
     box-shadow:0 3px 10px #0002;
   }
-
   #tnav button:active,
   body.doctor-mode #tnav button:active{
     transform:scale(.96);
   }
-
   #tnav button:focus-visible{
     outline:3px solid var(--amber);
     outline-offset:3px;
   }
-
   header.top .hr{
     flex-shrink:0;
     margin-left:auto;
   }
 }
-
 @media (min-width:900px) and (max-width:1100px){
   header.top{
     padding:10px 12px;
     gap:8px;
   }
-
   #tnav,
   body.doctor-mode #tnav{
     gap:4px;
@@ -2095,15 +1775,12 @@ box-shadow:0 4px 16px rgba(0,0,0,.12);
 backdrop-filter:blur(12px);
 -webkit-backdrop-filter:blur(12px);
   }
-
   #tnav button,
   body.doctor-mode #tnav button{
     padding:8px 9px;
     font-size:11.5px;
   }
 }
-
-/* More menu visibility and scrolling fix */
 #morepanel:not(.hide) {
   display: grid;
   max-height: min(60vh, 420px);
@@ -2111,14 +1788,10 @@ backdrop-filter:blur(12px);
   overflow-x: hidden;
   z-index: 25;
 }
-
 #morepanel button {
   width: 100%;
   min-width: 0;
 }
-
-/* ===== VaidyaVani Profile - Final Compact Design ===== */
-
 .profile-layout {
   display: grid;
   grid-template-columns: minmax(230px, 0.8fr) minmax(0, 1.5fr);
@@ -2129,7 +1802,6 @@ backdrop-filter:blur(12px);
   min-height: 0;
   border-radius: 16px;
 }
-
 .profile-visual {
   position: relative;
   height: 100%;
@@ -2138,14 +1810,12 @@ backdrop-filter:blur(12px);
   overflow: hidden;
   border-radius: 13px;
 }
-
 .profile-visual img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center top;
 }
-
 .profile-image-text {
   bottom: 22px !important;
   top: auto !important;
@@ -2155,40 +1825,33 @@ backdrop-filter:blur(12px);
   color: #fff;
   text-shadow: 0 2px 6px rgba(0,0,0,.55);
 }
-
 .profile-image-text h2 {
   font-size: 24px;
   line-height: 1.25;
   margin-bottom: 7px;
 }
-
 .profile-image-text p {
   font-size: 12px;
   margin: 0;
 }
-
 .profile-content {
   min-width: 0;
   padding: 8px 12px;
 }
-
 .profile-content h2 {
   font-size: 23px;
   margin: 0 0 5px;
 }
-
 .profile-content > p {
   font-size: 13px;
   margin: 0 0 14px;
   color: var(--muted);
 }
-
 .profile-content form {
   display: grid;
   grid-template-columns: 1fr;
   gap: 0;
 }
-
 .profile-content form label {
   display: block;
   margin: 9px 0 4px;
@@ -2196,7 +1859,6 @@ backdrop-filter:blur(12px);
   font-weight: 600;
   color: var(--text);
 }
-
 .profile-content form input,
 .profile-content form select,
 .profile-content #profileAddress {
@@ -2212,14 +1874,12 @@ backdrop-filter:blur(12px);
   background: var(--card);
   color: var(--text);
 }
-
 .profile-content form input:focus,
 .profile-content form select:focus {
   outline: none;
   border-color: var(--primary);
   box-shadow: 0 0 0 3px rgba(14,124,123,.12);
 }
-
 .profile-content form button[type="submit"] {
   width: auto;
   min-width: 135px;
@@ -2229,66 +1889,52 @@ backdrop-filter:blur(12px);
   font-size: 13px;
   font-weight: 600;
 }
-
-/* Tablet */
 @media (max-width: 850px) {
   .profile-layout {
     grid-template-columns: 1fr;
   }
-
   .profile-visual {
     height: 260px;
     min-height: 260px;
     max-height: 260px;
   }
-
   .profile-content {
     padding: 8px;
   }
 }
-
-/* Mobile */
 @media (max-width: 600px) {
   .profile-layout {
     padding: 10px;
     gap: 12px;
   }
-
   .profile-visual {
     height: 190px;
     min-height: 190px;
     max-height: 190px;
   }
-
   .profile-image-text {
     left: 14px;
     bottom: 13px !important;
   }
-
   .profile-image-text h2 {
     font-size: 19px;
   }
-
   .profile-content h2 {
     font-size: 20px;
   }
-
   .profile-content form input,
   .profile-content form select,
   .profile-content #profileAddress {
     height: 39px;
     min-height: 39px;
   }
-
   .profile-content form button[type="submit"] {
     width: 100%;
   }
 }
-
 .profile-completion {
   margin: 12px 0 16px;
 }
-
 .profile-completion-info {
   display: flex;
   justify-content: space-between;
@@ -2297,12 +1943,10 @@ backdrop-filter:blur(12px);
   font-size: 12px;
   color: var(--muted);
 }
-
 .profile-completion-info strong {
   color: var(--primary);
   font-size: 13px;
 }
-
 .profile-completion-track {
   height: 7px;
   width: 100%;
@@ -2310,7 +1954,6 @@ backdrop-filter:blur(12px);
   border-radius: 20px;
   overflow: hidden;
 }
-
 #profileCompletionBar {
   height: 100%;
   width: 0%;
@@ -2318,7 +1961,6 @@ backdrop-filter:blur(12px);
   border-radius: inherit;
   transition: width .3s ease;
 }
-
 .profile-content form button[type="submit"] {
   display: inline-flex;
   align-items: center;
@@ -2333,17 +1975,14 @@ backdrop-filter:blur(12px);
   cursor: pointer;
   transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
 }
-
 .profile-content form button[type="submit"]:hover {
   transform: translateY(-2px);
   box-shadow: 0 5px 14px rgba(0,0,0,.14);
   filter: brightness(1.06);
 }
-
 .profile-content form button[type="submit"]:active {
   transform: translateY(0);
 }
-
 .profile-content form button[type="submit"]:focus-visible {
   outline: 3px solid rgba(14,124,123,.25);
   outline-offset: 3px;
@@ -2354,7 +1993,6 @@ backdrop-filter:blur(12px);
   transform: none;
   box-shadow: none;
 }
-
 @media (max-width: 600px) {
   .profile-visual {
     height: 230px;
@@ -2365,21 +2003,18 @@ backdrop-filter:blur(12px);
     align-items: center;
     justify-content: center;
   }
-
   .profile-visual img {
     width: 100%;
     height: 100%;
     object-fit: contain;
     object-position: center;
   }
-
   .profile-image-text {
     left: 12px;
     right: 12px;
     bottom: 10px !important;
   }
 }
-
 .profile-heading-row {
   display: flex;
   align-items: center;
@@ -2388,17 +2023,14 @@ backdrop-filter:blur(12px);
   flex-wrap: wrap;
   margin-bottom: 12px;
 }
-
 .profile-heading-row h2 {
   margin: 0 0 5px;
 }
-
 .profile-heading-row p {
   margin: 0;
   font-size: 13px;
   color: var(--muted);
 }
-
 .profile-role-badge {
   display: inline-flex;
   align-items: center;
@@ -2411,14 +2043,12 @@ backdrop-filter:blur(12px);
   font-weight: 700;
   white-space: nowrap;
 }
-/* Compact Profile Form */
 .profile-content form {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 16px;
   row-gap: 5px;
 }
-
 .profile-content form label {
   display: block;
   margin: 7px 0 3px;
@@ -2426,7 +2056,6 @@ backdrop-filter:blur(12px);
   font-weight: 600;
   color: var(--text);
 }
-
 .profile-content form input,
 .profile-content form select {
   width: 100%;
@@ -2438,20 +2067,17 @@ backdrop-filter:blur(12px);
   font-size: 13px;
   box-sizing: border-box;
 }
-
 .profile-content form button[type="submit"] {
   grid-column: 1 / -1;
   justify-self: start;
   margin-top: 10px;
 }
-
 @media (max-width: 600px) {
   .profile-content form {
     grid-template-columns: 1fr;
     column-gap: 0;
   }
 }
-/* Profile input focus effect */
 .profile-content form input:focus,
 .profile-content form select:focus {
   outline: none;
@@ -2459,48 +2085,38 @@ backdrop-filter:blur(12px);
   box-shadow: 0 0 0 3px rgba(14, 124, 123, 0.10);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-
 .profile-content form input,
 .profile-content form select {
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-/* Profile mobile spacing refinement */
 @media (max-width: 600px) {
   .profile-layout {
     gap: 14px;
     padding: 12px;
   }
-
   .profile-content {
     padding: 4px 2px;
     min-width: 0;
   }
-
   .profile-heading-row {
     align-items: center;
     margin-bottom: 10px;
   }
-
   .profile-completion {
     margin: 10px 0 14px;
   }
-
   .profile-visual {
     border-radius: 12px;
   }
-
   .profile-content form button[type="submit"] {
     width: 100%;
     justify-self: stretch;
   }
 }
-/* Health Worker Dashboard */
-
 .worker-dashboard-card {
   margin-top: 16px;
   padding: 22px;
 }
-
 .worker-dashboard-heading {
   display: flex;
   justify-content: space-between;
@@ -2509,7 +2125,6 @@ backdrop-filter:blur(12px);
   flex-wrap: wrap;
   margin-bottom: 20px;
 }
-
 .worker-eyebrow {
   display: inline-block;
   font-size: 10px;
@@ -2518,17 +2133,14 @@ backdrop-filter:blur(12px);
   color: var(--primary);
   margin-bottom: 7px;
 }
-
 .worker-dashboard-heading h2 {
   margin: 0 0 5px;
 }
-
 .worker-dashboard-heading p {
   margin: 0;
   color: var(--muted);
   font-size: 13px;
 }
-
 .worker-role-label {
   padding: 7px 13px;
   border-radius: 20px;
@@ -2539,7 +2151,6 @@ backdrop-filter:blur(12px);
   font-weight: 700;
   white-space: nowrap;
 }
-
 .worker-summary {
   display: flex;
   align-items: center;
@@ -2551,7 +2162,6 @@ backdrop-filter:blur(12px);
   background: var(--mint);
   margin-bottom: 24px;
 }
-
 .worker-summary-icon {
   width: 42px;
   height: 42px;
@@ -2561,25 +2171,21 @@ backdrop-filter:blur(12px);
   background: rgba(14,124,123,.12);
   font-size: 20px;
 }
-
 .worker-summary div:last-child {
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
-
 .worker-summary span,
 .worker-summary small {
   color: var(--muted);
   font-size: 11px;
 }
-
 .worker-summary strong {
   font-size: 23px;
   line-height: 1.2;
   color: var(--text);
 }
-
 .worker-list-heading {
   display: flex;
   justify-content: space-between;
@@ -2588,17 +2194,14 @@ backdrop-filter:blur(12px);
   flex-wrap: wrap;
   margin-bottom: 12px;
 }
-
 .worker-list-heading h3 {
   margin: 0;
   font-size: 15px;
 }
-
 .worker-list-heading span {
   color: var(--muted);
   font-size: 11px;
 }
-
 #workerPatients .med {
   display: flex;
   align-items: center;
@@ -2610,31 +2213,24 @@ backdrop-filter:blur(12px);
   border: 1px solid var(--line);
   border-radius: 10px;
 }
-
 #workerPatients .med b {
   font-size: 13px;
 }
-
 @media (max-width: 600px) {
   .worker-dashboard-card {
     padding: 15px;
   }
-
   .worker-dashboard-heading {
     margin-bottom: 15px;
   }
-
   .worker-summary {
     max-width: none;
     margin-bottom: 19px;
   }
-
   #workerPatients .med {
     align-items: flex-start;
   }
 }
-
-/* Registered users: equal-height full-width cards */
 #adminUsers.admin-users-grid {
   width: 100%;
   display: grid;
@@ -2673,8 +2269,6 @@ backdrop-filter:blur(12px);
 @media(max-width:450px) {
   #adminUsers.admin-users-grid { grid-template-columns: 1fr; }
 }
-
-/* Full-width admin dashboard */
 @media (min-width: 900px) {
   main:has(#adminDashboardContent:not(.hide)) {
     max-width: 100%;
@@ -2688,8 +2282,6 @@ backdrop-filter:blur(12px);
     max-width: none;
   }
 }
-
-/* Registered Users - fixed equal cards */
 @media(min-width:900px){
   main:has(#adminDashboardContent:not(.hide)){
     max-width:1080px;width:auto;padding-left:16px;padding-right:16px;
@@ -2720,29 +2312,24 @@ backdrop-filter:blur(12px);
 @media(max-width:420px){
   #adminUsers.admin-users-grid{grid-template-columns:1fr;}
 }
-/* Health Worker patient card hover stability */
 #workerPatients .med {
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-
 #workerPatients .med:hover {
   transform: none;
   border-color: var(--line);
   box-shadow: none;
 }
-
 #workerPatients .med button.sm {
   transition: background-color 0.2s ease;
   transform: none;
   box-shadow: none;
 }
-
 #workerPatients .med button.sm:hover {
   background: #0B6665;
   transform: none;
   box-shadow: none;
 }
-/* Help Center - professional message textarea */
 #helpDescription{
   width:100%;
   min-height:125px;
@@ -2760,13 +2347,11 @@ backdrop-filter:blur(12px);
   outline:none;
   transition:all .2s ease;
 }
-
 #helpDescription::placeholder{
   color:#8a9f9c;
   font-size:14px;
   font-weight:400;
 }
-
 #helpDescription:focus{
   background:#fff;
   border-color:var(--primary);
@@ -2779,10 +2364,9 @@ backdrop-filter:blur(12px);
 <div class="bg" id="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
 <svg class="ecgbg" viewBox="0 0 1600 90" preserveAspectRatio="none"><defs><path id="p" d="M0 50H120L132 46L142 50H192L202 42L210 50H270L282 10L300 86L314 50H394L406 46L418 50H478L492 16L506 76L516 50H640L650 44L660 50H800"/></defs><use href="#p"/><use href="#p" x="800"/></svg></div>
 <div class="veil"></div>
-
 <section id="auth">
   <div class="left">
-    <div class="hero"><div class="mark">Rx</div><h1>VaidyaVani</h1><small>????? ????</small>
+    <div class="hero"><div class="mark">Rx</div><h1>VaidyaVani</h1><small>वैद्य वाणी</small>
     <p>Understand your medicine in your own language.</p></div>
     <div class="docbox"><div id="docart"><svg viewBox="0 0 400 480" role="img" aria-label="Illustration of a smiling woman doctor in a white coat with a stethoscope">
 <defs><linearGradient id="coat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#E3EFEC"/></linearGradient>
@@ -2811,12 +2395,11 @@ backdrop-filter:blur(12px);
 <text x="112" y="415" font-family="DM Serif Display,serif" font-size="16" fill="#073B3A">Dr.</text><text x="94" y="434" font-family="Noto Sans,sans-serif" font-size="9" font-weight="600" fill="#0E7C7B">VaidyaVani</text>
 <rect x="290" y="404" width="54" height="46" rx="7" fill="#F8FBFA" stroke="#CFE0DB" stroke-width="2"/><rect x="302" y="392" width="5" height="24" rx="2" fill="#0E7C7B"/><rect x="313" y="396" width="5" height="20" rx="2" fill="#F2B53C"/></g>
 <rect x="1" y="1" width="398" height="478" rx="39" fill="none" stroke="#ffffff40" stroke-width="2"/></svg></div>
-      <span class="bub bub1">?? Understand your medicine</span><span class="bub bub2">?? Hindi, Tamil, Telugu and more</span><span class="bub bub3">? Never miss a dose</span></div>
-    <div class="langs"><span>??????</span><span>?????</span><span>??????</span><span>?????</span><span>?????</span><span>English</span></div>
+      <span class="bub bub1">💊 Understand your medicine</span><span class="bub bub2">🔊 Hindi, Tamil, Telugu and more</span><span class="bub bub3">⏰ Never miss a dose</span></div>
+    <div class="langs"><span>हिन्दी</span><span>தமிழ்</span><span>తెలుగు</span><span>বাংলা</span><span>मराठी</span><span>English</span></div>
   </div>
   <div class="formbox">
     <div id="helpLink" style="text-align:right;margin-bottom:10px">
-  
 </div>
     <div class="seg"><button class="on" id="sLogin" onclick="mode('login')">Log in</button><button id="sReg" onclick="mode('reg')">Create account</button></div>
     <div style="text-align:right;margin-bottom:10px">
@@ -2835,18 +2418,16 @@ backdrop-filter:blur(12px);
 </div>
       <button class="go" onclick="login()">Log in</button>
     </div>
-
     <div id="fReg" class="hide">
       <h2 style="margin-top:18px">Create your account</h2>
       <div class="card" style="padding:12px;margin:12px 0;background:var(--mint)">
-  <b>????? Patient Registration</b>
+  <b>🧑‍🦱 Patient Registration</b>
   <p style="margin:4px 0 0;font-size:13px;color:var(--muted)">
     Public registration is available for patients only.
   </p>
 </div>
       <label for="rn">Full name</label>
 <input id="rn" autocomplete="name">
-
 <label for="rp">Phone number</label>
 <input id="rp"
        type="tel"
@@ -2857,14 +2438,13 @@ backdrop-filter:blur(12px);
        pattern="[6-9][0-9]{9}"
        placeholder="Enter 10-digit mobile number"
        required>
-
 <label for="re">Email address</label>
 <input id="re" type="email" autocomplete="email" placeholder="Enter your email address" required>
       <label for="rw">Password</label><input id="rw" type="password" autocomplete="new-password">
       <label for="rl">Language you understand best</label>
-      <select id="rl"><option value="Hindi|hi-IN">?????? (Hindi, also for Bhojpuri)</option><option value="Tamil|ta-IN">????? (Tamil)</option>
-        <option value="Telugu|te-IN">?????? (Telugu)</option><option value="Bengali|bn-IN">????? (Bengali)</option>
-        <option value="Marathi|mr-IN">????? (Marathi)</option><option value="English|en-IN">English</option></select>
+      <select id="rl"><option value="Hindi|hi-IN">हिन्दी (Hindi, also for Bhojpuri)</option><option value="Tamil|ta-IN">தமிழ் (Tamil)</option>
+        <option value="Telugu|te-IN">తెలుగు (Telugu)</option><option value="Bengali|bn-IN">বাংলা (Bengali)</option>
+        <option value="Marathi|mr-IN">मराठी (Marathi)</option><option value="English|en-IN">English</option></select>
       <div id="cg"><label for="rc">Caregiver phone (alerted if you miss a dose)</label><input id="rc" inputmode="numeric"></div>
       <div id="regOtpBox" class="hide">
   <label for="regOtp">Enter the 6-digit email verification code</label>
@@ -2874,7 +2454,6 @@ backdrop-filter:blur(12px);
     Verify & Create Account
   </button>
 </div>
-
 <button class="go" id="regBtn" type="button" onclick="register()">
   Send verification code
 </button>
@@ -2907,16 +2486,13 @@ backdrop-filter:blur(12px);
   </svg>
 </span>
 </div>
-
   <form id="helpRequestForm" onsubmit="event.preventDefault(); submitHelpRequest()">
     <label for="helpName">Full Name</label>
     <input id="helpName" type="text" autocomplete="name" required>
-
     <label for="helpMobile">Mobile Number</label>
     <input id="helpMobile" type="tel" inputmode="numeric"
            maxlength="10" pattern="[6-9][0-9]{9}"
            placeholder="Enter 10-digit mobile number" required>
-
     <label for="helpGender">Gender</label>
     <select id="helpGender" required>
       <option value="">Select gender</option>
@@ -2925,7 +2501,6 @@ backdrop-filter:blur(12px);
       <option value="Other">Other</option>
       <option value="Prefer not to say">Prefer not to say</option>
     </select>
-
     <label for="helpCategory">Issue Category</label>
     <select id="helpCategory" required>
       <option value="">Select issue</option>
@@ -2934,44 +2509,34 @@ backdrop-filter:blur(12px);
       <option value="OTP Issue">OTP Issue</option>
       <option value="Other">Other</option>
     </select>
-
     <label for="helpDescription">Describe Your Problem</label>
     <textarea id="helpDescription" rows="4"
               placeholder="Explain the issue you're facing..."
               required></textarea>
-
     <button class="go" type="submit">Submit Request</button>
-
     <div style="text-align:center;margin-top:12px">
       <button class="linkb" type="button" onclick="mode('login')">
-        ? Back
+        ← Back
       </button>
     </div>
   </form>
 </div>
-
-
 <div id="approvedResetForm" class="hide">
   <h2 style="margin-top:18px">Create New Password</h2>
   <p class="fine">Your password reset request has been approved. Create your new password below.</p>
-
   <label for="approvedNewPassword">New Password</label>
   <input id="approvedNewPassword" type="password"
          minlength="6" autocomplete="new-password"
          placeholder="At least 6 characters">
-
   <label for="approvedConfirmPassword">Confirm New Password</label>
   <input id="approvedConfirmPassword" type="password"
          minlength="6" autocomplete="new-password"
          placeholder="Re-enter your password">
-
   <button class="go" onclick="completeApprovedPasswordReset()">
     Update Password
   </button>
-
   <p id="approvedResetStatus" style="margin-top:10px"></p>
 </div>
-
     <div id="gArea"><div class="or"><span>or</span></div><div id="gbtn" style="display:flex;justify-content:center"></div>
       <button class="gfb" id="gfb" onclick="toast('Google sign-in is not set up yet. Add your Google Client ID in auth_extra.py.')"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg> Continue with Google</button></div>
     <p class="fine">VaidyaVani explains prescriptions. It does not replace your doctor.</p>
@@ -2979,34 +2544,31 @@ backdrop-filter:blur(12px);
 </section>
 <div id="app" class="hide">
   <header class="top">
-    <div class="logo"><div class="mark">Rx</div><div><b>VaidyaVani</b><small>????? ????</small></div></div>
+    <div class="logo"><div class="mark">Rx</div><div><b>VaidyaVani</b><small>वैद्य वाणी</small></div></div>
     <nav class="tnav" id="tnav"></nav>
     <div class="hr">
-      <button class="sosb" id="sosBtn" onclick="go('t6')" title="Emergency help">?? 108</button>
-      <button class="bell" id="bellBtn" onclick="go('t2')" title="Reminders">??<i id="bc" class="hide">0</i></button>
+      <button class="sosb" id="sosBtn" onclick="go('t6')" title="Emergency help">🚑 108</button>
+      <button class="bell" id="bellBtn" onclick="go('t2')" title="Reminders">🔔<i id="bc" class="hide">0</i></button>
       <div class="me"><button class="meb" id="meb"><span class="av" id="av"></span><span class="mn"><b id="uname"></b><small id="ubadge"></small></span></button>
         <div class="menu hide" id="menu">
   <div class="mi">
     <b id="mname"></b>
     <span id="mrole"></span>
   </div>
-
   <button onclick="go('t8')">
-    <span>??</span> My Profile
+    <span>👤</span> My Profile
   </button>
 <button data-about="1" onclick="go('t11')">
-    <span>?????</span> About Developer
+    <span>👨‍💻</span> About Developer
   </button><button id="passwordHelpMenuBtn" onclick="go('t10')">
-  <span>??</span> Password Reset Help
+  <span>🔐</span> Password Reset Help
 </button>
   <button id="mov" class="hide" onclick="go('t4')">
-    <span>??</span> Programme overview
+    <span>📊</span> Programme overview
   </button>
-
   <div class="menu-divider"></div>
-
   <button class="out" onclick="logout()">
-    <span>?</span> Log out
+    <span>↪</span> Log out
   </button>
 </div>
 </div>
@@ -3017,22 +2579,21 @@ backdrop-filter:blur(12px);
       <div class="card welcome c8"><div><h2 id="hello"></h2><p id="hsub"></p><span class="chip2" id="hdate"></span></div>
         <div class="ring" id="ring" style="--p:0"><b id="rpct">0%</b><small>taken today</small></div>
         <svg class="wecg" viewBox="0 0 800 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40H140l12-4 12 4h60l10-8 8 8h80l12-36 18 62 14-26h90l12-4 12 4h70l14-30 14 50 10-20h120"/></svg></div>
-      <div class="stack c4"><div class="card mini"><div class="ic">?</div><div><small>Next dose</small><b id="nextv">�</b></div></div>
-        <div class="card mini"><div class="ic">??</div><div><small>Prescriptions saved</small><b id="pxn">0</b></div></div></div>
+      <div class="stack c4"><div class="card mini"><div class="ic">⏰</div><div><small>Next dose</small><b id="nextv">—</b></div></div>
+        <div class="card mini"><div class="ic">📄</div><div><small>Prescriptions saved</small><b id="pxn">0</b></div></div></div>
       <div class="card c8"><h3>Today's schedule</h3><div id="tl"></div></div>
       <div class="card c4"><h3>My health readings</h3><div id="vit"></div>
         <div class="vf"><select id="vt" onchange="vsel()"><option value="bp">Blood pressure</option><option value="sugar">Blood sugar</option><option value="wt">Weight</option></select>
           <input id="va" inputmode="decimal" placeholder="Top (systolic)"><input id="vb" inputmode="decimal" placeholder="Bottom (diastolic)"><button class="sm" style="margin:0" onclick="addV()">Save</button></div>
         <p class="fine">Saved on this device. General ranges only; ask your doctor what is right for you.</p></div>
       <div class="tiles c12">
-        <button class="tile" onclick="go('t1')"><span>??</span>Scan prescription<small>Upload and understand</small></button>
-        <button class="tile" onclick="go('t3')"><span>??</span>Ask by voice<small>In your language</small></button>
-        <button class="tile" onclick="go('t5')"><span>??</span>Health library<small>Mother, child, elders</small></button>
-        <button class="tile red" onclick="go('t6')"><span>??</span>Emergency<small>108 and first aid</small></button></div>
+        <button class="tile" onclick="go('t1')"><span>📷</span>Scan prescription<small>Upload and understand</small></button>
+        <button class="tile" onclick="go('t3')"><span>🎤</span>Ask by voice<small>In your language</small></button>
+        <button class="tile" onclick="go('t5')"><span>📚</span>Health library<small>Mother, child, elders</small></button>
+        <button class="tile red" onclick="go('t6')"><span>🚑</span>Emergency<small>108 and first aid</small></button></div>
       <div class="card c6"><h3>Recent prescriptions</h3><div id="px"></div></div>
-      <div class="card tip c6"><h3>Health tip for today</h3><p id="tip"></p><button class="alt" onclick="speak(tipT,tipL)">?? Listen</button></div>
+      <div class="card tip c6"><h3>Health tip for today</h3><p id="tip"></p><button class="alt" onclick="speak(tipT,tipL)">🔊 Listen</button></div>
     </div>
-
     <div id="t1" class="sec hide">
       <div class="card"><h2>Upload a prescription</h2><p style="margin:0 0 10px;color:var(--muted)">Take a clear photo in good light, or choose one from your gallery.</p>
         <div class="drop"><input type="file" id="file" accept="image/*"></div>
@@ -3041,70 +2602,56 @@ backdrop-filter:blur(12px);
     </div>
     <div id="t2" class="sec hide"><div class="card"><h2>Today's medicines</h2><div id="rems"></div><div id="alerts" class="warn hide"></div></div></div>
     <div id="t3" class="sec hide"><div class="card"><h2>Ask a health question</h2>
-      <input id="q" placeholder="Type, or tap Speak"><div class="actions"><button class="alt" onclick="listen()">?? Speak</button><button onclick="ask()">Ask</button></div><div id="ans"></div></div></div>
+      <input id="q" placeholder="Type, or tap Speak"><div class="actions"><button class="alt" onclick="listen()">🎤 Speak</button><button onclick="ask()">Ask</button></div><div id="ans"></div></div></div>
     <div id="t4" class="sec hide">
   <div id="adminDashboardContent">
 <div class="card">
   <h2>Admin Dashboard</h2>
   <p class="muted">Healthcare programme overview and analytics</p>
-
   <div id="stats"></div>
-
 <div class="admin-mini-grid" style="margin-top:14px">
     <div class="card">
       <h3>Doctors</h3>
-      <div id="adminDoctors" class="stat-value">�</div>
+      <div id="adminDoctors" class="stat-value">—</div>
     </div>
-
     <div class="card">
       <h3>Health Workers</h3>
-      <div id="adminWorkers" class="stat-value">�</div>
+      <div id="adminWorkers" class="stat-value">—</div>
     </div>
-
     <div class="card">
       <h3>Administrators</h3>
-      <div id="adminAdmins" class="stat-value">�</div>
+      <div id="adminAdmins" class="stat-value">—</div>
     </div>
-
     <div class="card">
       <h3>Unassigned Patients</h3>
-      <div id="adminUnassigned" class="stat-value">�</div>
+      <div id="adminUnassigned" class="stat-value">—</div>
     </div>
-
     <div class="card">
       <h3>Missed Doses Today</h3>
-      <div id="adminMissed" class="stat-value">�</div>
+      <div id="adminMissed" class="stat-value">—</div>
     </div>
   </div>
 </div>
-
 <div class="admin-analytics-grid" style="margin-top:16px">
-
   <div class="card">
     <h2>Prescription Analytics</h2>
     <div id="adminPrescriptionAnalytics">Loading analytics...</div>
   </div>
-
   <div class="card">
     <h2>Seven-Day Adherence</h2>
     <div id="adminWeeklyAnalytics">Loading weekly activity...</div>
   </div>
-
 </div>
-
 <div class="card" style="margin-top:16px">
   <h2>System Health</h2>
   <p class="muted">Monitor the status of VaidyaVani services.</p>
   <div id="adminSystemHealth">Loading system status...</div>
-
 <div class="card" style="margin-top:16px">
   <h2>Patients Awaiting Assignment</h2>
   <p class="muted">Patients who do not currently have an assigned doctor or health worker.</p>
   <div id="adminUnassignedPatients">Loading patients...</div>
 </div>
-
 </div>
-
 </div>
   <div class="card hide worker-dashboard-card" id="workerPatientPanel">
   <div class="worker-dashboard-heading">
@@ -3115,99 +2662,80 @@ backdrop-filter:blur(12px);
     </div>
     <span class="worker-role-label">Health Worker</span>
   </div>
-
   <div class="worker-summary">
-    <div class="worker-summary-icon">??</div>
+    <div class="worker-summary-icon">👥</div>
     <div>
       <span>My Patients</span>
       <strong id="workerPatientCount">0</strong>
       <small>Currently assigned to you</small>
     </div>
   </div>
-
   <div class="worker-list-heading">
     <h3>Patient Directory</h3>
     <span>Assigned patients</span>
   </div>
-
   <div id="workerPatients">Loading patients...</div>
 </div>
-
 <div class="card hide" id="workerPatientDetails" style="margin-top:16px">
-  <button class="alt" onclick="loadWorkerPatients()">? Back to patients</button>
+  <button class="alt" onclick="loadWorkerPatients()">← Back to patients</button>
   <div id="workerPatientInfo" style="margin-top:18px"></div>
 </div>
-
   <div class="card hide" id="assignmentPanel" style="margin-top:16px">
     <h2>Patient Assignment</h2>
     <p style="color:var(--muted)">Assign patients to healthworkers.</p>
-
     <label for="assignPatient">Select Patient</label>
     <select id="assignPatient">
       <option value="">Loading patients...</option>
     </select>
-
     <label for="assignWorker">Select Healthworker</label>
     <select id="assignWorker">
       <option value="">Loading healthworkers...</option>
     </select>
-
     <button onclick="assignPatientToWorker()">Assign Patient</button>
-
     <h3 style="margin-top:20px">Current Assignments</h3>
     <div id="assignmentList">Loading assignments...</div>
     <hr style="margin:24px 0">
-
 <h2>Doctor Assignment</h2>
 <p style="color:var(--muted)">
   Assign patients to registered doctors.
 </p>
-
 <label for="assignDoctorPatient">Select Patient</label>
 <select id="assignDoctorPatient">
   <option value="">Select patient</option>
 </select>
-
 <label for="assignDoctor">Select Doctor</label>
 <select id="assignDoctor">
   <option value="">Loading doctors...</option>
 </select>
-
 <button onclick="assignPatientToDoctor()">
   Assign to Doctor
 </button>
-
 <h3 style="margin-top:20px">Current Doctor Assignments</h3>
 <div id="doctorAssignmentList">
   Loading assignments...
 </div>
-
 <div class="card" style="margin-top:16px">
-  <h2>?? User Management</h2>
+  <h2>👥 User Management</h2>
   <p style="color:var(--muted)">
     Create accounts and manage registered users.
   </p>
-
   <div class="card" id="createUserSection" style="margin-top:14px">
-  <h3>? Create New Account</h3>
+  <h3>➕ Create New Account</h3>
     <form id="adminCreateUserForm" onsubmit="createAdminUser(event)">
       <div class="grid">
         <div>
           <label>Full Name</label>
           <input id="adminNewName" type="text" placeholder="Enter full name" required>
         </div>
-
         <div>
           <label>Email Address</label>
           <input id="adminNewEmail" type="email" placeholder="Enter email" required>
         </div>
-
         <div>
           <label>Mobile Number</label>
           <input id="adminNewPhone" type="tel" maxlength="10"
                  pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number" required>
         </div>
-
         <div>
           <label>Account Role</label>
           <select id="adminNewRole" required>
@@ -3216,35 +2744,29 @@ backdrop-filter:blur(12px);
             <option value="worker">Health Worker</option>
           </select>
         </div>
-
         <div>
           <label>Password</label>
           <input id="adminNewPassword" type="password"
                  minlength="6" placeholder="Minimum 6 characters" required>
         </div>
-
         <div>
           <label>Confirm Password</label>
           <input id="adminConfirmPassword" type="password"
                  minlength="6" placeholder="Re-enter password" required>
         </div>
       </div>
-
       <button type="submit" style="margin-top:14px">
         Create Account
       </button>
     </form>
-
     <p id="adminCreateMessage" style="margin-top:10px"></p>
   </div>
-
   <div style="margin-top:20px">
     <h3>Registered Users</h3>
     <div id="adminUsers" class="admin-users-grid">Loading users...</div>
   </div>
-
   <div style="margin-top:20px">
-    <h3>?? Password Reset Requests</h3>
+    <h3>🔐 Password Reset Requests</h3>
     <div id="adminResetRequests">Loading requests...</div>
   </div>
   <div class="card" id="supportRequestPanel" style="margin-top:20px">
@@ -3263,7 +2785,7 @@ backdrop-filter:blur(12px);
 <input
   type="text"
   id="supportSearch"
-  placeholder="?? Search by name, mobile, ticket ID or category..."
+  placeholder="Search by name, mobile, ticket ID or category..."
   oninput="filterSupportRequests()"
   style="display:block;width:100%;max-width:450px;margin:16px auto"
 >
@@ -3272,35 +2794,29 @@ backdrop-filter:blur(12px);
   </div>
 </div>
 </div>
-
   </div>
 </div>
     <div id="t5" class="sec hide"><h2 style="font-size:28px;margin-bottom:12px">Health library</h2><div class="cats" id="cats"></div><div class="libg" id="lib"></div></div>
     <div id="t6" class="sec hide"><h2 style="font-size:28px;margin-bottom:12px">Emergency help</h2>
       <div class="calls"><a class="call" href="tel:108">Ambulance<b>108</b></a><a class="call" href="tel:112">All emergencies<b>112</b></a>
         <a class="call alt2" href="tel:102">Mother and baby<b>102</b></a><a class="call alt2" href="tel:1098">Childline<b>1098</b></a></div>
-      <a class="call alt2" style="margin-bottom:14px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/hospital+near+me">?? Find the nearest hospital on the map</a>
+      <a class="call alt2" style="margin-bottom:14px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/hospital+near+me">📍 Find the nearest hospital on the map</a>
       <h3 style="font-size:22px;margin-bottom:8px">First aid</h3><div id="fa"></div>
       <div class="warn">First aid is only for the first few minutes. Call 108 or go to a hospital for anything serious.</div></div>
       <div id="t7" class="sec hide">
-
   <div class="card">
     <span style="color:var(--teal);font-size:13px;font-weight:700;letter-spacing:1px">
       ABOUT VAIDYAVANI
     </span>
-
     <h2 style="margin-top:8px">Healthcare guidance, made easier to understand.</h2>
-
     <p style="color:var(--muted);margin-top:10px">
       VaidyaVani is a digital healthcare support platform that helps people
       understand prescriptions, manage medicines, and stay connected with
       their healthcare team.
     </p>
   </div>
-
   <div class="card">
     <h3>What VaidyaVani offers</h3>
-
     <ul style="padding-left:22px;line-height:2">
       <li>
         <strong>Prescription understanding:</strong>
@@ -3320,7 +2836,6 @@ backdrop-filter:blur(12px);
       </li>
     </ul>
   </div>
-
   <div class="card">
     <h3>Our purpose</h3>
     <p style="color:var(--muted)">
@@ -3328,24 +2843,18 @@ backdrop-filter:blur(12px);
       understandable, and easier to act on.
     </p>
   </div>
-
 </div>
-
-  
 <div id="t8" class="sec hide">
 <div class="card profile-layout">
-
   <div class="profile-visual">
     <img id="profileRoleImage"
          src="/static/images/doctor-profile.png"
          alt="Healthcare profile illustration">
-
     <div class="profile-image-text">
       <h2 id="profileImageHeading">Your Health,<br>Our Priority</h2>
-      <p id="profileImageSubtext">? Care � Connect � Heal</p>
+      <p id="profileImageSubtext">♡ Care • Connect • Heal</p>
     </div>
   </div>
-
   <div class="profile-content">
     <div class="profile-heading-row">
   <div>
@@ -3364,16 +2873,12 @@ backdrop-filter:blur(12px);
   </div>
 </div>
     <form id="profileForm" onsubmit="saveProfile(event)">
-
       <label>Full Name</label>
       <input id="profileName" type="text" required>
-
       <label>Phone Number</label>
       <input id="profilePhone" type="tel" required>
-
       <label>Date of Birth</label>
       <input id="profileDob" type="date">
-
       <label>Gender</label>
       <select id="profileSex">
         <option value="">Select Gender</option>
@@ -3381,7 +2886,6 @@ backdrop-filter:blur(12px);
         <option value="Female">Female</option>
         <option value="Other">Other</option>
       </select>
-
       <label>Blood Group</label>
       <select id="profileBlood">
         <option value="">Select Blood Group</option>
@@ -3394,7 +2898,6 @@ backdrop-filter:blur(12px);
         <option value="O+">O+</option>
         <option value="O-">O-</option>
       </select>
-
       <label>Address</label>
 <input
   id="profileAddress"
@@ -3402,35 +2905,25 @@ backdrop-filter:blur(12px);
   placeholder="Enter your full address"
   autocomplete="street-address"
 >
-
       <button type="submit">Save Profile</button>
     </form>
   </div>
-
 </div>
-
-
-
-
 </div>
 <div id="t10" class="sec hide">
   <div class="card">
-    <h2>?? Password Reset Help</h2>
+    <h2>🔐 Password Reset Help</h2>
     <p style="color:var(--muted)">
       Send a request to the administrator for password reset assistance.
     </p>
-
     <form id="passwordHelpForm" onsubmit="requestPasswordHelp(event)">
       <label>Reason (optional)</label>
       <textarea id="passwordHelpMessage" rows="3"
         maxlength="500"
         placeholder="Explain your password reset issue..."></textarea>
-
       <button type="submit">Send Request to Admin</button>
     </form>
-
     <p id="passwordHelpStatus" style="margin-top:10px"></p>
-
     <div id="myPasswordResetRequests" style="margin-top:16px">
       <p style="color:var(--muted)">
         Your password reset request status will appear here.
@@ -3438,56 +2931,44 @@ backdrop-filter:blur(12px);
     </div>
   </div>
 </div>
-
 <div id="t9" class="sec hide">
-
   <div id="doctorPatientList">
-
     <div class="card">
-      <h2>?? Doctor Dashboard</h2>
+      <h2>🩺 Doctor Dashboard</h2>
       <p style="color:var(--muted)">
         Monitor assigned patients, medication adherence and patient health.
       </p>
     </div>
-
     <div class="grid" style="margin-top:16px">
-
       <div class="card">
         <p style="color:var(--muted)">Assigned Patients</p>
-        <h2 id="doctorTotalPatients">�</h2>
+        <h2 id="doctorTotalPatients">—</h2>
         <span class="chip">Your patients</span>
       </div>
-
       <div class="card">
         <p style="color:var(--muted)">Needs Attention</p>
-        <h2 id="doctorAttentionPatients">�</h2>
+        <h2 id="doctorAttentionPatients">—</h2>
         <span class="chip">Patients with missed doses</span>
       </div>
-
       <div class="card">
         <p style="color:var(--muted)">Scheduled Doses</p>
-        <h2 id="doctorTotalDoses">�</h2>
+        <h2 id="doctorTotalDoses">—</h2>
         <span class="chip">Today's reminders</span>
       </div>
-
       <div class="card">
         <p style="color:var(--muted)">Doses Taken</p>
-        <h2 id="doctorTakenDoses">�</h2>
+        <h2 id="doctorTakenDoses">—</h2>
         <span class="chip">Today's adherence</span>
       </div>
-
     </div>
-
     <div class="card" style="margin-top:16px">
       <h3>Medication Adherence</h3>
       <div id="doctorAdherenceChart">
         Loading adherence analytics...
       </div>
     </div>
-
     <div class="card" style="margin-top:16px">
   <h3>Assigned Patients</h3>
-
   <div class="doctor-patient-tools">
     <input
       type="text"
@@ -3495,20 +2976,17 @@ backdrop-filter:blur(12px);
       placeholder="Search patient name or ID..."
       oninput="filterDoctorPatients()"
     >
-
     <div class="doctor-filter-buttons">
       <button class="sm doctor-filter active"
         data-filter="all"
         onclick="setDoctorPatientFilter('all',this)">
         All
       </button>
-
       <button class="sm doctor-filter"
         data-filter="attention"
         onclick="setDoctorPatientFilter('attention',this)">
         Needs Attention
       </button>
-
       <button class="sm doctor-filter"
         data-filter="good"
         onclick="setDoctorPatientFilter('good',this)">
@@ -3516,21 +2994,16 @@ backdrop-filter:blur(12px);
       </button>
     </div>
   </div>
-
   <div id="doctorPatients">Loading assigned patients...</div>
 </div>
-
   </div>
-
   <div class="card hide" id="doctorPatientDetails" style="margin-top:16px">
     <button class="doctor-back-btn" onclick="loadDoctorPatients()">
-  <span>?</span> Back
+  <span>←</span> Back
 </button>
     <div id="doctorPatientInfo" style="margin-top:18px"></div>
   </div>
-
 </div>
-
   </main>
   <nav class="bar" id="bnav"></nav>
   <div class="morepanel hide" id="morepanel" role="menu" aria-label="More sections"></div>
@@ -3546,37 +3019,29 @@ let S=JSON.parse(localStorage.getItem("vv")||"null"),role="patient",UID=0,lastSu
 const hdr=()=>({Authorization:"Bearer "+S.token});
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const RN={patient:"Patient",doctor:"Doctor",worker:"Health worker",admin:"Admin"};
-
 const NAV = [
-  ["t0", "??", "Home"],
-  ["t1", "??", "Prescription"],
-  ["t2", "?", "Reminders"],
-  ["t3", "??", "Ask"],
-  ["t5", "??", "Learn"],
-  ["t6", "??", "Emergency"],
-
-  ["t4", "??", "Overview"],
-  ["t9", "??", "Dashboard"],
-  ["doc-patients", "??", "My Patients"],
-  ["doc-prescriptions", "??", "Prescriptions"],
-  ["doc-adherence", "??", "Adherence"],
-  ["doc-notifications", "??", "Notifications"],
-  ["t8", "??", "Profile"],
-  ["t7", "??", "About Us"]
+  ["t0", "🏠", "Home"],
+  ["t1", "📄", "Prescription"],
+  ["t2", "⏰", "Reminders"],
+  ["t3", "💬", "Ask"],
+  ["t5", "📚", "Learn"],
+  ["t6", "🚑", "Emergency"],
+  ["t4", "📊", "Overview"],
+  ["t9", "🩺", "Dashboard"],
+  ["doc-patients", "👥", "My Patients"],
+  ["doc-prescriptions", "📋", "Prescriptions"],
+  ["doc-adherence", "📈", "Adherence"],
+  ["doc-notifications", "🔔", "Notifications"],
+  ["t8", "👤", "Profile"],
+  ["t7", "ℹ️", "About Us"]
 ];
-
-// Roles that may open the Overview. buildNav() and go() both use this one list,
 const OVERVIEW_ROLES = ["admin", "worker"];
 const canOverview = () => !!S && OVERVIEW_ROLES.includes(S.role);
-
-// Tabs shown in the phone bottom bar. Everything else goes into the "More" menu.
 const BAR_MAIN = ["t0", "t1", "t2", "t3", "t5"];
-
-const LBL={taken:"? Taken",missed:"Missed",due:"Take now",upcoming:"Later today"};
+const LBL={taken:"✔ Taken",missed:"Missed",due:"Take now",upcoming:"Later today"};
 function toast(m){const t=$("toast");t.textContent=m;t.classList.remove("hide");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.add("hide"),4500)}
 async function api(url,opt={}){const r=await fetch(url,opt);const d=await r.json().catch(()=>({}));
   if(!r.ok){toast(d.detail||"Something went wrong. Please try again.");throw d} return d}
-
 async function submitHelpRequest() {
   const payload = {
     name: $("helpName").value.trim(),
@@ -3585,28 +3050,22 @@ async function submitHelpRequest() {
     category: $("helpCategory").value,
     description: $("helpDescription").value.trim()
   };
-
   const btn = document.querySelector("#helpRequestForm button[type='submit']");
   btn.disabled = true;
   btn.textContent = "Submitting...";
-
   try {
     const response = await fetch("/api/support", {
       method: "POST",
       headers: {"Content-Type": "application/json"},
       body: JSON.stringify(payload)
     });
-
     const data = await response.json();
-
     if (!response.ok) {
       throw new Error(data.detail || "Unable to submit request");
     }
-
     toast("Support request submitted successfully!");
     $("helpRequestForm").reset();
     mode("login");
-
   } catch (error) {
     toast(error.message || "Something went wrong. Please try again.");
   } finally {
@@ -3614,27 +3073,21 @@ async function submitHelpRequest() {
     btn.textContent = "Submit Request";
   }
 }
-/* ---- auth ---- */
-
 function mode(m) {
   ["Login", "Reg", "Forgot", "Help"].forEach(k =>
     $("f" + k).classList.toggle("hide", k.toLowerCase() !== m)
   );
-
 $("gArea").classList.toggle("hide", m === "forgot" || m === "help");
   $("sLogin").classList.toggle("on", m === "login");
   $("sReg").classList.toggle("on", m === "reg");
-
   $("sLogin").classList.toggle("hide", m === "help");
   $("sReg").classList.toggle("hide", m === "help");
-
   if (m === "forgot") {
     $("fp2").classList.add("hide");
     $("demo").classList.add("hide");
     $("fpb").textContent = "Send code";
     $("fph").value = $("lp").value;
   }
-
   if (m === "reg") {
     $("regOtpBox").classList.add("hide");
     $("regBtn").classList.remove("hide");
@@ -3650,7 +3103,6 @@ async function forgotStep() {
         identifier: $("fph").value.trim()
       })
     });
-
     $("fp2").classList.remove("hide");
     $("fpb").textContent = "Reset password";
     toast("If an account exists, a verification code has been sent to its email.");
@@ -3664,7 +3116,6 @@ async function forgotStep() {
         new_password: $("fpn").value
       })
     });
-
     $("lp").value = $("fph").value.trim();
     $("lw").value = "";
     $("fpo").value = "";
@@ -3673,15 +3124,12 @@ async function forgotStep() {
     toast("Password changed. Please log in.");
   }
 }
-
 async function onGoogle(resp) {
   const reg = !$("fReg").classList.contains("hide");
   let language = "Hindi", lang_code = "hi-IN";
-
   if (reg) {
     [language, lang_code] = $("rl").value.split("|");
   }
-
   S = await api("/api/google", {
     method: "POST",
     headers: {"Content-Type": "application/json"},
@@ -3692,47 +3140,37 @@ async function onGoogle(resp) {
       lang_code
     })
   });
-
   localStorage.setItem("vv", JSON.stringify(S));
-
 show();
 toast("Signed in successfully.");
 }
-
 const approvedToken = new URLSearchParams(window.location.search)
   .get("approved_reset");
-
 if (approvedToken) {
   $("auth").classList.remove("hide");
   $("app").classList.add("hide");
   document.body.classList.remove("inapp");
-
   $("fLogin").classList.add("hide");
   $("fReg").classList.add("hide");
   $("fForgot").classList.add("hide");
   $("gArea").classList.add("hide");
-
   $("approvedResetForm").classList.remove("hide");
   $("approvedResetStatus").textContent =
     "Enter and confirm your new password.";
 }
-
 if (!S) {
   fetch("/api/config")
     .then(r => r.json())
     .then(c => {
       if (!c.google_client_id) return;
-
       const sc = document.createElement("script");
       sc.src = "https://accounts.google.com/gsi/client";
       sc.async = true;
-
       sc.onload = () => {
         google.accounts.id.initialize({
           client_id: c.google_client_id,
           callback: onGoogle
         });
-
         google.accounts.id.renderButton($("gbtn"), {
           theme: "outline",
           size: "large",
@@ -3740,15 +3178,12 @@ if (!S) {
           text: "continue_with",
           width: Math.min(360, Math.max(220, $("gArea").clientWidth))
         });
-
         $("gfb").classList.add("hide");
       };
-
       document.head.appendChild(sc);
     })
     .catch(() => {});
 }
-
 document.querySelectorAll(".role").forEach(b => {
   b.onclick = () => {
     role = b.dataset.r;
@@ -3758,11 +3193,8 @@ document.querySelectorAll(".role").forEach(b => {
     $("cg").classList.toggle("hide", role !== "patient");
   };
 });
-
-// Stage 1: send registration OTP.
 async function register() {
   const [language, lang_code] = $("rl").value.split("|");
-
   const payload = {
     name: $("rn").value.trim(),
     phone: $("rp").value.trim(),
@@ -3773,22 +3205,17 @@ async function register() {
     caregiver: $("rc").value.trim(),
     role: "patient"
   };
-
   await api("/api/register/send-otp", {
     method: "POST",
     headers: {"Content-Type": "application/json"},
     body: JSON.stringify(payload)
   });
-
   $("regOtpBox").classList.remove("hide");
   $("regBtn").classList.add("hide");
   toast("Verification code sent. Check your email.");
 }
-
-// Stage 2: verify OTP and create account.
 async function verifyRegistration() {
   const email = $("re").value.trim();
-
   await api("/api/register/verify-otp", {
     method: "POST",
     headers: {"Content-Type": "application/json"},
@@ -3797,17 +3224,14 @@ async function verifyRegistration() {
       otp: $("regOtp").value.trim()
     })
   });
-
   $("lp").value = email;
   $("lw").value = "";
   $("regOtp").value = "";
   mode("login");
   toast("Email verified! Account created. Please log in.");
 }
-
 async function login(){S=await api("/api/signin",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({identifier:$("lp").value.trim(),password:$("lw").value})});localStorage.setItem("vv",JSON.stringify(S));show()}
 function logout(){localStorage.removeItem("vv");location.reload()}
-// Open and close the profile dropdown menu
 $("meb").addEventListener("click", function () {
   $("menu").classList.toggle("hide");
 });
@@ -3817,7 +3241,6 @@ function updatePasswordHelpMenu() {
     btn.classList.toggle("hide", !S || S.role === "admin");
   }
 }
-// Close the phone "More" menu when tapping anywhere outside it
 document.addEventListener("click", function (e) {
   if (!e.target.closest("#morepanel, #morebtn")) {
     $("morepanel").classList.add("hide");
@@ -3825,15 +3248,13 @@ document.addEventListener("click", function (e) {
     if (mb) mb.setAttribute("aria-expanded", "false");
   }
 });
-
-/* ---- shell ---- */
 let remRefreshTimer = null;
 function show(){if(!S)return;
   try{UID=JSON.parse(atob(S.token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).uid}catch(e){UID=0}
   $("auth").classList.add("hide");document.body.classList.add("inapp");$("app").classList.remove("hide");
   const nm=(S.role==="doctor"?"Dr. ":"")+S.name;
   $("av").textContent=(S.name.trim()[0]||"U").toUpperCase();$("uname").textContent=nm;$("ubadge").textContent=RN[S.role]||S.role;
-  $("mname").textContent=nm;$("mrole").textContent=(RN[S.role]||S.role)+" � ?? "+S.language;
+  $("mname").textContent=nm;$("mrole").textContent=(RN[S.role]||S.role)+" · 🌐 "+S.language;
 updatePasswordHelpMenu();
 $("bellBtn").classList.toggle("hide", !["patient"].includes(S.role));
 $("sosBtn").classList.toggle("hide", !["patient"].includes(S.role));
@@ -3845,14 +3266,10 @@ renderPx();
 renderLib();
 renderFA();
 loadRems();
-
 if (!remRefreshTimer) {
   remRefreshTimer = setInterval(loadRems, 30000);
 }
 }
-
-
-
 function buildNav() {
   const ROLE_NAV = {
     patient: ["t0", "t1", "t2", "t3", "t5", "t6", "t8", "t7"],
@@ -3868,33 +3285,27 @@ function buildNav() {
     ],
     admin: ["t4", "t8", "t7"]
   };
-
   const allowedTabs = ROLE_NAV[S.role] || [];
   const items = NAV.filter(n => allowedTabs.includes(n[0]));
-
-  // Laptop navigation
   $("tnav").innerHTML = items.map(n =>
   `<button type="button" data-t="${n[0]}">${n[1]} ${n[2]}</button>`
 ).join("");
-
 if (S.role === "admin") {
   $("tnav").innerHTML += `
     <button type="button" onclick="openHelpSupport()">
-      ?? Help & Support
+      🆘 Help & Support
     </button>
     <button type="button" onclick="scrollToAdminSection('adminResetRequests')">
-      ?? Password Reset Requests
+      🔐 Password Reset Requests
     </button>
     <button type="button" onclick="scrollToAdminSection('adminUsers')">
-      ?? User Management
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#B7791F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:7px"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>User Management
     </button>
     <button type="button" onclick="scrollToAdminSection('createUserSection')">
-      ? Create User
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0E7C7B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:7px"><path d="M15 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6m-3-3h6"/></svg>Create User
     </button>
   `;
 }
-
-  // Phone bottom navigation
   const mobileMain = S.role === "patient"
     ? ["t0", "t1", "t2", "t3", "t8"]
     : S.role === "doctor"
@@ -3902,34 +3313,25 @@ if (S.role === "admin") {
       : S.role === "admin"
         ? ["t4", "admin-create", "admin-users", "admin-resets", "admin-help"]
         : BAR_MAIN;
-
   const barItems = items.filter(n => mobileMain.includes(n[0]));
-
   if (S.role === "admin") {
     barItems.push(
       ["admin-create", "?", "Create"],
-      ["admin-users", "??", "Users"],
-      ["admin-resets", "??", "Resets"],
-      ["admin-help", "??", "Help"]
+      ["admin-users", "👥", "Users"],
+      ["admin-resets", "🔐", "Resets"],
+      ["admin-help", "🆘", "Help"]
     );
   }
-
   const moreItems = items.filter(n => !mobileMain.includes(n[0]));
-
   $("bnav").innerHTML = barItems.map(n =>
     `<button type="button" data-t="${n[0]}"><span>${n[1]}</span>${n[2]}</button>`
   ).join("") + (moreItems.length
-    ? `<button type="button" id="morebtn" aria-haspopup="true" aria-expanded="false"><span>?</span>More</button>`
+    ? `<button type="button" id="morebtn" aria-haspopup="true" aria-expanded="false"><span>☰</span>More</button>`
     : "");
-
-  // Remaining tabs in More
   $("morepanel").innerHTML = moreItems.map(n =>
     `<button type="button" role="menuitem" data-t="${n[0]}"><span>${n[1]}</span>${n[2]}</button>`
   ).join("");
-
   $("morepanel").classList.add("hide");
-
-  // Navigation click handling
   document.querySelectorAll(
     "#tnav button[data-t], #bnav button[data-t], #morepanel button[data-t]"
   ).forEach(b => {
@@ -3940,7 +3342,6 @@ if (S.role === "admin") {
         "admin-resets": "adminResetRequests",
         "admin-help": "supportRequestPanel"
       };
-
       if (actions[b.dataset.t]) {
         scrollToAdminSection(actions[b.dataset.t]);
       } else {
@@ -3948,37 +3349,27 @@ if (S.role === "admin") {
       }
     };
   });
-
-  // More menu toggle
   const mb = $("morebtn");
-
   if (mb) {
     mb.onclick = () => {
       const closed = $("morepanel").classList.toggle("hide");
       mb.setAttribute("aria-expanded", String(!closed));
     };
   }
-
   $("mov").classList.toggle("hide", !canOverview());
-
-  // Default dashboard
   const defaultTab = {
     patient: "t0",
     doctor: "t9",
     worker: "t4",
     admin: "t4"
   };
-
   go(defaultTab[S.role] || "t0");
 }
-
 async function scrollToAdminSection(id) {
   if (S.role !== "admin") return;
-
   window.adminSectionNavigation = true;
   go("t4");
   window.adminSectionNavigation = false;
-
   await Promise.all([
     loadStats(),
     loadAssignmentPanel(),
@@ -3986,19 +3377,15 @@ async function scrollToAdminSection(id) {
     loadSupportRequests(),
     loadResetRequests()
   ]);
-
   requestAnimationFrame(() => {
     const element = document.getElementById(id);
     if (!element) return;
-
     const headerHeight =
       document.querySelector("header.top")?.getBoundingClientRect().height || 0;
-
     const position =
       element.getBoundingClientRect().top +
       window.scrollY -
       headerHeight - 16;
-
     window.scrollTo({
       top: Math.max(0, position),
       behavior: "smooth"
@@ -4014,14 +3401,12 @@ function openHelpSupport() {
 }
 function go(t) {
   const navKey = t;
-
   const doctorNavTargets = {
     "doc-patients": "doctorPatients",
     "doc-prescriptions": "doctorPatients",
     "doc-adherence": "doctorAdherenceChart",
     "doc-notifications": "doctorHealthAlerts"
   };
-
   if (navKey.startsWith("doc-")) {
     if (S.role !== "doctor") {
       return toast("You are not authorized to access this section.");
@@ -4031,28 +3416,21 @@ function go(t) {
   if (t === "t4" && !canOverview()) {
     return toast("You are not authorized to access this section.");
   }
-
   if (t === "t9" && S.role !== "doctor") {
     return toast("You are not authorized to access this section.");
   }
-  
-
   document.querySelectorAll("#tnav button,#bnav button,#morepanel button")
     .forEach(x => x.classList.toggle("on", x.dataset.t === navKey));
-
-  // Highlight "More" when the open tab lives inside the More menu
   const mb = $("morebtn");
   if (mb) {
     mb.classList.toggle("on", !!$("morepanel").querySelector(`[data-t="${navKey}"]`));
     mb.setAttribute("aria-expanded", "false");
   }
   $("morepanel").classList.add("hide");
-
 const pageSections = [
   "t0","t1","t2","t3","t4","t5",
   "t6","t7","t8","t9","t10","t11"
 ];
-
 pageSections.forEach(id => {
   const section = $(id);
   if (section) {
@@ -4066,14 +3444,12 @@ pageSections.forEach(id => {
     if (doctorNavTargets[navKey]) {
     setTimeout(() => {
       const target = $(doctorNavTargets[navKey]);
-
       if (target) {
         target.scrollIntoView({
           behavior: "smooth",
           block: "start"
         });
       }
-
       if (navKey === "doc-prescriptions") {
         toast("Select a patient and choose View Details to see prescription history.");
       }
@@ -4083,14 +3459,11 @@ pageSections.forEach(id => {
   if (t === "t0" && S.role !== "admin") {
   loadMyPasswordResetRequests();
 }
-
   if (t === "t4") {
   $("adminDashboardContent").classList.toggle("hide", S.role !== "admin");
   $("assignmentPanel").classList.toggle("hide", S.role !== "admin");
-
   $("workerPatientPanel").classList.toggle("hide", S.role !== "worker");
   $("workerPatientDetails").classList.add("hide");
-
   if (S.role === "admin" && !window.adminSectionNavigation) {
   loadStats();
   loadAssignmentPanel();
@@ -4098,42 +3471,36 @@ pageSections.forEach(id => {
   loadSupportRequests();
   loadResetRequests();
 }
-
   if (S.role === "worker") {
     loadWorkerPatients();
   }
 }
-
   if (t === "t8") loadProfile();
 if (t === "t10") loadMyPasswordResetRequests();
   if (t === "t9" && S.role === "doctor") {
     loadDoctorPatients();
   }
 }
-
-
-const TIPS=[["Wash hands with soap for 20 seconds before eating and after using the toilet.","???? ?? ???? ?? ??? ?? ??? ????? ?? 20 ????? ?? ??? ?????"],
-["Drink clean, boiled or filtered water to stay safe from stomach infections.","??? ?? ??????? ?? ???? ?? ??? ???, ???? ?? ??? ??? ???? ?????"],
-["Finish the full course of antibiotics, even if you feel better.","????? ????? ???? ?? ?? ??????????? ?? ???? ????? ???? ?????"],
-["Pregnant women should attend every check-up and take iron and folic acid as advised.","??????? ??????? ??? ???? ?????? ?? ???? ?????? ???? ? ????? ???? ????"],
-["Keep medicines away from children, in a cool and dry place.","??????? ?????? ?? ????? ?? ???, ???? ?? ???? ??? ?? ?????"],
-["For chest pain, heavy bleeding or trouble breathing, call 108 at once.","???? ??? ????, ?????? ??? ???? ?? ???? ?? ????? ??? ????? 108 ?? ??? ?????"]];
+const TIPS=[["Wash hands with soap for 20 seconds before eating and after using the toilet.","खाने से पहले और शौच के बाद साबुन से 20 सेकंड तक हाथ धोएं।"],
+["Drink clean, boiled or filtered water to stay safe from stomach infections.","पेट के संक्रमण से बचने के लिए साफ, उबला या छना हुआ पानी पिएं।"],
+["Finish the full course of antibiotics, even if you feel better.","बेहतर महसूस होने पर भी एंटीबायोटिक का पूरा कोर्स पूरा करें।"],
+["Pregnant women should attend every check-up and take iron and folic acid as advised.","गर्भवती महिलाएं सभी जांच करवाएं और सलाह अनुसार आयरन व फोलिक एसिड लें।"],
+["Keep medicines away from children, in a cool and dry place.","दवाइयां बच्चों की पहुंच से दूर, ठंडी और सूखी जगह पर रखें।"],
+["For chest pain, heavy bleeding or trouble breathing, call 108 at once.","सीने में दर्द, ज्यादा खून बहने या सांस की तकलीफ में तुरंत 108 पर कॉल करें।"]];
 function setHome(){const hi=S.language==="Hindi",t=TIPS[Math.floor(Date.now()/864e5)%TIPS.length],h=new Date().getHours();
   tipT=hi?t[1]:t[0];tipL=hi?"hi-IN":"en-IN";$("tip").textContent=tipT;
   $("hello").textContent=(h<12?"Good morning, ":h<17?"Good afternoon, ":"Good evening, ")+(S.role==="doctor"?"Dr. ":"")+S.name;
   $("hdate").textContent=new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"})}
-function rowsHTML(rs){return rs.length?`<div class="tl">`+rs.map(r=>`<div class="tr"><span class="dot d-${r.status}">${r.status==="taken"?"?":""}</span><div class="tb"><b>${esc(r.medicine)}</b><span class="tm">${esc(r.time)}</span><br><span class="tag t-${r.status}">${LBL[r.status]}</span>${r.status==="due"||r.status==="missed"?`<button class="sm" onclick="took(${r.id})">I took it</button>`:""}</div></div>`).join("")+`</div>`
+function rowsHTML(rs){return rs.length?`<div class="tl">`+rs.map(r=>`<div class="tr"><span class="dot d-${r.status}">${r.status==="taken"?"✓":""}</span><div class="tb"><b>${esc(r.medicine)}</b><span class="tm">${esc(r.time)}</span><br><span class="tag t-${r.status}">${LBL[r.status]}</span>${r.status==="due"||r.status==="missed"?`<button class="sm" onclick="took(${r.id})">I took it</button>`:""}</div></div>`).join("")+`</div>`
   :`<p class="empty">No medicines scheduled yet. <a href="#" onclick="go('t1');return false">Upload a prescription</a> to create your schedule.</p>`}
 function homeSum(rs){const n=rs.length,k=rs.filter(r=>r.status==="taken").length,p=n?Math.round(100*k/n):0;
   $("ring").style.setProperty("--p",p);$("rpct").textContent=p+"%";
   const due=rs.find(r=>r.status==="due"),nx=rs.find(r=>r.status==="upcoming"),miss=rs.filter(r=>r.status==="missed").length;
   $("hsub").textContent=!n?"Upload a prescription to build your medicine schedule.":k===n?"All of today's medicines are done. Well done!":`${n-k} of ${n} doses still to go today.`;
-  $("nextv").textContent=due?"Now":nx?nx.time:n?"Done":"�";
+  $("nextv").textContent=due?"Now":nx?nx.time:n?"Done":"—";
   const bc=(rs.filter(r=>r.status==="due").length)+miss;$("bc").textContent=bc;$("bc").classList.toggle("hide",!bc);
   $("tl").innerHTML=rowsHTML(rs);$("rems").innerHTML=rowsHTML(rs)}
-
-/* ---- readings (saved in this browser) ---- */
-const VT={bp:["Blood pressure","mmHg","??"],sugar:["Blood sugar","mg/dL","??"],wt:["Weight","kg","??"]};
+const VT={bp:["Blood pressure","mmHg","🩸"],sugar:["Blood sugar","mg/dL","🍬"],wt:["Weight","kg","⚖️"]};
 const vk=()=>"vv_v_"+UID,getV=()=>JSON.parse(localStorage.getItem(vk())||"[]");
 function vsel(){const bp=$("vt").value==="bp";$("vb").classList.toggle("hide",!bp);$("va").placeholder=bp?"Top (systolic)":VT[$("vt").value][1]}
 function addV(){const t=$("vt").value,a=$("va").value.trim(),b=$("vb").value.trim();if(!a||(t==="bp"&&!b))return toast("Please enter the reading first.");
@@ -4146,48 +3513,40 @@ function renderV(){const all=getV();let h="";
   for(const t in VT){const l=all.filter(x=>x.t===t);if(!l.length)continue;const r=l[l.length-1],s=vst(t,r);
     h+=`<div class="vrow"><span style="font-size:22px">${VT[t][2]}</span><div class="vn">${VT[t][0]}<small>${new Date(r.d).toLocaleDateString("en-IN",{day:"numeric",month:"short"})}</small></div>${spark(l.slice(-8).map(x=>x.a))}<div style="text-align:right"><b>${t==="bp"?r.a+"/"+r.b:r.a}</b> <small>${VT[t][1]}</small>${s?`<br><span class="pill p-${s[1]}">${s[0]}</span>`:""}</div></div>`}
   $("vit").innerHTML=h||`<p class="empty">No readings yet. Add your first one below.</p>`}
-
-/* ---- prescriptions (history kept in this browser) ---- */
 const pk=()=>"vv_p_"+UID,getP=()=>JSON.parse(localStorage.getItem(pk())||"[]");
 function savePx(d){const l=getP();l.unshift({...d,at:Date.now()});localStorage.setItem(pk(),JSON.stringify(l.slice(0,10)));renderPx()}
 function renderPx(){const l=getP();$("pxn").textContent=l.length;
-  $("px").innerHTML=l.length?l.slice(0,4).map((p,i)=>`<div class="pxr"><span class="ic">??</span><div><b>${esc(p.diagnosis||"Prescription")}</b><br><small>${new Date(p.at).toLocaleDateString("en-IN",{day:"numeric",month:"short"})} � ${(p.medicines||[]).length} medicines</small></div><button class="sm alt" onclick="viewPx(${i})">View</button></div>`).join("")
+  $("px").innerHTML=l.length?l.slice(0,4).map((p,i)=>`<div class="pxr"><span class="ic">📄</span><div><b>${esc(p.diagnosis||"Prescription")}</b><br><small>${new Date(p.at).toLocaleDateString("en-IN",{day:"numeric",month:"short"})} · ${(p.medicines||[]).length} medicines</small></div><button class="sm alt" onclick="viewPx(${i})">View</button></div>`).join("")
   :`<p class="empty">Nothing here yet. Your explained prescriptions will appear here.</p>`}
 function viewPx(i){render(getP()[i]);go("t1")}
 async function upload(){const f=$("file").files[0];if(!f)return toast("Please choose a prescription photo first.");
-  const b=$("goBtn");b.disabled=true;b.textContent="Reading your prescription�";const fd=new FormData();fd.append("file",f);
+  const b=$("goBtn");b.disabled=true;b.textContent="Reading your prescription…";const fd=new FormData();fd.append("file",f);
   try{const d=await api("/api/prescriptions",{method:"POST",headers:hdr(),body:fd});render(d);if(d.readable!==false&&d.confidence!=="low")savePx(d);loadRems()}
   finally{b.disabled=false;b.textContent="Explain this prescription"}}
 function render(d){lastSummary=d.summary||"";
   if(d.readable===false||d.confidence==="low"){$("result").innerHTML=`<div class="warn"><b>We could not read this clearly.</b> Please take a sharper photo in good light, or show it to your health worker.</div>`;return}
   $("result").innerHTML=`<div class="pad"><div class="rx">Rx</div><h2>${esc(d.diagnosis||"Your prescription")}</h2><div class="sum"><p>${esc(d.summary)}</p></div>
-   <div class="actions"><button onclick="speak(lastSummary)">?? Listen</button><button class="alt" onclick="speechSynthesis.cancel()">Stop</button></div>
-   ${(d.medicines||[]).map(m=>`<div class="med"><b>?? ${esc(m.name)}</b> <span style="color:var(--muted)">${esc(m.dose)}</span><br>${esc(m.simple_explanation)}<br>${(m.times||[]).map(t=>`<span class="chip">? ${esc(t)}</span>`).join("")}<span class="chip">${esc(m.days)} days</span><span class="chip">${esc(m.with_food)} food</span></div>`).join("")}
-   ${d.extra_instructions?`<p>${esc(d.extra_instructions)}</p>`:""}${(d.warnings||[]).map(w=>`<div class="warn">? ${esc(w)}</div>`).join("")}
+   <div class="actions"><button onclick="speak(lastSummary)">🔊 Listen</button><button class="alt" onclick="speechSynthesis.cancel()">Stop</button></div>
+   ${(d.medicines||[]).map(m=>`<div class="med"><b>💊 ${esc(m.name)}</b> <span style="color:var(--muted)">${esc(m.dose)}</span><br>${esc(m.simple_explanation)}<br>${(m.times||[]).map(t=>`<span class="chip">⏰ ${esc(t)}</span>`).join("")}<span class="chip">${esc(m.days)} days</span><span class="chip">${esc(m.with_food)} food</span></div>`).join("")}
+   ${d.extra_instructions?`<p>${esc(d.extra_instructions)}</p>`:""}${(d.warnings||[]).map(w=>`<div class="warn">⚠ ${esc(w)}</div>`).join("")}
    <div class="warn">AI can make mistakes. Please confirm every medicine with your doctor.${d.confidence==="medium"?" Some parts were hard to read.":""}</div></div>`;
   speak(lastSummary)}
-
-/* ---- voice + ask ---- */
 function speak(t,l){if(!t)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=l||S.lang_code;u.rate=.9;speechSynthesis.speak(u)}
 function listen(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return toast("Voice input works in Chrome.");
-  const r=new R();r.lang=S.lang_code;r.onresult=e=>{$("q").value=e.results[0][0].transcript;ask()};r.start();toast("Listening�")}
-async function ask(){const q=$("q").value.trim();if(!q)return toast("Type or speak your question first.");$("ans").textContent="Thinking�";
+  const r=new R();r.lang=S.lang_code;r.onresult=e=>{$("q").value=e.results[0][0].transcript;ask()};r.start();toast("Listening…")}
+async function ask(){const q=$("q").value.trim();if(!q)return toast("Type or speak your question first.");$("ans").textContent="Thinking…";
   const d=await api("/api/ask",{method:"POST",headers:{...hdr(),"Content-Type":"application/json"},body:JSON.stringify({question:q})});
-  lastAnswer=d.answer;$("ans").innerHTML=`<div class="warn" style="background:var(--mint);border-color:var(--line)">${esc(d.answer)}</div><div class="actions"><button class="alt" onclick="speak(lastAnswer)">?? Listen again</button></div>`;speak(d.answer)}
-
-/* ---- reminders ---- */
+  lastAnswer=d.answer;$("ans").innerHTML=`<div class="warn" style="background:var(--mint);border-color:var(--line)">${esc(d.answer)}</div><div class="actions"><button class="alt" onclick="speak(lastAnswer)">🔊 Listen again</button></div>`;speak(d.answer)}
 async function loadRems(){const rs=await api("/api/reminders",{headers:hdr()});homeSum(rs);
   rs.filter(r=>r.status==="due"&&!notified.has(r.id)).forEach(r=>{notified.add(r.id);toast("Time for "+r.medicine);speak(r.medicine+" lene ka samay ho gaya");
     if(Notification.permission==="granted")new Notification("VaidyaVani",{body:"Time for "+r.medicine})});
   const a=await api("/api/alerts",{headers:hdr()});$("alerts").classList.toggle("hide",!a.length);$("alerts").textContent=a.length?"Caregiver alerted about: "+a.join(", "):""}
 async function took(id){await api(`/api/reminders/${id}/taken`,{method:"POST",headers:hdr()});loadRems()}
-
 async function loadStats() {
   try {
     const d = await api("/api/dash/overview", {
       headers: hdr()
     });
-
     $("stats").innerHTML = `
       <div class="stat">
         <div><b>${d.patients ?? 0}</b>Patients</div>
@@ -4196,35 +3555,27 @@ async function loadStats() {
         <div><b>${d.attention ?? 0}</b>Patients Needing Attention</div>
       </div>
     `;
-
     const setText = (id, value) => {
       const el = $(id);
       if (el) el.textContent = value ?? 0;
     };
-
     setText("adminDoctors", d.doctors);
     setText("adminWorkers", d.healthworkers);
     setText("adminAdmins", d.admins);
     setText("adminUnassigned", d.unassigned_patients);
     setText("adminMissed", d.missed_today);
-
-
     const analytics = $("adminPrescriptionAnalytics");
-
     if (analytics) {
       const prescriptions = d.prescriptions_7d || [];
       const languages = Object.entries(d.by_language || {});
       const maxCount = Math.max(1, ...prescriptions.map(day =>Number(day.n) || 0));
-
       analytics.innerHTML = `
-        <h3>Prescriptions Created � Last 7 Days</h3>
-
+        <h3>Prescriptions Created · Last 7 Days</h3>
         ${prescriptions.length ? `
           <div style="display:flex;align-items:end;gap:10px;height:170px;padding:14px 4px 8px">
             ${prescriptions.map(day => {
               const count = Number(day.n) || 0;
               const height = Math.max(4, count / maxCount * 120);
-
               return `
                 <div style="flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:7px">
                   <b style="font-size:11px">${count}</b>
@@ -4237,7 +3588,6 @@ async function loadStats() {
             }).join("")}
           </div>
         ` : "<p>No prescription activity available.</p>"}
-
         <h3 style="margin-top:18px">Patients by Language</h3>
         ${languages.length ? languages.map(([language, count]) => `
           <div style="margin:10px 0">
@@ -4248,9 +3598,7 @@ async function loadStats() {
               <div style="height:100%;width:${Math.min(100, Math.max(0, Number(count) || 0) / Math.max(1, ...languages.map(item => Number(item[1]) || 0)) * 100)}%;background:var(--teal);border-radius:8px"></div>
             </div>
           </div>
-       
         `).join("") : "<p>No language data available.</p>"}
-
         <h3 style="margin-top:18px">Frequently Prescribed Medicines</h3>
         ${(d.top_medicines || []).length
           ? d.top_medicines.map(([name, count]) => `
@@ -4261,20 +3609,16 @@ async function loadStats() {
           `).join("")
           : "<p>No medicine data available.</p>"}
       `;
-
     }
-
     const weekly = $("adminWeeklyAnalytics");
     if (weekly) {
       const days = d.adherence_7d || [];
-
       weekly.innerHTML = days.length
         ? `
           <div style="display:flex;align-items:end;gap:10px;height:190px;padding:16px 4px 4px">
             ${days.map(day => {
               const value = Math.min(100, Math.max(0, Number(day.pct) || 0));
               const height = value === 0 ? 3 : value * 1.45;
-
               return `
                 <div style="flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:7px">
                   <b style="font-size:11px">${value}%</b>
@@ -4287,87 +3631,71 @@ async function loadStats() {
             }).join("")}
           </div>
           <p style="font-size:12px;color:var(--muted)">
-            Daily adherence � Historical percentages are estimates.
+            Daily adherence · Historical percentages are estimates.
           </p>
         `
         : "<p>No weekly activity available.</p>";
     }
-
     if (S.role === "admin") {
       const healthBox = $("adminSystemHealth");
-
       if (healthBox) {
         try {
           const system = await api("/api/dash/system", {
             headers: hdr()
           });
-
           const checks = system.checks || system;
-
           healthBox.innerHTML = Object.entries(checks)
             .map(([name, value]) => {
               const status = typeof value === "object" && value !== null
                 ? (value.status ?? value.ok ?? value.enabled ?? "Available")
                 : value;
-
               const healthy =
                 status === true ||
                 ["ok", "healthy", "available", "connected", "enabled"]
                   .includes(String(status).toLowerCase());
-
               return `
                 <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border,#ddd)">
                   <b>${esc(name.replaceAll("_", " ").replace(/\b\w/g, c => c.toUpperCase()))}</b>
-                  <span class="chip">${healthy ? "? " : "� "}${esc(String(status))}</span>
+                  <span class="chip">${healthy ? "✓ " : "• "}${esc(String(status))}</span>
                 </div>
               `;
             }).join("") || "<p>No system checks available.</p>";
-
         } catch (error) {
           healthBox.textContent = "Unable to load system health.";
           console.error("System health error:", error);
         }
       }
     }
-
-  } 
-  
+  }
   catch (error) {
     console.error("Dashboard analytics error:", error);
     $("stats").innerHTML = "<p>Unable to load dashboard statistics.</p>";
   }
 }
 let allSupportRequests = [];
-
 function filterSupportRequests() {
   const query = $("supportSearch").value.toLowerCase().trim();
-
   const filtered = allSupportRequests.filter(r =>
     String(r.id).includes(query) ||
     (r.name || "").toLowerCase().includes(query) ||
     (r.phone || "").includes(query) ||
     (r.category || "").toLowerCase().includes(query)
   );
-
   renderSupportRequests(filtered);
 }
 async function loadSupportRequests() {
   if (S.role !== "admin") return;
-
   $("supportRequests").textContent = "Loading requests...";
-
   try {
     const requests = await api("/api/dash/support-requests", {
       headers: hdr()
     });
-
 allSupportRequests = requests;
 renderSupportRequests(allSupportRequests);
   } catch (error) {
     $("supportRequests").textContent = "Unable to load support requests.";
   }
 }
-
 function renderSupportRequests(requests) {
   $("supportRequests").innerHTML = requests.length
     ? requests.map(r => `
@@ -4396,7 +3724,6 @@ function renderSupportRequests(requests) {
 }
 async function updateSupportStatus(id) {
   const status = $("support-status-" + id).value;
-
   try {
     await api(`/api/dash/support-requests/${id}`, {
       method: "PATCH",
@@ -4406,26 +3733,19 @@ async function updateSupportStatus(id) {
       },
       body: JSON.stringify({status})
     });
-
     toast("Support request status updated!");
     loadSupportRequests();
-
   } catch (error) {
     console.error(error);
   }
 }
-/* ---- patient assignment ---- */
-
 async function loadAdminUsers() {
   if (S.role !== "admin") return;
-
   $("adminUsers").textContent = "Loading users...";
-
   try {
     const users = await api("/api/dash/users", {
       headers: hdr()
     });
-
     $("adminUsers").innerHTML = users.length
       ? users.map(u => `
           <div class="med">
@@ -4441,17 +3761,14 @@ async function loadAdminUsers() {
                 ${u.is_active ? "Active" : "Deactivated"}
               </span>
             </p>
-
             <select id="role-${u.id}">
               ${["patient","worker","doctor","admin"].map(role =>
                 `<option value="${role}" ${u.role === role ? "selected" : ""}>${role}</option>`
               ).join("")}
             </select>
-
             <button class="sm" onclick="updateUserRole(${u.id})">
               Update Role
             </button>
-
             <button class="sm ${u.is_active ? "alt" : ""}"
               onclick="toggleUserStatus(${u.id}, ${!u.is_active})">
               ${u.is_active ? "Deactivate Account" : "Reactivate Account"}
@@ -4459,23 +3776,17 @@ async function loadAdminUsers() {
           </div>
         `).join("")
       : "<p>No registered users found.</p>";
-
   } catch (error) {
     $("adminUsers").textContent = "Unable to load users.";
     console.error("User loading failed:", error);
   }
 }
-
-
 async function toggleUserStatus(uid, is_active) {
   if (S.role !== "admin") return;
-
   const action = is_active ? "reactivate" : "deactivate";
-
   if (!confirm(`Are you sure you want to ${action} this account?`)) {
     return;
   }
-
   try {
     const result = await api(`/api/dash/users/${uid}/status`, {
       method: "POST",
@@ -4485,21 +3796,15 @@ async function toggleUserStatus(uid, is_active) {
       },
       body: JSON.stringify({ is_active })
     });
-
     toast(result.message || "Account status updated.");
     await loadAdminUsers();
-
   } catch (error) {
     console.error("Account status update failed:", error);
   }
 }
-
-
 async function updateUserRole(uid) {
   if (S.role !== "admin") return;
-
   const role = $("role-" + uid).value;
-
   try {
     await api(`/api/dash/users/${uid}/role`, {
       method: "POST",
@@ -4509,20 +3814,15 @@ async function updateUserRole(uid) {
       },
       body: JSON.stringify({role})
     });
-
     toast("User role updated successfully!");
     await loadAdminUsers();
-
   } catch (error) {
     console.error("Role update failed:", error);
   }
 }
-
 async function createAdminUser(event) {
   event.preventDefault();
-
   if (S.role !== "admin") return;
-
   const name = $("adminNewName").value.trim();
   const email = $("adminNewEmail").value.trim();
   const phone = $("adminNewPhone").value.trim();
@@ -4530,19 +3830,15 @@ async function createAdminUser(event) {
   const password = $("adminNewPassword").value;
   const confirmPassword = $("adminConfirmPassword").value;
   const message = $("adminCreateMessage");
-
   if (password !== confirmPassword) {
     message.textContent = "Passwords do not match.";
     return;
   }
-
   if (password.length < 6) {
     message.textContent = "Password must be at least 6 characters.";
     return;
   }
-
   message.textContent = "Creating account...";
-
   try {
     const result = await api("/api/dash/users", {
       method: "POST",
@@ -4558,29 +3854,22 @@ async function createAdminUser(event) {
         role
       })
     });
-
     message.textContent = result.message || "Account created successfully.";
-
     $("adminCreateUserForm").reset();
-
     await loadAdminUsers();
-
   } catch (error) {
     message.textContent = error.message || "Unable to create account.";
     console.error("Admin account creation failed:", error);
   }
 }
-
 async function loadResetRequests() {
   if (S.role !== "admin") return;
   const box = $("adminResetRequests");
   box.textContent = "Loading requests...";
-
   try {
     const requests = await api("/api/dash/password-reset-requests", {
       headers: hdr()
     });
-
     box.innerHTML = requests.length
       ? requests.map(r => `
           <div class="med">
@@ -4592,7 +3881,6 @@ async function loadResetRequests() {
             <p>Phone: ${esc(r.phone)}</p>
             <p>Message: ${esc(r.message || "No message provided")}</p>
             <p>Status: <span class="chip">${esc(r.status)}</span></p>
-
             ${r.status === "pending" ? `
               <button class="sm" onclick="reviewResetRequest(${r.id}, 'approve')">
                 Approve & Generate Reset Link
@@ -4604,24 +3892,19 @@ async function loadResetRequests() {
           </div>
         `).join("")
       : "<p>No password reset requests found.</p>";
-
   } catch (error) {
     box.textContent = "Unable to load password reset requests.";
     console.error("Reset request loading failed:", error);
   }
 }
-
 async function reviewResetRequest(id, action) {
   if (S.role !== "admin") return;
-
   const label = action === "approve"
     ? "approve this request and generate a secure reset link for the patient"
     : "reject this request";
-
   if (!confirm(`Are you sure you want to ${label}?`)) {
     return;
   }
-
   try {
     const result = await api(
       `/api/dash/password-reset-requests/${id}/review`,
@@ -4634,25 +3917,19 @@ async function reviewResetRequest(id, action) {
         body: JSON.stringify({ action })
       }
     );
-
     toast(result.message || "Request reviewed successfully.");
     await loadResetRequests();
-
   } catch (error) {
     console.error("Reset request review failed:", error);
     toast(error.message || "Unable to review request.");
   }
 }
-
-
 async function loadAssignmentPanel() {
   if (S.role !== "admin") {
     $("assignmentPanel").classList.add("hide");
     return;
   }
-
   $("assignmentPanel").classList.remove("hide");
-
   try {
     const [patients, workers, assignments, doctors, doctorAssignments] =
       await Promise.all([
@@ -4662,58 +3939,47 @@ async function loadAssignmentPanel() {
         api("/api/dash/doctors", {headers: hdr()}),
         api("/api/dash/doctor-assignments", {headers: hdr()})
       ]);
-
     const patientOptions =
       '<option value="">Select patient</option>' +
       patients.map(p =>
         `<option value="${p.id}">${esc(p.name)} (ID: ${p.id})</option>`
       ).join("");
-
     $("assignPatient").innerHTML = patientOptions;
     $("assignDoctorPatient").innerHTML = patientOptions;
-
     $("assignWorker").innerHTML =
       '<option value="">Select healthworker</option>' +
       workers.map(w =>
         `<option value="${w.id}">${esc(w.name)} (ID: ${w.id})</option>`
       ).join("");
-
     $("assignDoctor").innerHTML =
       '<option value="">Select doctor</option>' +
       doctors.map(d =>
         `<option value="${d.id}">${esc(d.name)} (ID: ${d.id})</option>`
       ).join("");
-
     $("assignmentList").innerHTML = assignments.length
       ? assignments.map(a => `
           <div class="chip" style="display:block;margin:8px 0">
             <b>${esc(a.patient_name)}</b>
-            ? ${esc(a.worker_name)}
+            \u2192 ${esc(a.worker_name)}
           </div>
         `).join("")
       : "<p>No healthworker assignments yet.</p>";
-
     $("doctorAssignmentList").innerHTML = doctorAssignments.length
       ? doctorAssignments.map(a => `
           <div class="chip" style="display:block;margin:8px 0">
             <b>${esc(a.patient_name)}</b>
-            ? Dr. ${esc(a.doctor_name)}
+            \u2192 Dr. ${esc(a.doctor_name)}
           </div>
         `).join("")
       : "<p>No doctor assignments yet.</p>";
-
-    // Show patients without a Health Worker or Doctor.
     const assignedPatientIds = new Set([
       ...assignments.map(a => Number(a.patient_id)),
       ...doctorAssignments.map(a => Number(a.patient_id))
     ]);
-
     const unassignedPatients = patients.filter(
       p => !assignedPatientIds.has(Number(p.id))
     );
-
     const unassignedBox = $("adminUnassignedPatients");
-
     if (unassignedBox) {
       unassignedBox.innerHTML = unassignedPatients.length
         ? unassignedPatients.map(p => `
@@ -4729,26 +3995,20 @@ async function loadAssignmentPanel() {
           `).join("")
         : "<p>All patients have been assigned.</p>";
     }
-
-
   } catch (error) {
     console.error("Assignment loading failed:", error);
   }
 }
-
 async function assignPatientToWorker() {
   if (S.role !== "admin") {
     return toast("Only admin can assign patients.");
   }
-
   const patientId = $("assignPatient").value;
   const workerId = $("assignWorker").value;
-
   if (!patientId || !workerId) {
     toast("Please select both patient and healthworker.");
     return;
   }
-
   try {
     await api("/api/dash/assign", {
       method: "POST",
@@ -4761,10 +4021,8 @@ async function assignPatientToWorker() {
         worker_id: Number(workerId)
       })
     });
-
     toast("Patient assigned to healthworker successfully!");
     await loadAssignmentPanel();
-
   } catch (error) {
     console.error("Healthworker assignment failed:", error);
   }
@@ -4772,12 +4030,10 @@ async function assignPatientToWorker() {
 async function assignPatientToDoctor() {
   const patientId = $("assignDoctorPatient").value;
   const doctorId = $("assignDoctor").value;
-
   if (!patientId || !doctorId) {
     toast("Please select both patient and doctor.");
     return;
   }
-
   try {
     await api("/api/dash/assign-doctor", {
       method: "POST",
@@ -4790,24 +4046,19 @@ async function assignPatientToDoctor() {
         worker_id: Number(doctorId)
       })
     });
-
     toast("Patient assigned to doctor successfully!");
     await loadAssignmentPanel();
-
   } catch (error) {
     console.error("Doctor assignment failed:", error);
   }
 }
-
 async function loadWorkerPatients() {
   if (S.role !== "worker") {
     return toast("You are not authorized to access this section.");
   }
-
   $("workerPatientDetails").classList.add("hide");
   $("workerPatientPanel").classList.remove("hide");
   $("workerPatients").textContent = "Loading assigned patients...";
-
   try {
     const patients = await api("/api/dash/patients", {
       headers: hdr()
@@ -4816,7 +4067,7 @@ $("workerPatientCount").textContent = patients.length;
     $("workerPatients").innerHTML = patients.length
       ? patients.map(p => `
           <div class="med">
-            <b>?? ${esc(p.name)}</b>
+            <b>👤 ${esc(p.name)}</b>
             <span class="chip">Patient ID: ${p.id}</span>
             <button class="sm" onclick="viewWorkerPatient(${p.id})">
               View History
@@ -4824,25 +4075,20 @@ $("workerPatientCount").textContent = patients.length;
           </div>
         `).join("")
       : '<p class="empty">No patients assigned to you yet.</p>';
-
   } catch (error) {
     $("workerPatients").textContent = "Unable to load patients.";
-    $("workerPatientCount").textContent = "�";
+    $("workerPatientCount").textContent = "—";
     console.error("Healthworker patient loading failed:", error);
   }
 }
-
-
 async function viewWorkerPatient(pid) {
   if (S.role !== "worker") {
     return toast("You are not authorized to access this information.");
   }
-
   try {
     const p = await api(`/api/dash/patients/${pid}`, {
       headers: hdr()
     });
-
     const showValue = value => {
       if (value === null || value === undefined || value === "") {
         return "Not available";
@@ -4857,7 +4103,6 @@ async function viewWorkerPatient(pid) {
       }
       return String(value);
     };
-
     const caregiver = p.caregiver && typeof p.caregiver === "object" && !Array.isArray(p.caregiver)
       ? Object.entries(p.caregiver).map(([key, value]) => `
           <div class="worker-patient-field">
@@ -4871,10 +4116,8 @@ async function viewWorkerPatient(pid) {
             <strong>${esc(showValue(p.caregiver))}</strong>
           </div>
         `;
-
     const doses = Array.isArray(p.doses) ? p.doses : [];
     const prescriptions = Array.isArray(p.prescriptions) ? p.prescriptions : [];
-
     const doseHtml = doses.length
       ? doses.map(d => `
           <div class="worker-patient-record">
@@ -4884,7 +4127,6 @@ async function viewWorkerPatient(pid) {
           </div>
         `).join("")
       : '<p class="empty">No medication schedule available.</p>';
-
     const prescriptionHtml = prescriptions.length
       ? prescriptions.map(px => `
           <div class="worker-patient-record">
@@ -4896,7 +4138,7 @@ async function viewWorkerPatient(pid) {
               Array.isArray(px.medicines) && px.medicines.length
                 ? px.medicines.map(m => `
                     <p>
-                      ${esc(showValue(m.name))} �
+                      ${esc(showValue(m.name))} —
                       ${esc(showValue(m.dose))},
                       ${esc(showValue(m.days))} days
                     </p>
@@ -4906,7 +4148,6 @@ async function viewWorkerPatient(pid) {
           </div>
         `).join("")
       : '<p class="empty">No prescription history available.</p>';
-
     $("workerPatientInfo").innerHTML = `
       <div class="worker-patient-details">
         <div class="worker-patient-header">
@@ -4916,7 +4157,6 @@ async function viewWorkerPatient(pid) {
             <span class="chip">Patient ID: ${esc(showValue(p.id))}</span>
           </div>
         </div>
-
         <section class="worker-patient-section">
           <h3>Patient Profile</h3>
           <div class="worker-patient-grid">
@@ -4934,18 +4174,15 @@ async function viewWorkerPatient(pid) {
             </div>
           </div>
         </section>
-
         <section class="worker-patient-section">
           <h3>Medication Schedule</h3>
           ${doseHtml}
         </section>
-
         <div class="worker-patient-side-stack">
           <section class="worker-patient-section">
             <h3>Caregiver Information</h3>
             <div class="worker-patient-grid">${caregiver}</div>
           </section>
-
           <section class="worker-patient-section">
             <h3>Prescription History</h3>
             ${prescriptionHtml}
@@ -4953,55 +4190,43 @@ async function viewWorkerPatient(pid) {
         </div>
       </div>
     `;
-
     $("workerPatientPanel").classList.add("hide");
     $("workerPatientDetails").classList.remove("hide");
     window.scrollTo(0, 0);
-
   } catch (error) {
     console.error("Patient history loading failed:", error);
     toast("Unable to load patient history.");
   }
 }
-
 let doctorPatientData = [];
 let doctorPatientFilter = "all";
-
 function setDoctorPatientFilter(filter, button) {
   doctorPatientFilter = filter;
-
   document.querySelectorAll(".doctor-filter").forEach(btn => {
     btn.classList.remove("active");
   });
-
   button.classList.add("active");
   filterDoctorPatients();
 }
-
 function filterDoctorPatients() {
   const search = (
     $("doctorPatientSearch")?.value || ""
   ).trim().toLowerCase();
-
   const filtered = doctorPatientData.filter(p => {
     const matchesSearch =
       String(p.name || "").toLowerCase().includes(search) ||
       String(p.id).includes(search);
-
     const missed = Number(p.missed || 0);
-
     const matchesFilter =
       doctorPatientFilter === "all" ||
       (doctorPatientFilter === "attention" && missed > 0) ||
       (doctorPatientFilter === "good" && missed === 0);
-
     return matchesSearch && matchesFilter;
   });
-
   $("doctorPatients").innerHTML = filtered.length
     ? filtered.map(p => `
         <div class="med">
-          <b>?? ${esc(p.name)}</b>
+          <b>👤 ${esc(p.name)}</b>
           <span class="chip">ID: ${p.id}</span>
           ${p.last_prescription
   ? `<span class="chip">Last Prescription: ${esc(p.last_prescription)}</span>`
@@ -5022,49 +4247,39 @@ async function loadDoctorPatients() {
   if (S.role !== "doctor") {
     return toast("You are not authorized to access this section.");
   }
-
   $("doctorPatientDetails").classList.add("hide");
   $("doctorPatientList").classList.remove("hide");
   $("doctorPatients").textContent = "Loading assigned patients...";
   $("doctorAdherenceChart").textContent = "Loading adherence analytics...";
-
   try {
     const patients = await api("/api/dash/patients", {
       headers: hdr()
     });
-
     const totalPatients = patients.length;
     const attentionPatients = patients.filter(
       p => Number(p.missed || 0) > 0
     ).length;
-
     const totalDoses = patients.reduce(
       (sum, p) => sum + Number(p.doses || 0), 0
     );
-
     const takenDoses = patients.reduce(
       (sum, p) => sum + Number(p.taken || 0), 0
     );
-
     const adherence = totalDoses
       ? Math.round((takenDoses / totalDoses) * 100)
       : 0;
-
     $("doctorTotalPatients").textContent = totalPatients;
     $("doctorAttentionPatients").textContent = attentionPatients;
     $("doctorTotalDoses").textContent = totalDoses;
     $("doctorTakenDoses").textContent = takenDoses;
-
     $("doctorAdherenceChart").innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
         <b>Overall Dose Adherence</b>
         <strong>${adherence}%</strong>
       </div>
-
       <div style="height:12px;background:var(--line);border-radius:20px;overflow:hidden">
         <div style="height:100%;width:${adherence}%;background:var(--primary);border-radius:20px;transition:width .3s"></div>
       </div>
-
       <p style="color:var(--muted);margin-top:10px">
         ${takenDoses} doses taken out of ${totalDoses} scheduled doses.
       </p>
@@ -5072,13 +4287,11 @@ async function loadDoctorPatients() {
   <b style="font-size:12px">Health Alerts</b>
   <p style="margin-top:6px">
     ${attentionPatients
-      ? `?? ${attentionPatients} patient(s) have missed medication doses.`
+      ? `⚠️ ${attentionPatients} patient(s) have missed medication doses.`
       : "? No patients currently need attention."}
   </p>
 </div>
-
       <h4 style="margin-top:20px">Patient-wise Adherence</h4>
-
       ${patients.length ? patients.map(p => {
         const doses = Number(p.doses || 0);
         const taken = Number(p.taken || 0);
@@ -5090,7 +4303,6 @@ async function loadDoctorPatients() {
     : pct >= 70
       ? "Moderate"
       : "Low";
-
 const adherenceClass = !doses
   ? "no-data"
   : pct >= 90
@@ -5114,60 +4326,48 @@ const adherenceClass = !doses
         `;
       }).join("") : '<p class="empty">No patient data available.</p>'}
     `;
-
     doctorPatientData = patients;
 filterDoctorPatients();
-
 if (!patients.length) {
   $("doctorPatients").innerHTML =
     '<p class="empty">No patients have been assigned to you yet.</p>';
 }
-
   } catch (error) {
     $("doctorPatients").textContent = "Unable to load assigned patients.";
     $("doctorAdherenceChart").textContent = "Unable to load adherence analytics.";
     console.error("Doctor patient loading failed:", error);
   }
 }
-
-
 async function viewDoctorPatient(pid) {
   if (S.role !== "doctor") {
     return toast("You are not authorized to access this information.");
   }
-
   try {
     const p = await api(`/api/dash/patients/${pid}`, {
       headers: hdr()
     });
-
     const prescriptions = Array.isArray(p.prescriptions)
       ? p.prescriptions
       : [];
-
     const doses = Array.isArray(p.doses) ? p.doses : [];
-
     const prescriptionHTML = prescriptions.length
       ? prescriptions.map((rx, index) => `
           <div class="med" style="display:block;margin-top:12px">
             <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
-              <b>?? Prescription ${index + 1}: ${esc(rx.diagnosis || "Prescription")}</b>
+              <b>📄 Prescription ${index + 1}: ${esc(rx.diagnosis || "Prescription")}</b>
               <span class="chip">${esc(rx.date || "Date unavailable")}</span>
             </div>
-
             <p style="font-size:11px;color:var(--muted);margin:8px 0">
               Reading confidence: ${esc(rx.confidence || "Not available")}
             </p>
-
             <b style="font-size:12px">Medicines</b>
-
             ${(rx.medicines || []).length
               ? rx.medicines.map(m => `
                   <div style="padding:9px;margin-top:7px;background:var(--bg);border-radius:8px">
-                    <b>?? ${esc(m.name || "Medicine")}</b>
+                    <b>💊 ${esc(m.name || "Medicine")}</b>
                     <p style="margin:4px 0;font-size:12px">
                       Dose: ${esc(m.dose || "Not specified")}
-                      � Duration: ${esc(m.days || "Not specified")}
+                      · Duration: ${esc(m.days || "Not specified")}
                     </p>
                   </div>
                 `).join("")
@@ -5175,96 +4375,80 @@ async function viewDoctorPatient(pid) {
           </div>
         `).join("")
       : '<p class="empty">No prescription history available. Prescriptions will appear here after the patient uploads one.</p>';
-
     const doseHTML = doses.length
       ? doses.map(d => `
           <div class="med">
-            <b>?? ${esc(d.medicine)}</b>
+            <b>💊 ${esc(d.medicine)}</b>
             <span class="chip">${esc(d.time)}</span>
             <span class="chip">${esc(d.status)}</span>
           </div>
         `).join("")
       : '<p class="empty">No scheduled medicines.</p>';
-
   $("doctorPatientInfo").innerHTML = `
   <h2>Patient Details</h2>
   <span class="chip">Patient ID: ${p.id}</span>
-
   <div class="doctor-detail-grid">
-
     <div class="doctor-detail-panel">
-      <h3>?? Personal Information</h3>
+      <h3>👤 Personal Information</h3>
       <p><b>Name:</b> ${esc(p.name || "Not available")}</p>
       <p><b>Phone:</b> ${esc(p.phone || "Not available")}</p>
       <p><b>Language:</b> ${esc(p.language || "Not available")}</p>
       <p><b>Caregiver:</b> ${esc(p.caregiver || "Not available")}</p>
     </div>
-
     <div class="doctor-detail-panel">
-      <h3>?? Medication Schedule</h3>
+      <h3>💊 Medication Schedule</h3>
       ${doseHTML}
     </div>
-
     <div class="doctor-detail-panel">
-      <h3>?? Prescription History (${prescriptions.length})</h3>
+      <h3>📄 Prescription History (${prescriptions.length})</h3>
       ${prescriptionHTML}
     </div>
-
   </div>
 `;
-
     $("doctorPatientList").classList.add("hide");
     $("doctorPatientDetails").classList.remove("hide");
-
     window.scrollTo(0, 0);
-
   } catch (error) {
     console.error("Patient details loading failed:", error);
     toast("Unable to load patient details.");
   }
 }
-
-
-const LIB=[["Maternal","Go for at least 4 antenatal check-ups during pregnancy.","?????????? ??? ?? ?? ?? 4 ??? ???? ??????"],
-["Maternal","Take iron and folic acid tablets daily as advised, and eat green leafy vegetables.","???? ?????? ???? ???? ?? ????? ???? ?? ???? ??? ?? ??? ???????? ???????? ?????"],
-["Child","Breastfeed only for the first 6 months.","???? 6 ????? ????? ??? ?? ??? ???????"],
-["Child","Keep your child's vaccination card safe and never miss a due date.","????? ?? ??????? ????? ??????? ???? ?? ??? ????? ? ??????"],
-["Child","For loose motions give ORS and clean water. See a doctor if it lasts more than a day.","???? ??? ????? ?? ??? ???? ???? ?? ??? ?? ?????? ??? ?? ?????? ?? ???????"],
-["Elderly","Take medicines at the same time every day and keep a list of them.","??? ???? ?? ?? ??? ?? ??? ?? ???? ???? ??? ?????"],
-["Elderly","Walk 20 to 30 minutes daily and get your eyes and blood pressure checked regularly.","???? 20 ?? 30 ???? ????? ?? ??? ? ???? ?? ???? ?????? ??????"],
-["Prevention","Sleep under a mosquito net to prevent malaria and dengue.","??????? ?? ????? ?? ???? ?? ??? ????????? ??? ?????"],
-["Prevention","Eat less salt and sugar, and stay away from tobacco.","??? ?? ???? ?? ???? ?? ?????? ?? ??? ?????"]];
-const FA=[["?? Burns","Cool the burn under clean running water for 20 minutes. Do not apply toothpaste, oil or ice. Cover loosely with a clean cloth. Go to hospital if it is large or on the face or hands.","??? ??? ?????? ?? 20 ???? ??? ???? ???? ??? ???? ????? ????????, ??? ?? ???? ? ?????? ??? ????? ?? ???? ????? ???? ???? ?? ?? ????? ?? ??? ?? ?? ?? ??????? ?????"],
-["?? Heavy bleeding","Press firmly on the wound with a clean cloth and do not lift it to check. Raise the injured limb. Call 108 if bleeding does not stop.","??? ????? ?? ??? ?? ???? ?????, ???-??? ????? ? ?????? ???? ??? ?? ??? ?????? ??? ? ???? ?? 108 ?? ??? ?????"],
-["?? Snake bite","Keep the person calm and still. Keep the bitten limb steady and remove rings or tight items. Do not cut, suck or tie the bite. Go to a hospital at once or call 108.","??????? ?? ???? ?? ????? ????? ???? ??? ??? ?? ????? ? ??? ?? ?????? ?? ??? ????? ??????? ??? ?? ?????, ????? ?? ???? ?????? ????? ????? ??????? ???? ?? 108 ?? ??? ?????"],
-["? Fits (seizure)","Move hard objects away. Do not put anything in the mouth. Turn the person on their side once the shaking stops. Call 108 if it lasts more than 5 minutes.","????? ?? ???? ????? ?????? ???? ??? ??? ? ?????? ???? ????? ?? ??????? ?? ???? ?? ??????? 5 ???? ?? ?????? ??? ?? 108 ?? ??? ?????"],
-["?? Fainting","Lay the person flat and raise the legs. Loosen tight clothes and give fresh air. If they do not wake within a minute, call 108.","??????? ?? ???? ?????? ?? ??? ??? ?????? ??? ????? ???? ???? ?? ??? ??? ???? ?? ???? ??? ??? ? ?? ?? 108 ?? ??? ?????"],
-["??? Child with fever","Dress the child lightly, give plenty of fluids and wipe with a cloth dipped in lukewarm water. See a doctor the same day if the fever lasts over 2 days, or the child is very sleepy, has fits or trouble breathing.","????? ?? ????? ????? ??????, ??? ??? ?????? ??? ?? ??????? ???? ?? ????? ?? ??????? ????? 2 ??? ?? ?????? ???, ????? ???? ????? ??, ???? ??? ?? ???? ??? ????? ?? ?? ??? ??? ?????? ?? ???????"]];
+const LIB=[["Maternal","Go for at least 4 antenatal check-ups during pregnancy.","गर्भावस्था में कम से कम 4 बार जांच कराएं।"],
+["Maternal","Take iron and folic acid tablets daily as advised, and eat green leafy vegetables.","सलाह अनुसार रोज़ आयरन और फोलिक एसिड की गोली लें और हरी पत्तेदार सब्जियां खाएं।"],
+["Child","Breastfeed only for the first 6 months.","पहले 6 महीने सिर्फ मां का दूध पिलाएं।"],
+["Child","Keep your child's vaccination card safe and never miss a due date.","बच्चे का टीकाकरण कार्ड संभालकर रखें और कोई तारीख न चूकें।"],
+["Child","For loose motions give ORS and clean water. See a doctor if it lasts more than a day.","दस्त में ओआरएस और साफ पानी दें। एक दिन से ज्यादा रहे तो डॉक्टर को दिखाएं।"],
+["Elderly","Take medicines at the same time every day and keep a list of them.","दवा रोज़ एक ही समय पर लें और उनकी सूची साथ रखें।"],
+["Elderly","Walk 20 to 30 minutes daily and get your eyes and blood pressure checked regularly.","रोज़ 20 से 30 मिनट टहलें और आंख व बीपी की जांच नियमित कराएं।"],
+["Prevention","Sleep under a mosquito net to prevent malaria and dengue.","मलेरिया और डेंगू से बचने के लिए मच्छरदानी में सोएं।"],
+["Prevention","Eat less salt and sugar, and stay away from tobacco.","नमक और चीनी कम खाएं और तंबाकू से दूर रहें।"]];
+const FA=[["🔥 Burns","Cool the burn under clean running water for 20 minutes. Do not apply toothpaste, oil or ice. Cover loosely with a clean cloth. Go to hospital if it is large or on the face or hands.","जले हुए हिस्से को 20 मिनट साफ बहते पानी में ठंडा करें। टूथपेस्ट, तेल या बर्फ न लगाएं। साफ कपड़े से ढीला ढकें। जलना बड़ा हो या चेहरे या हाथ पर हो तो अस्पताल जाएं।"],
+["🩸 Heavy bleeding","Press firmly on the wound with a clean cloth and do not lift it to check. Raise the injured limb. Call 108 if bleeding does not stop.","साफ कपड़े से घाव को कसकर दबाएं, बार-बार हटाकर न देखें। घायल अंग को ऊपर उठाएं। खून न रुके तो 108 पर कॉल करें।"],
+["🐍 Snake bite","Keep the person calm and still. Keep the bitten limb steady and remove rings or tight items. Do not cut, suck or tie the bite. Go to a hospital at once or call 108.","व्यक्ति को शांत और स्थिर रखें। काटे हुए अंग को हिलने न दें और अंगूठी या कसी चीजें उतारें। घाव को काटें, चूसें या कसकर बांधें नहीं। तुरंत अस्पताल जाएं या 108 पर कॉल करें।"],
+["⚡ Fits (seizure)","Move hard objects away. Do not put anything in the mouth. Turn the person on their side once the shaking stops. Call 108 if it lasts more than 5 minutes.","आसपास से कठोर चीजें हटाएं। मुंह में कुछ न डालें। झटके रुकने पर व्यक्ति को करवट से लिटाएं। 5 मिनट से ज्यादा चले तो 108 पर कॉल करें।"],
+["😵 Fainting","Lay the person flat and raise the legs. Loosen tight clothes and give fresh air. If they do not wake within a minute, call 108.","व्यक्ति को सीधा लिटाएं और पैर ऊपर उठाएं। कसे कपड़े ढीले करें और हवा आने दें। एक मिनट में होश न आए तो 108 पर कॉल करें।"],
+["🌡️ Child with fever","Dress the child lightly, give plenty of fluids and wipe with a cloth dipped in lukewarm water. See a doctor the same day if the fever lasts over 2 days, or the child is very sleepy, has fits or trouble breathing.","बच्चे को हल्के कपड़े पहनाएं, खूब तरल पदार्थ दें और गुनगुने पानी के कपड़े से पोंछें। बुखार 2 दिन से ज्यादा रहे, बच्चा बहुत सुस्त हो, झटके आएं या सांस में तकलीफ हो तो उसी दिन डॉक्टर को दिखाएं।"]];
 function setCat(c){cat=c;renderLib()}
 function renderLib(){const hi=S.language==="Hindi",cs=["All",...new Set(LIB.map(x=>x[0]))];
   $("cats").innerHTML=cs.map(c=>`<button class="cat ${c===cat?"on":""}" onclick="setCat('${c}')">${c}</button>`).join("");
-  $("lib").innerHTML=LIB.filter(x=>cat==="All"||x[0]===cat).map(x=>{const t=hi?x[2]:x[1];return `<div class="card li"><span class="chip">${x[0]}</span><p>${esc(t)}</p><button class="alt sm" style="margin:0" data-t="${esc(t)}" data-l="${hi?"hi-IN":"en-IN"}" onclick="speak(this.dataset.t,this.dataset.l)">?? Listen</button></div>`}).join("")}
+  $("lib").innerHTML=LIB.filter(x=>cat==="All"||x[0]===cat).map(x=>{const t=hi?x[2]:x[1];return `<div class="card li"><span class="chip">${x[0]}</span><p>${esc(t)}</p><button class="alt sm" style="margin:0" data-t="${esc(t)}" data-l="${hi?"hi-IN":"en-IN"}" onclick="speak(this.dataset.t,this.dataset.l)">🔊 Listen</button></div>`}).join("")}
 function renderFA(){const hi=S.language==="Hindi";
-  $("fa").innerHTML=FA.map(x=>{const t=hi?x[2]:x[1];return `<details class="fa"><summary>${x[0]}</summary><p>${esc(t)}</p><button class="alt sm" style="margin:0 0 12px" data-t="${esc(t)}" data-l="${hi?"hi-IN":"en-IN"}" onclick="speak(this.dataset.t,this.dataset.l)">?? Listen</button></details>`}).join("")}
-
+  $("fa").innerHTML=FA.map(x=>{const t=hi?x[2]:x[1];return `<details class="fa"><summary>${x[0]}</summary><p>${esc(t)}</p><button class="alt sm" style="margin:0 0 12px" data-t="${esc(t)}" data-l="${hi?"hi-IN":"en-IN"}" onclick="speak(this.dataset.t,this.dataset.l)">🔊 Listen</button></details>`}).join("")}
 async function loadProfile() {
   try {
     const image = $("profileRoleImage");
     const heading = $("profileImageHeading");
     const subtext = $("profileImageSubtext");
     const roleBadge = $("profileRoleBadge");
-
 const roleNames = {
   patient: "Patient",
   doctor: "Doctor",
   worker: "Health Worker",
   admin: "Administrator"
 };
-
 if (roleBadge) {
   roleBadge.textContent = roleNames[S?.role] || "User";
 }
-
     if (S && S.role === "doctor") {
       image.src = "/static/images/doctor-profile.png";
       image.alt = "Doctor wearing a white coat, glasses and stethoscope";
@@ -5274,31 +4458,23 @@ if (roleBadge) {
       image.alt = "Patient wellness illustration";
       heading.innerHTML = "Your Wellness,<br>Our Mission";
     }
-
-    subtext.textContent = "Care � Connect � Heal";
-
+    subtext.textContent = "Care • Connect • Heal";
     const data = await api("/api/profile", {
       headers: hdr()
     });
-
     $("profileName").value = data.name || "";
     $("profilePhone").value = data.phone || "";
     $("profileDob").value = data.date_of_birth || "";
     $("profileSex").value = data.sex || "";
     $("profileBlood").value = data.blood_group || "";
     $("profileAddress").value = data.address || "";
-
-    // Calculate completion after loading saved profile data
     requestAnimationFrame(() => {
       updateProfileCompletion();
     });
-
   } catch (error) {
     console.error("Profile loading error:", error);
   }
 }
-
-
 function updateProfileCompletion() {
   const fields = [
     "profileName",
@@ -5308,36 +4484,26 @@ function updateProfileCompletion() {
     "profileBlood",
     "profileAddress"
   ];
-
   const completed = fields.filter(id => {
     const field = $(id);
-
     return field && String(field.value || "").trim() !== "";
   }).length;
-
   const percentage = Math.round(
     (completed / fields.length) * 100
   );
-
   $("profileCompletionText").textContent = percentage + "%";
   $("profileCompletionBar").style.width = percentage + "%";
 }
-
 ["profileName", "profilePhone", "profileDob",
  "profileSex", "profileBlood", "profileAddress"].forEach(id => {
   $(id).addEventListener("input", updateProfileCompletion);
   $(id).addEventListener("change", updateProfileCompletion);
 });
-
-
 async function saveProfile(event) {
   event.preventDefault();
-
   const submitButton = event.submitter ||
     $("profileForm").querySelector('button[type="submit"]');
-
   const originalText = submitButton.textContent;
-
   const profileData = {
     name: $("profileName").value.trim(),
     phone: $("profilePhone").value.trim(),
@@ -5346,10 +4512,8 @@ async function saveProfile(event) {
     blood_group: $("profileBlood").value || null,
     address: $("profileAddress").value.trim() || null
   };
-
   submitButton.disabled = true;
   submitButton.textContent = "Saving...";
-
   try {
     const result = await api("/api/profile", {
       method: "PUT",
@@ -5359,55 +4523,36 @@ async function saveProfile(event) {
       },
       body: JSON.stringify(profileData)
     });
-
-    // Update session details
     S.name = result.profile.name;
     S.phone = result.profile.phone;
-
     localStorage.setItem("vv", JSON.stringify(S));
-
-    // Update header and dashboard
     const displayName =
       (S.role === "doctor" ? "Dr. " : "") + S.name;
-
     $("uname").textContent = displayName;
     $("mname").textContent = displayName;
     $("av").textContent =
       (S.name.trim()[0] || "U").toUpperCase();
-
     const hour = new Date().getHours();
-
     const greeting =
       hour < 12 ? "Good morning, " :
       hour < 17 ? "Good afternoon, " :
       "Good evening, ";
-
     $("hello").textContent = greeting + displayName;
-
-    // Refresh profile completion
     updateProfileCompletion();
-
     toast(result.message || "Profile updated successfully");
-
   } catch (error) {
     console.error("Profile update error:", error);
     toast(error.message || "Unable to update profile. Please try again.");
-
   } finally {
     submitButton.disabled = false;
     submitButton.textContent = originalText;
   }
 }
-
-
 async function requestPasswordHelp(event) {
   event.preventDefault();
-
   const message = $("passwordHelpMessage").value.trim();
   const status = $("passwordHelpStatus");
-
   status.textContent = "Sending request...";
-
   try {
     const result = await api("/api/password-reset/request", {
       method: "POST",
@@ -5417,39 +4562,28 @@ async function requestPasswordHelp(event) {
       },
       body: JSON.stringify({ message })
     });
-
     status.textContent = result.message || "Request sent successfully.";
-
     $("passwordHelpForm").reset();
-
   } catch (error) {
     status.textContent = error.message || "Unable to send request.";
     console.error("Password help request failed:", error);
   }
 }
-
-
 async function loadMyPasswordResetRequests() {
   if (!S || S.role === "admin") return;
-
   const box = $("myPasswordResetRequests");
   if (!box) return;
-
   box.textContent = "Loading your requests...";
-
   try {
     const requests = await api("/api/password-reset/my-requests", {
       headers: hdr()
     });
-
     if (!requests.length) {
       box.innerHTML = '<p style="color:var(--muted)">You have not submitted any password reset requests.</p>';
       return;
     }
-
     box.innerHTML = requests.map(r => {
       const status = esc(r.status);
-
       return `
         <div style="border:1px solid #2563eb;border-radius:10px;padding:12px;margin-top:10px">
           <b>Password Reset Request #${r.id}</b>
@@ -5468,39 +4602,30 @@ async function loadMyPasswordResetRequests() {
         </div>
       `;
     }).join("");
-
   } catch (error) {
     box.textContent = "Unable to load your password reset requests.";
     console.error("Password reset status error:", error);
   }
 }
-
-
 async function completeApprovedPasswordReset() {
   const status = $("approvedResetStatus");
   const newPassword = $("approvedNewPassword").value;
   const confirmPassword = $("approvedConfirmPassword").value;
-
   const token = new URLSearchParams(window.location.search)
     .get("approved_reset");
-
   if (!token) {
     status.textContent = "Invalid or missing reset link.";
     return;
   }
-
   if (newPassword.length < 6) {
     status.textContent = "Password must be at least 6 characters.";
     return;
   }
-
   if (newPassword !== confirmPassword) {
     status.textContent = "Passwords do not match.";
     return;
   }
-
   status.textContent = "Updating your password...";
-
   try {
     const result = await api("/api/password-reset/approved/complete", {
       method: "POST",
@@ -5510,41 +4635,27 @@ async function completeApprovedPasswordReset() {
         new_password: newPassword
       })
     });
-
     status.textContent = result.message || "Password changed successfully. Please log in.";
-
 $("approvedNewPassword").value = "";
 $("approvedConfirmPassword").value = "";
-
-// Hide approved password reset form
 $("approvedResetForm").classList.add("hide");
-
-// Remove reset token from URL
 window.history.replaceState({}, document.title, window.location.pathname);
-
-// Show normal login form
 $("fLogin").classList.remove("hide");
 $("fReg").classList.add("hide");
 $("fForgot").classList.add("hide");
 $("gArea").classList.remove("hide");
-
-// Keep authentication page visible
 $("auth").classList.remove("hide");
 $("app").classList.add("hide");
 document.body.classList.remove("inapp");
-
   } catch (error) {
     status.textContent = error.message || "Unable to reset password.";
     console.error("Approved password reset failed:", error);
   }
 }
-
-
 async function setPw(){await api("/api/set-password",{method:"POST",headers:{...hdr(),"Content-Type":"application/json"},body:JSON.stringify({new_password:$("npw").value})});
   $("npw").value="";$("pwm").classList.add("hide");toast("Password saved. You can now log in with your email or phone.")}
 function sos(){go("t6")}
-
-(function(){const ic=["??","??","?","??","??","??","??","?"],bg=$("bg");
+(function(){const ic=["💊","🩺","✚","❤️","💉","🧬","💊","✚"],bg=$("bg");
   for(let i=0;i<16;i++){const e=document.createElement("span");e.className="fl";e.textContent=ic[i%ic.length];
     e.style.cssText=`left:${Math.random()*96}%;font-size:${20+Math.random()*22}px;animation-duration:${16+Math.random()*16}s;animation-delay:-${Math.random()*28}s`;bg.appendChild(e)}})();
 if("Notification" in window&&Notification.permission==="default")Notification.requestPermission();
@@ -5562,4 +4673,3 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");
 <script src="/static/vv-ui.js?v=4" defer></script>
 <script src="/static/shyamlal.js?v=3" defer></script>
 </body></html>
-
