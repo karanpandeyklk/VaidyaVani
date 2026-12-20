@@ -16,6 +16,7 @@ from main import (
     User,
     Prescription,
     Reminder,
+    SupportRequest,
     DoseLog,
     ApprovedPasswordReset,
     PatientAssignment,
@@ -819,3 +820,48 @@ def system(u: User = Depends(admin), s: Session = Depends(db)):
         "reminders": s.query(Reminder).count(),
         "server_time": dt.datetime.now().strftime("%d %b %Y %H:%M"),
     }
+
+
+@router.get("/support-requests")
+def support_requests(
+    u: User = Depends(admin),
+    s: Session = Depends(db),
+):
+    requests = s.query(SupportRequest).order_by(SupportRequest.id.desc()).all()
+
+    return [
+        {
+            "id": r.id,
+            "name": r.name,
+            "phone": r.phone,
+            "gender": r.gender,
+            "category": r.category,
+            "description": r.description,
+            "status": r.status,
+            "created_at": r.created_at,
+        }
+        for r in requests
+    ]
+
+
+@router.patch("/support-requests/{request_id}")
+def update_support_request(
+    request_id: int,
+    data: dict,
+    u: User = Depends(admin),
+    s: Session = Depends(db),
+):
+    request = s.get(SupportRequest, request_id)
+
+    if not request:
+        raise HTTPException(404, "Support request not found")
+
+    status = data.get("status")
+
+    if status not in ("Pending", "In Progress", "Resolved"):
+        raise HTTPException(400, "Invalid status")
+
+    request.status = status
+    s.commit()
+
+    return {"ok": True, "status": status}

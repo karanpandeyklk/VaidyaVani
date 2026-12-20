@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#073B3A">
 <link rel="manifest" href="/static/manifest.json">
 <link rel="apple-touch-icon" href="/static/icon-192.png">
-<title>VaidyaVani · Your medicine, in your language</title>
+<title>VaidyaVani � Your medicine, in your language</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Noto+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap">
 <style>
 html {
@@ -44,7 +44,25 @@ input,select{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-
               box-shadow 0.25s ease,
               background 0.25s ease;
 }
+#helpDescription{
+  width:100%;
+  min-height:110px;
+  max-height:250px;
+  box-sizing:border-box;
+  resize:vertical;
+  padding:12px 14px;
+  border-radius:10px;
+  font-size:14px;
+  line-height:1.5;
+  overflow-y:auto;
+}
 
+@media(max-width:600px){
+  #helpDescription{
+    min-height:100px;
+    font-size:13px;
+  }
+}
 #passwordHelpMessage::placeholder {
   color: #899a9a;
   opacity: 0.85;
@@ -61,14 +79,241 @@ input,select{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-
   box-shadow: 0 0 0 4px rgba(14, 124, 123, 0.13);
 }
 
-@media (max-width: 600px) {
-  #passwordHelpMessage {
-    min-height: 115px;
-    padding: 13px;
-    font-size: 14px;
-    border-radius: 13px;
+/* Health Worker Patient Details */
+
+
+/* Health Worker Patient Details - Three Column Layout */
+#workerPatientDetails {
+  width: 100%;
+  max-width: 1050px;
+  margin: 16px auto;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+#workerPatientInfo {
+  width: 100%;
+  min-width: 0;
+}
+
+.worker-patient-details {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+
+.worker-patient-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 8px 0 20px;
+}
+
+.worker-patient-header h2 {
+  margin: 6px 0 10px;
+  font-size: 24px;
+}
+
+/* Arrange the four sections into three columns */
+.worker-patient-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+align-items: start;
+  gap: 18px;
+}
+
+.worker-patient-header {
+  grid-column: 1 / -1;
+}
+
+.worker-patient-section {
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 18px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.worker-patient-side-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+
+.worker-patient-section h3 {
+  margin: 0 0 14px;
+  font-size: 16px;
+}
+
+.worker-patient-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.worker-patient-field {
+  min-width: 0;
+  padding: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.worker-patient-field small {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+
+.worker-patient-field strong {
+  display: block;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.worker-patient-record {
+  min-width: 0;
+  padding: 12px 0;
+  margin: 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.worker-patient-record:first-of-type {
+  border-top: none;
+}
+
+.worker-patient-record p {
+  margin: 7px 0;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.worker-status {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: var(--bg);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+  overflow-wrap: anywhere;
+}
+.worker-patient-section {
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 18px;
+  background: linear-gradient(145deg, var(--bg), rgba(16, 185, 129, 0.06));
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  border-radius: 16px;
+  box-shadow: 0 3px 12px rgba(16, 185, 129, 0.05);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.worker-patient-section:hover {
+  border-color: rgba(16, 185, 129, 0.5);
+  box-shadow: 0 5px 16px rgba(16, 185, 129, 0.1);
+}
+
+.worker-patient-section h3 {
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  font-size: 16px;
+  color: var(--primary);
+  border-bottom: 2px solid rgba(16, 185, 129, 0.2);
+}
+.worker-patient-field {
+  min-width: 0;
+  padding: 10px;
+  background: rgba(16, 185, 129, 0.04);
+  border: 1px solid rgba(16, 185, 129, 0.1);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.worker-patient-section {
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 18px;
+  background: linear-gradient(145deg, var(--bg), rgba(16, 185, 129, 0.14));
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.10);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.worker-patient-section:hover {
+  border-color: rgba(16, 185, 129, 0.75);
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.16);
+}
+
+.worker-patient-section h3 {
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  font-size: 16px;
+  color: var(--primary);
+  border-bottom: 2px solid rgba(16, 185, 129, 0.4);
+}
+
+.worker-patient-field {
+  min-width: 0;
+  padding: 10px;
+  background: rgba(16, 185, 129, 0.10);
+  border: 1px solid rgba(16, 185, 129, 0.22);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+/* Tablet */
+@media (max-width: 900px) {
+  #workerPatientDetails {
+    max-width: 100%;
+  }
+
+  .worker-patient-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Mobile */
+@media (max-width: 600px) {
+  #workerPatientDetails {
+    padding: 13px;
+  }
+
+  .worker-patient-details {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .worker-patient-header h2 {
+    font-size: 21px;
+  }
+
+  .worker-patient-section {
+    padding: 15px;
+  }
+
+  .worker-patient-record {
+    padding: 10px 0;
+  }
+}
+
+@media (max-width: 380px) {
+  #workerPatientDetails {
+    padding: 10px;
+  }
+
+  .worker-patient-header h2 {
+    font-size: 19px;
+  }
+}
+
 
 label{display:block;font-weight:600;font-size:14.5px;margin:14px 0 5px}
 .hide{display:none!important}
@@ -834,9 +1079,80 @@ main{max-width:1080px;margin:0 auto;padding:18px 16px 110px}
 }
 
 
-nav.bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:15}
-nav.bar button{flex:1;max-width:130px;background:transparent;color:var(--muted);font-size:12px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:12px}
-nav.bar button span{font-size:21px}nav.bar button.on{color:var(--deep);background:var(--mint)}
+/* Modern floating mobile navigation */
+nav.bar{
+  position:fixed;
+  left:12px;
+  right:12px;
+  bottom:calc(10px + env(safe-area-inset-bottom,0px));
+  display:flex;
+  align-items:center;
+  justify-content:space-around;
+  gap:5px;
+  padding:9px 7px;
+  background:rgba(255,255,255,.94);
+  border:1px solid rgba(14,124,123,.14);
+  border-radius:22px;
+  box-shadow:0 8px 30px rgba(15,45,55,.16);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  z-index:15;
+}
+nav.bar button{
+  flex:1 1 0;
+  min-width:0;
+  max-width:none;
+  min-height:58px;
+  padding:6px 2px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  border:0;
+  border-radius:15px;
+  background:transparent;
+  color:var(--muted);
+  font-size:11px;
+  font-weight:600;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:background .22s ease,color .22s ease,transform .22s ease,box-shadow .22s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+nav.bar button span{
+  font-size:21px;
+  line-height:1.2;
+  transition:transform .22s ease;
+}
+nav.bar button:active{
+  transform:scale(.94);
+}
+nav.bar button.on{
+  background:linear-gradient(135deg,#d8f3ed,#e8f8f4);
+  color:#087d75;
+  box-shadow:inset 0 0 0 1px rgba(14,124,123,.10);
+}
+nav.bar button.on span{
+  transform:translateY(-2px);
+}
+@media(hover:hover){
+  nav.bar button:not(.on):hover{
+    background:#f0f8f6;
+    color:var(--deep);
+  }
+}
+@media(max-width:360px){
+  nav.bar{left:7px;right:7px;gap:2px;padding:7px 4px}
+  nav.bar button{font-size:10px}
+  nav.bar button span{font-size:19px}
+}
+@media(max-width:899px){
+  main{padding-bottom:105px}
+}
+@media (min-width:900px){
+  nav.bar{display:none}
+}
 /* "More" menu: phone-only list for the tabs that do not fit in the bottom bar */
 .morepanel{position:fixed;right:8px;left:8px;max-width:360px;margin-left:auto;bottom:calc(72px + env(safe-area-inset-bottom,0px));background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 40px #0004;padding:8px;z-index:16;display:grid;gap:2px}
 .morepanel button{width:100%;background:transparent;color:var(--text);text-align:left;font-weight:500;font-size:15.5px;padding:12px 14px;display:flex;align-items:center;gap:12px;border-radius:10px}
@@ -1502,13 +1818,23 @@ nav.bar button span{font-size:21px}nav.bar button.on{color:var(--deep);backgroun
   border-bottom: 1px solid var(--line);
   margin-bottom: 12px;
 }
-/* Doctor KPI cards - subtle accent */
+/* Doctor dashboard KPI cards - mint green theme */
+/* Doctor KPI cards - dashboard matching theme */
 #doctorPatientList > .grid > .card {
-  border-top: 3px solid var(--primary);
+  background:#f0f8f7;
+  border:1px solid #c9e2df;
+  border-top:3px solid var(--primary);
+  border-radius:14px;
+  box-shadow:0 3px 10px rgba(14,124,123,.08);
+  transition:transform .2s ease,box-shadow .2s ease;
 }
 
 #doctorPatientList > .grid > .card:hover {
-  border-top-color: #0f766e;
+  background:#e8f4f2;
+  border-color:#a9d2cd;
+  border-top-color:var(--primary);
+  box-shadow:0 6px 16px rgba(14,124,123,.13);
+  transform:translateY(-2px);
 }
 /* Doctor KPI cards - mobile layout */
 @media (max-width: 600px) {
@@ -1671,6 +1997,112 @@ body.doctor-mode #tnav button.on {
     font-size: 10px;
   }
 }
+
+/* Unified responsive desktop navigation */
+@media (min-width:900px) {
+  header.top{
+    flex-wrap:wrap;
+    gap:12px 16px;
+    padding:12px 20px;
+  }
+
+  header.top .logo{
+    flex-shrink:0;
+  }
+
+  #tnav,
+  body.doctor-mode #tnav{
+    display:flex;
+    flex:1 1 500px;
+    min-width:0;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-left:8px;
+  }
+
+  #tnav button,
+  body.doctor-mode #tnav button{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    min-height:40px;
+    padding:9px 13px;
+    border:1px solid transparent;
+    border-radius:12px;
+    background:transparent;
+    color:#d5e9e5;
+    font-size:14px;
+    font-weight:600;
+    white-space:nowrap;
+    cursor:pointer;
+    transition:background .22s ease,
+      color .22s ease,
+      border-color .22s ease,
+      transform .22s ease,
+      box-shadow .22s ease;
+  }
+
+  #tnav button:hover,
+  body.doctor-mode #tnav button:hover{
+    background:#ffffff18;
+    border-color:#ffffff25;
+    color:#fff;
+    transform:translateY(-2px);
+  }
+
+  #tnav button.on,
+  body.doctor-mode #tnav button.on{
+    background:linear-gradient(135deg,#d5f1e9,#e8f8f2);
+    border-color:#b8e5d8;
+    color:#075e58;
+    box-shadow:0 3px 10px #0002;
+  }
+
+  #tnav button:active,
+  body.doctor-mode #tnav button:active{
+    transform:scale(.96);
+  }
+
+  #tnav button:focus-visible{
+    outline:3px solid var(--amber);
+    outline-offset:3px;
+  }
+
+  header.top .hr{
+    flex-shrink:0;
+    margin-left:auto;
+  }
+}
+
+@media (min-width:900px) and (max-width:1100px){
+  header.top{
+    padding:10px 12px;
+    gap:8px;
+  }
+
+  #tnav,
+  body.doctor-mode #tnav{
+    gap:4px;
+    margin-left:2px;
+    background:rgba(255,255,255,.09);
+border:1px solid rgba(255,255,255,.20);
+border-radius:16px;
+padding:6px 10px;
+box-shadow:0 4px 16px rgba(0,0,0,.12);
+backdrop-filter:blur(12px);
+-webkit-backdrop-filter:blur(12px);
+  }
+
+  #tnav button,
+  body.doctor-mode #tnav button{
+    padding:8px 9px;
+    font-size:11.5px;
+  }
+}
+
 /* More menu visibility and scrolling fix */
 #morepanel:not(.hide) {
   display: grid;
@@ -2288,6 +2720,58 @@ body.doctor-mode #tnav button.on {
 @media(max-width:420px){
   #adminUsers.admin-users-grid{grid-template-columns:1fr;}
 }
+/* Health Worker patient card hover stability */
+#workerPatients .med {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#workerPatients .med:hover {
+  transform: none;
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+#workerPatients .med button.sm {
+  transition: background-color 0.2s ease;
+  transform: none;
+  box-shadow: none;
+}
+
+#workerPatients .med button.sm:hover {
+  background: #0B6665;
+  transform: none;
+  box-shadow: none;
+}
+/* Help Center - professional message textarea */
+#helpDescription{
+  width:100%;
+  min-height:125px;
+  padding:15px 17px;
+  font-family:inherit;
+  font-size:15px;
+  font-weight:450;
+  line-height:1.7;
+  letter-spacing:.2px;
+  color:#244b4b;
+  background:#f7fbfa;
+  border:1px solid #cbdedb;
+  border-radius:13px;
+  resize:vertical;
+  outline:none;
+  transition:all .2s ease;
+}
+
+#helpDescription::placeholder{
+  color:#8a9f9c;
+  font-size:14px;
+  font-weight:400;
+}
+
+#helpDescription:focus{
+  background:#fff;
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(14,124,123,.12);
+}
 </style>
 <link rel="stylesheet" href="/static/vv-ui.css?v=5">
 </head>
@@ -2298,7 +2782,7 @@ body.doctor-mode #tnav button.on {
 
 <section id="auth">
   <div class="left">
-    <div class="hero"><div class="mark">Rx</div><h1>VaidyaVani</h1><small>वैद्य वाणी</small>
+    <div class="hero"><div class="mark">Rx</div><h1>VaidyaVani</h1><small>????? ????</small>
     <p>Understand your medicine in your own language.</p></div>
     <div class="docbox"><div id="docart"><svg viewBox="0 0 400 480" role="img" aria-label="Illustration of a smiling woman doctor in a white coat with a stethoscope">
 <defs><linearGradient id="coat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#E3EFEC"/></linearGradient>
@@ -2327,24 +2811,35 @@ body.doctor-mode #tnav button.on {
 <text x="112" y="415" font-family="DM Serif Display,serif" font-size="16" fill="#073B3A">Dr.</text><text x="94" y="434" font-family="Noto Sans,sans-serif" font-size="9" font-weight="600" fill="#0E7C7B">VaidyaVani</text>
 <rect x="290" y="404" width="54" height="46" rx="7" fill="#F8FBFA" stroke="#CFE0DB" stroke-width="2"/><rect x="302" y="392" width="5" height="24" rx="2" fill="#0E7C7B"/><rect x="313" y="396" width="5" height="20" rx="2" fill="#F2B53C"/></g>
 <rect x="1" y="1" width="398" height="478" rx="39" fill="none" stroke="#ffffff40" stroke-width="2"/></svg></div>
-      <span class="bub bub1">💊 Understand your medicine</span><span class="bub bub2">🔊 Hindi, Tamil, Telugu and more</span><span class="bub bub3">⏰ Never miss a dose</span></div>
-    <div class="langs"><span>हिन्दी</span><span>தமிழ்</span><span>తెలుగు</span><span>বাংলা</span><span>मराठी</span><span>English</span></div>
+      <span class="bub bub1">?? Understand your medicine</span><span class="bub bub2">?? Hindi, Tamil, Telugu and more</span><span class="bub bub3">? Never miss a dose</span></div>
+    <div class="langs"><span>??????</span><span>?????</span><span>??????</span><span>?????</span><span>?????</span><span>English</span></div>
   </div>
   <div class="formbox">
+    <div id="helpLink" style="text-align:right;margin-bottom:10px">
+  
+</div>
     <div class="seg"><button class="on" id="sLogin" onclick="mode('login')">Log in</button><button id="sReg" onclick="mode('reg')">Create account</button></div>
-
+    <div style="text-align:right;margin-bottom:10px">
+</div>
     <div id="fLogin">
       <h2 style="margin-top:18px">Welcome back</h2>
       <label for="lp">Email or phone number</label><input id="lp" autocomplete="username" placeholder="name@gmail.com or phone number">
       <label for="lw">Password</label><input id="lw" type="password" autocomplete="current-password">
-      <div style="text-align:right;margin-top:6px"><button class="linkb" onclick="mode('forgot')">Forgot password?</button></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;gap:10px">
+  <button class="linkb" type="button" onclick="mode('help')">
+    Help & Support
+  </button>
+  <button class="linkb" type="button" onclick="mode('forgot')">
+    Forgot password?
+  </button>
+</div>
       <button class="go" onclick="login()">Log in</button>
     </div>
 
     <div id="fReg" class="hide">
       <h2 style="margin-top:18px">Create your account</h2>
       <div class="card" style="padding:12px;margin:12px 0;background:var(--mint)">
-  <b>🧑‍🦱 Patient Registration</b>
+  <b>????? Patient Registration</b>
   <p style="margin:4px 0 0;font-size:13px;color:var(--muted)">
     Public registration is available for patients only.
   </p>
@@ -2367,9 +2862,9 @@ body.doctor-mode #tnav button.on {
 <input id="re" type="email" autocomplete="email" placeholder="Enter your email address" required>
       <label for="rw">Password</label><input id="rw" type="password" autocomplete="new-password">
       <label for="rl">Language you understand best</label>
-      <select id="rl"><option value="Hindi|hi-IN">हिन्दी (Hindi, also for Bhojpuri)</option><option value="Tamil|ta-IN">தமிழ் (Tamil)</option>
-        <option value="Telugu|te-IN">తెలుగు (Telugu)</option><option value="Bengali|bn-IN">বাংলা (Bengali)</option>
-        <option value="Marathi|mr-IN">मराठी (Marathi)</option><option value="English|en-IN">English</option></select>
+      <select id="rl"><option value="Hindi|hi-IN">?????? (Hindi, also for Bhojpuri)</option><option value="Tamil|ta-IN">????? (Tamil)</option>
+        <option value="Telugu|te-IN">?????? (Telugu)</option><option value="Bengali|bn-IN">????? (Bengali)</option>
+        <option value="Marathi|mr-IN">????? (Marathi)</option><option value="English|en-IN">English</option></select>
       <div id="cg"><label for="rc">Caregiver phone (alerted if you miss a dose)</label><input id="rc" inputmode="numeric"></div>
       <div id="regOtpBox" class="hide">
   <label for="regOtp">Enter the 6-digit email verification code</label>
@@ -2396,6 +2891,65 @@ body.doctor-mode #tnav button.on {
       <button class="go" id="fpb" onclick="forgotStep()">Send code</button>
       <div style="text-align:center;margin-top:12px"><button class="linkb" onclick="mode('login')">Back to log in</button></div>
     </div>
+<div id="fHelp" class="hide">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px">
+  <div>
+    <h2 style="margin:0">VaidyaVani Help Center</h2>
+    <p class="fine">Tell us what problem you're facing. Our team will assist you.</p>
+  </div>
+  <span style="width:58px;height:58px;border-radius:50%;background:#d9f5ed;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+  <svg width="32" height="32" viewBox="0 0 24 24" fill="none"
+       stroke="#0e9f6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 14v-3a9 9 0 0 1 18 0v3"/>
+    <path d="M5 14h2v6H5a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2Z"/>
+    <path d="M17 14h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2z"/>
+    <path d="M17 20a3 3 0 0 1-3 2h-2"/>
+  </svg>
+</span>
+</div>
+
+  <form id="helpRequestForm" onsubmit="event.preventDefault(); submitHelpRequest()">
+    <label for="helpName">Full Name</label>
+    <input id="helpName" type="text" autocomplete="name" required>
+
+    <label for="helpMobile">Mobile Number</label>
+    <input id="helpMobile" type="tel" inputmode="numeric"
+           maxlength="10" pattern="[6-9][0-9]{9}"
+           placeholder="Enter 10-digit mobile number" required>
+
+    <label for="helpGender">Gender</label>
+    <select id="helpGender" required>
+      <option value="">Select gender</option>
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+      <option value="Other">Other</option>
+      <option value="Prefer not to say">Prefer not to say</option>
+    </select>
+
+    <label for="helpCategory">Issue Category</label>
+    <select id="helpCategory" required>
+      <option value="">Select issue</option>
+      <option value="Login Issue">Login Issue</option>
+      <option value="Account Creation">Account Creation</option>
+      <option value="OTP Issue">OTP Issue</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <label for="helpDescription">Describe Your Problem</label>
+    <textarea id="helpDescription" rows="4"
+              placeholder="Explain the issue you're facing..."
+              required></textarea>
+
+    <button class="go" type="submit">Submit Request</button>
+
+    <div style="text-align:center;margin-top:12px">
+      <button class="linkb" type="button" onclick="mode('login')">
+        ? Back
+      </button>
+    </div>
+  </form>
+</div>
+
 
 <div id="approvedResetForm" class="hide">
   <h2 style="margin-top:18px">Create New Password</h2>
@@ -2425,11 +2979,11 @@ body.doctor-mode #tnav button.on {
 </section>
 <div id="app" class="hide">
   <header class="top">
-    <div class="logo"><div class="mark">Rx</div><div><b>VaidyaVani</b><small>वैद्य वाणी</small></div></div>
+    <div class="logo"><div class="mark">Rx</div><div><b>VaidyaVani</b><small>????? ????</small></div></div>
     <nav class="tnav" id="tnav"></nav>
     <div class="hr">
-      <button class="sosb" id="sosBtn" onclick="go('t6')" title="Emergency help">🚑 108</button>
-      <button class="bell" id="bellBtn" onclick="go('t2')" title="Reminders">🔔<i id="bc" class="hide">0</i></button>
+      <button class="sosb" id="sosBtn" onclick="go('t6')" title="Emergency help">?? 108</button>
+      <button class="bell" id="bellBtn" onclick="go('t2')" title="Reminders">??<i id="bc" class="hide">0</i></button>
       <div class="me"><button class="meb" id="meb"><span class="av" id="av"></span><span class="mn"><b id="uname"></b><small id="ubadge"></small></span></button>
         <div class="menu hide" id="menu">
   <div class="mi">
@@ -2438,21 +2992,21 @@ body.doctor-mode #tnav button.on {
   </div>
 
   <button onclick="go('t8')">
-    <span>👤</span> My Profile
+    <span>??</span> My Profile
   </button>
 <button data-about="1" onclick="go('t11')">
-    <span>👨‍💻</span> About Developer
+    <span>?????</span> About Developer
   </button><button id="passwordHelpMenuBtn" onclick="go('t10')">
-  <span>🔐</span> Password Reset Help
+  <span>??</span> Password Reset Help
 </button>
   <button id="mov" class="hide" onclick="go('t4')">
-    <span>📊</span> Programme overview
+    <span>??</span> Programme overview
   </button>
 
   <div class="menu-divider"></div>
 
   <button class="out" onclick="logout()">
-    <span>↪</span> Log out
+    <span>?</span> Log out
   </button>
 </div>
 </div>
@@ -2463,20 +3017,20 @@ body.doctor-mode #tnav button.on {
       <div class="card welcome c8"><div><h2 id="hello"></h2><p id="hsub"></p><span class="chip2" id="hdate"></span></div>
         <div class="ring" id="ring" style="--p:0"><b id="rpct">0%</b><small>taken today</small></div>
         <svg class="wecg" viewBox="0 0 800 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40H140l12-4 12 4h60l10-8 8 8h80l12-36 18 62 14-26h90l12-4 12 4h70l14-30 14 50 10-20h120"/></svg></div>
-      <div class="stack c4"><div class="card mini"><div class="ic">⏰</div><div><small>Next dose</small><b id="nextv">—</b></div></div>
-        <div class="card mini"><div class="ic">📄</div><div><small>Prescriptions saved</small><b id="pxn">0</b></div></div></div>
+      <div class="stack c4"><div class="card mini"><div class="ic">?</div><div><small>Next dose</small><b id="nextv">�</b></div></div>
+        <div class="card mini"><div class="ic">??</div><div><small>Prescriptions saved</small><b id="pxn">0</b></div></div></div>
       <div class="card c8"><h3>Today's schedule</h3><div id="tl"></div></div>
       <div class="card c4"><h3>My health readings</h3><div id="vit"></div>
         <div class="vf"><select id="vt" onchange="vsel()"><option value="bp">Blood pressure</option><option value="sugar">Blood sugar</option><option value="wt">Weight</option></select>
           <input id="va" inputmode="decimal" placeholder="Top (systolic)"><input id="vb" inputmode="decimal" placeholder="Bottom (diastolic)"><button class="sm" style="margin:0" onclick="addV()">Save</button></div>
         <p class="fine">Saved on this device. General ranges only; ask your doctor what is right for you.</p></div>
       <div class="tiles c12">
-        <button class="tile" onclick="go('t1')"><span>📷</span>Scan prescription<small>Upload and understand</small></button>
-        <button class="tile" onclick="go('t3')"><span>🎤</span>Ask by voice<small>In your language</small></button>
-        <button class="tile" onclick="go('t5')"><span>📚</span>Health library<small>Mother, child, elders</small></button>
-        <button class="tile red" onclick="go('t6')"><span>🚑</span>Emergency<small>108 and first aid</small></button></div>
+        <button class="tile" onclick="go('t1')"><span>??</span>Scan prescription<small>Upload and understand</small></button>
+        <button class="tile" onclick="go('t3')"><span>??</span>Ask by voice<small>In your language</small></button>
+        <button class="tile" onclick="go('t5')"><span>??</span>Health library<small>Mother, child, elders</small></button>
+        <button class="tile red" onclick="go('t6')"><span>??</span>Emergency<small>108 and first aid</small></button></div>
       <div class="card c6"><h3>Recent prescriptions</h3><div id="px"></div></div>
-      <div class="card tip c6"><h3>Health tip for today</h3><p id="tip"></p><button class="alt" onclick="speak(tipT,tipL)">🔊 Listen</button></div>
+      <div class="card tip c6"><h3>Health tip for today</h3><p id="tip"></p><button class="alt" onclick="speak(tipT,tipL)">?? Listen</button></div>
     </div>
 
     <div id="t1" class="sec hide">
@@ -2487,7 +3041,7 @@ body.doctor-mode #tnav button.on {
     </div>
     <div id="t2" class="sec hide"><div class="card"><h2>Today's medicines</h2><div id="rems"></div><div id="alerts" class="warn hide"></div></div></div>
     <div id="t3" class="sec hide"><div class="card"><h2>Ask a health question</h2>
-      <input id="q" placeholder="Type, or tap Speak"><div class="actions"><button class="alt" onclick="listen()">🎤 Speak</button><button onclick="ask()">Ask</button></div><div id="ans"></div></div></div>
+      <input id="q" placeholder="Type, or tap Speak"><div class="actions"><button class="alt" onclick="listen()">?? Speak</button><button onclick="ask()">Ask</button></div><div id="ans"></div></div></div>
     <div id="t4" class="sec hide">
   <div id="adminDashboardContent">
 <div class="card">
@@ -2499,27 +3053,27 @@ body.doctor-mode #tnav button.on {
 <div class="admin-mini-grid" style="margin-top:14px">
     <div class="card">
       <h3>Doctors</h3>
-      <div id="adminDoctors" class="stat-value">—</div>
+      <div id="adminDoctors" class="stat-value">�</div>
     </div>
 
     <div class="card">
       <h3>Health Workers</h3>
-      <div id="adminWorkers" class="stat-value">—</div>
+      <div id="adminWorkers" class="stat-value">�</div>
     </div>
 
     <div class="card">
       <h3>Administrators</h3>
-      <div id="adminAdmins" class="stat-value">—</div>
+      <div id="adminAdmins" class="stat-value">�</div>
     </div>
 
     <div class="card">
       <h3>Unassigned Patients</h3>
-      <div id="adminUnassigned" class="stat-value">—</div>
+      <div id="adminUnassigned" class="stat-value">�</div>
     </div>
 
     <div class="card">
       <h3>Missed Doses Today</h3>
-      <div id="adminMissed" class="stat-value">—</div>
+      <div id="adminMissed" class="stat-value">�</div>
     </div>
   </div>
 </div>
@@ -2563,7 +3117,7 @@ body.doctor-mode #tnav button.on {
   </div>
 
   <div class="worker-summary">
-    <div class="worker-summary-icon">👥</div>
+    <div class="worker-summary-icon">??</div>
     <div>
       <span>My Patients</span>
       <strong id="workerPatientCount">0</strong>
@@ -2580,7 +3134,7 @@ body.doctor-mode #tnav button.on {
 </div>
 
 <div class="card hide" id="workerPatientDetails" style="margin-top:16px">
-  <button class="alt" onclick="loadWorkerPatients()">← Back to patients</button>
+  <button class="alt" onclick="loadWorkerPatients()">? Back to patients</button>
   <div id="workerPatientInfo" style="margin-top:18px"></div>
 </div>
 
@@ -2629,14 +3183,13 @@ body.doctor-mode #tnav button.on {
 </div>
 
 <div class="card" style="margin-top:16px">
-  <h2>👥 User Management</h2>
+  <h2>?? User Management</h2>
   <p style="color:var(--muted)">
     Create accounts and manage registered users.
   </p>
 
-  <div class="card" style="margin-top:14px">
-    <h3>➕ Create New Account</h3>
-
+  <div class="card" id="createUserSection" style="margin-top:14px">
+  <h3>? Create New Account</h3>
     <form id="adminCreateUserForm" onsubmit="createAdminUser(event)">
       <div class="grid">
         <div>
@@ -2691,9 +3244,33 @@ body.doctor-mode #tnav button.on {
   </div>
 
   <div style="margin-top:20px">
-    <h3>🔐 Password Reset Requests</h3>
+    <h3>?? Password Reset Requests</h3>
     <div id="adminResetRequests">Loading requests...</div>
   </div>
+  <div class="card" id="supportRequestPanel" style="margin-top:20px">
+  <h3 style="text-align:center !important;width:100%;display:block;">
+  <svg width="22" height="22" viewBox="0 0 24 24"
+       fill="none" stroke="#16a34a" stroke-width="2"
+       stroke-linecap="round" stroke-linejoin="round"
+       style="vertical-align:middle;margin-right:6px;">
+    <path d="M3 14v-3a9 9 0 0 1 18 0v3"/>
+    <path d="M5 14h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2z"/>
+    <path d="M19 14h-2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2z"/>
+  </svg>
+  Help & Support Requests
+</h3>
+<p class="fine" style="text-align:center">View and manage requests submitted through the Help Center.</p>
+<input
+  type="text"
+  id="supportSearch"
+  placeholder="?? Search by name, mobile, ticket ID or category..."
+  oninput="filterSupportRequests()"
+  style="display:block;width:100%;max-width:450px;margin:16px auto"
+>
+  <div id="supportRequests">
+    Loading requests...
+  </div>
+</div>
 </div>
 
   </div>
@@ -2702,7 +3279,7 @@ body.doctor-mode #tnav button.on {
     <div id="t6" class="sec hide"><h2 style="font-size:28px;margin-bottom:12px">Emergency help</h2>
       <div class="calls"><a class="call" href="tel:108">Ambulance<b>108</b></a><a class="call" href="tel:112">All emergencies<b>112</b></a>
         <a class="call alt2" href="tel:102">Mother and baby<b>102</b></a><a class="call alt2" href="tel:1098">Childline<b>1098</b></a></div>
-      <a class="call alt2" style="margin-bottom:14px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/hospital+near+me">📍 Find the nearest hospital on the map</a>
+      <a class="call alt2" style="margin-bottom:14px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/hospital+near+me">?? Find the nearest hospital on the map</a>
       <h3 style="font-size:22px;margin-bottom:8px">First aid</h3><div id="fa"></div>
       <div class="warn">First aid is only for the first few minutes. Call 108 or go to a hospital for anything serious.</div></div>
       <div id="t7" class="sec hide">
@@ -2765,7 +3342,7 @@ body.doctor-mode #tnav button.on {
 
     <div class="profile-image-text">
       <h2 id="profileImageHeading">Your Health,<br>Our Priority</h2>
-      <p id="profileImageSubtext">♡ Care • Connect • Heal</p>
+      <p id="profileImageSubtext">? Care � Connect � Heal</p>
     </div>
   </div>
 
@@ -2838,7 +3415,7 @@ body.doctor-mode #tnav button.on {
 </div>
 <div id="t10" class="sec hide">
   <div class="card">
-    <h2>🔐 Password Reset Help</h2>
+    <h2>?? Password Reset Help</h2>
     <p style="color:var(--muted)">
       Send a request to the administrator for password reset assistance.
     </p>
@@ -2867,7 +3444,7 @@ body.doctor-mode #tnav button.on {
   <div id="doctorPatientList">
 
     <div class="card">
-      <h2>🩺 Doctor Dashboard</h2>
+      <h2>?? Doctor Dashboard</h2>
       <p style="color:var(--muted)">
         Monitor assigned patients, medication adherence and patient health.
       </p>
@@ -2877,25 +3454,25 @@ body.doctor-mode #tnav button.on {
 
       <div class="card">
         <p style="color:var(--muted)">Assigned Patients</p>
-        <h2 id="doctorTotalPatients">—</h2>
+        <h2 id="doctorTotalPatients">�</h2>
         <span class="chip">Your patients</span>
       </div>
 
       <div class="card">
         <p style="color:var(--muted)">Needs Attention</p>
-        <h2 id="doctorAttentionPatients">—</h2>
+        <h2 id="doctorAttentionPatients">�</h2>
         <span class="chip">Patients with missed doses</span>
       </div>
 
       <div class="card">
         <p style="color:var(--muted)">Scheduled Doses</p>
-        <h2 id="doctorTotalDoses">—</h2>
+        <h2 id="doctorTotalDoses">�</h2>
         <span class="chip">Today's reminders</span>
       </div>
 
       <div class="card">
         <p style="color:var(--muted)">Doses Taken</p>
-        <h2 id="doctorTakenDoses">—</h2>
+        <h2 id="doctorTakenDoses">�</h2>
         <span class="chip">Today's adherence</span>
       </div>
 
@@ -2947,7 +3524,7 @@ body.doctor-mode #tnav button.on {
 
   <div class="card hide" id="doctorPatientDetails" style="margin-top:16px">
     <button class="doctor-back-btn" onclick="loadDoctorPatients()">
-  <span>←</span> Back
+  <span>?</span> Back
 </button>
     <div id="doctorPatientInfo" style="margin-top:18px"></div>
   </div>
@@ -2971,21 +3548,21 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const RN={patient:"Patient",doctor:"Doctor",worker:"Health worker",admin:"Admin"};
 
 const NAV = [
-  ["t0", "🏠", "Home"],
-  ["t1", "📄", "Prescription"],
-  ["t2", "⏰", "Reminders"],
-  ["t3", "💬", "Ask"],
-  ["t5", "📚", "Learn"],
-  ["t6", "🚑", "Emergency"],
+  ["t0", "??", "Home"],
+  ["t1", "??", "Prescription"],
+  ["t2", "?", "Reminders"],
+  ["t3", "??", "Ask"],
+  ["t5", "??", "Learn"],
+  ["t6", "??", "Emergency"],
 
-  ["t4", "📊", "Overview"],
-  ["t9", "🩺", "Dashboard"],
-  ["doc-patients", "👥", "My Patients"],
-  ["doc-prescriptions", "📋", "Prescriptions"],
-  ["doc-adherence", "📈", "Adherence"],
-  ["doc-notifications", "🔔", "Notifications"],
-  ["t8", "👤", "Profile"],
-  ["t7", "ℹ️", "About Us"]
+  ["t4", "??", "Overview"],
+  ["t9", "??", "Dashboard"],
+  ["doc-patients", "??", "My Patients"],
+  ["doc-prescriptions", "??", "Prescriptions"],
+  ["doc-adherence", "??", "Adherence"],
+  ["doc-notifications", "??", "Notifications"],
+  ["t8", "??", "Profile"],
+  ["t7", "??", "About Us"]
 ];
 
 // Roles that may open the Overview. buildNav() and go() both use this one list,
@@ -2995,22 +3572,61 @@ const canOverview = () => !!S && OVERVIEW_ROLES.includes(S.role);
 // Tabs shown in the phone bottom bar. Everything else goes into the "More" menu.
 const BAR_MAIN = ["t0", "t1", "t2", "t3", "t5"];
 
-const LBL={taken:"✔ Taken",missed:"Missed",due:"Take now",upcoming:"Later today"};
+const LBL={taken:"? Taken",missed:"Missed",due:"Take now",upcoming:"Later today"};
 function toast(m){const t=$("toast");t.textContent=m;t.classList.remove("hide");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.add("hide"),4500)}
 async function api(url,opt={}){const r=await fetch(url,opt);const d=await r.json().catch(()=>({}));
   if(!r.ok){toast(d.detail||"Something went wrong. Please try again.");throw d} return d}
 
+async function submitHelpRequest() {
+  const payload = {
+    name: $("helpName").value.trim(),
+    phone: $("helpMobile").value.trim(),
+    gender: $("helpGender").value,
+    category: $("helpCategory").value,
+    description: $("helpDescription").value.trim()
+  };
 
+  const btn = document.querySelector("#helpRequestForm button[type='submit']");
+  btn.disabled = true;
+  btn.textContent = "Submitting...";
+
+  try {
+    const response = await fetch("/api/support", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(payload)
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.detail || "Unable to submit request");
+    }
+
+    toast("Support request submitted successfully!");
+    $("helpRequestForm").reset();
+    mode("login");
+
+  } catch (error) {
+    toast(error.message || "Something went wrong. Please try again.");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Submit Request";
+  }
+}
 /* ---- auth ---- */
 
 function mode(m) {
-  ["Login", "Reg", "Forgot"].forEach(k =>
+  ["Login", "Reg", "Forgot", "Help"].forEach(k =>
     $("f" + k).classList.toggle("hide", k.toLowerCase() !== m)
   );
 
-  $("gArea").classList.toggle("hide", m === "forgot");
+$("gArea").classList.toggle("hide", m === "forgot" || m === "help");
   $("sLogin").classList.toggle("on", m === "login");
   $("sReg").classList.toggle("on", m === "reg");
+
+  $("sLogin").classList.toggle("hide", m === "help");
+  $("sReg").classList.toggle("hide", m === "help");
 
   if (m === "forgot") {
     $("fp2").classList.add("hide");
@@ -3025,7 +3641,6 @@ function mode(m) {
     $("regOtp").value = "";
   }
 }
-
 async function forgotStep() {
   if ($("fp2").classList.contains("hide")) {
     await api("/api/forgot", {
@@ -3218,7 +3833,7 @@ function show(){if(!S)return;
   $("auth").classList.add("hide");document.body.classList.add("inapp");$("app").classList.remove("hide");
   const nm=(S.role==="doctor"?"Dr. ":"")+S.name;
   $("av").textContent=(S.name.trim()[0]||"U").toUpperCase();$("uname").textContent=nm;$("ubadge").textContent=RN[S.role]||S.role;
-  $("mname").textContent=nm;$("mrole").textContent=(RN[S.role]||S.role)+" · 🌐 "+S.language;
+  $("mname").textContent=nm;$("mrole").textContent=(RN[S.role]||S.role)+" � ?? "+S.language;
 updatePasswordHelpMenu();
 $("bellBtn").classList.toggle("hide", !["patient"].includes(S.role));
 $("sosBtn").classList.toggle("hide", !["patient"].includes(S.role));
@@ -3237,58 +3852,106 @@ if (!remRefreshTimer) {
 }
 
 
+
 function buildNav() {
-const ROLE_NAV = {
-  patient: ["t0", "t1", "t2", "t3", "t5", "t6", "t8", "t7"],
-  worker: ["t4", "t8", "t7"],
-  doctor: [
-    "t9",
-    "doc-patients",
-    "doc-prescriptions",
-    "doc-adherence",
-    "doc-notifications",
-    "t7",
-    "t8"
-  ],
-  admin:  ["t4", "t8", "t7"]
-};
+  const ROLE_NAV = {
+    patient: ["t0", "t1", "t2", "t3", "t5", "t6", "t8", "t7"],
+    worker: ["t4", "t8", "t7"],
+    doctor: [
+      "t9",
+      "doc-patients",
+      "doc-prescriptions",
+      "doc-adherence",
+      "doc-notifications",
+      "t7",
+      "t8"
+    ],
+    admin: ["t4", "t8", "t7"]
+  };
 
-const allowedTabs = ROLE_NAV[S.role] || [];
+  const allowedTabs = ROLE_NAV[S.role] || [];
+  const items = NAV.filter(n => allowedTabs.includes(n[0]));
 
-const items = NAV.filter(n => allowedTabs.includes(n[0]));
-
-  // Laptop: every tab in the top menu
+  // Laptop navigation
   $("tnav").innerHTML = items.map(n =>
-    `<button type="button" data-t="${n[0]}">${n[1]} ${n[2]}</button>`
-  ).join("");
+  `<button type="button" data-t="${n[0]}">${n[1]} ${n[2]}</button>`
+).join("");
 
-  // Phone: main tabs in the bottom bar, the rest behind a "More" button
-const mobileMain = S.role === "patient"
-  ? ["t0", "t1", "t2", "t3", "t8"]
-  : S.role === "doctor"
-    ? ["t9", "doc-patients", "doc-adherence", "t8"]
-    : BAR_MAIN;
+if (S.role === "admin") {
+  $("tnav").innerHTML += `
+    <button type="button" onclick="openHelpSupport()">
+      ?? Help & Support
+    </button>
+    <button type="button" onclick="scrollToAdminSection('adminResetRequests')">
+      ?? Password Reset Requests
+    </button>
+    <button type="button" onclick="scrollToAdminSection('adminUsers')">
+      ?? User Management
+    </button>
+    <button type="button" onclick="scrollToAdminSection('createUserSection')">
+      ? Create User
+    </button>
+  `;
+}
 
-const barItems = items.filter(n => mobileMain.includes(n[0]));
-const moreItems = items.filter(n => !mobileMain.includes(n[0]));
+  // Phone bottom navigation
+  const mobileMain = S.role === "patient"
+    ? ["t0", "t1", "t2", "t3", "t8"]
+    : S.role === "doctor"
+      ? ["t9", "doc-patients", "doc-adherence", "t8"]
+      : S.role === "admin"
+        ? ["t4", "admin-create", "admin-users", "admin-resets", "admin-help"]
+        : BAR_MAIN;
+
+  const barItems = items.filter(n => mobileMain.includes(n[0]));
+
+  if (S.role === "admin") {
+    barItems.push(
+      ["admin-create", "?", "Create"],
+      ["admin-users", "??", "Users"],
+      ["admin-resets", "??", "Resets"],
+      ["admin-help", "??", "Help"]
+    );
+  }
+
+  const moreItems = items.filter(n => !mobileMain.includes(n[0]));
 
   $("bnav").innerHTML = barItems.map(n =>
     `<button type="button" data-t="${n[0]}"><span>${n[1]}</span>${n[2]}</button>`
   ).join("") + (moreItems.length
-    ? `<button type="button" id="morebtn" aria-haspopup="true" aria-expanded="false"><span>☰</span>More</button>`
+    ? `<button type="button" id="morebtn" aria-haspopup="true" aria-expanded="false"><span>?</span>More</button>`
     : "");
 
+  // Remaining tabs in More
   $("morepanel").innerHTML = moreItems.map(n =>
     `<button type="button" role="menuitem" data-t="${n[0]}"><span>${n[1]}</span>${n[2]}</button>`
   ).join("");
+
   $("morepanel").classList.add("hide");
 
-  document.querySelectorAll("#tnav button[data-t], #bnav button[data-t], #morepanel button[data-t]")
-    .forEach(b => {
-      b.onclick = () => go(b.dataset.t);
-    });
+  // Navigation click handling
+  document.querySelectorAll(
+    "#tnav button[data-t], #bnav button[data-t], #morepanel button[data-t]"
+  ).forEach(b => {
+    b.onclick = () => {
+      const actions = {
+        "admin-create": "createUserSection",
+        "admin-users": "adminUsers",
+        "admin-resets": "adminResetRequests",
+        "admin-help": "supportRequestPanel"
+      };
 
+      if (actions[b.dataset.t]) {
+        scrollToAdminSection(actions[b.dataset.t]);
+      } else {
+        go(b.dataset.t);
+      }
+    };
+  });
+
+  // More menu toggle
   const mb = $("morebtn");
+
   if (mb) {
     mb.onclick = () => {
       const closed = $("morepanel").classList.toggle("hide");
@@ -3298,18 +3961,57 @@ const moreItems = items.filter(n => !mobileMain.includes(n[0]));
 
   $("mov").classList.toggle("hide", !canOverview());
 
-  // Open the correct dashboard according to user role
-const defaultTab = {
-  patient: "t0",
-  doctor: "t9",
-  worker: "t4",
-  admin: "t4"
-};
+  // Default dashboard
+  const defaultTab = {
+    patient: "t0",
+    doctor: "t9",
+    worker: "t4",
+    admin: "t4"
+  };
 
-go(defaultTab[S.role] || "t0");
+  go(defaultTab[S.role] || "t0");
 }
 
+async function scrollToAdminSection(id) {
+  if (S.role !== "admin") return;
 
+  window.adminSectionNavigation = true;
+  go("t4");
+  window.adminSectionNavigation = false;
+
+  await Promise.all([
+    loadStats(),
+    loadAssignmentPanel(),
+    loadAdminUsers(),
+    loadSupportRequests(),
+    loadResetRequests()
+  ]);
+
+  requestAnimationFrame(() => {
+    const element = document.getElementById(id);
+    if (!element) return;
+
+    const headerHeight =
+      document.querySelector("header.top")?.getBoundingClientRect().height || 0;
+
+    const position =
+      element.getBoundingClientRect().top +
+      window.scrollY -
+      headerHeight - 16;
+
+    window.scrollTo({
+      top: Math.max(0, position),
+      behavior: "smooth"
+    });
+  });
+}
+function openHelpSupport() {
+  if (S.role === "admin") {
+    scrollToAdminSection("supportRequestPanel");
+  } else {
+    mode("help");
+  }
+}
 function go(t) {
   const navKey = t;
 
@@ -3358,7 +4060,9 @@ pageSections.forEach(id => {
   }
 });
   $("menu").classList.add("hide");
+  if (!window.adminSectionNavigation) {
   scrollTo(0, 0);
+}
     if (doctorNavTargets[navKey]) {
     setTimeout(() => {
       const target = $(doctorNavTargets[navKey]);
@@ -3387,12 +4091,13 @@ pageSections.forEach(id => {
   $("workerPatientPanel").classList.toggle("hide", S.role !== "worker");
   $("workerPatientDetails").classList.add("hide");
 
-  if (S.role === "admin") {
-    loadStats();
-    loadAssignmentPanel();
-    loadAdminUsers();
-    loadResetRequests();
-  }
+  if (S.role === "admin" && !window.adminSectionNavigation) {
+  loadStats();
+  loadAssignmentPanel();
+  loadAdminUsers();
+  loadSupportRequests();
+  loadResetRequests();
+}
 
   if (S.role === "worker") {
     loadWorkerPatients();
@@ -3407,28 +4112,28 @@ if (t === "t10") loadMyPasswordResetRequests();
 }
 
 
-const TIPS=[["Wash hands with soap for 20 seconds before eating and after using the toilet.","खाने से पहले और शौच के बाद साबुन से 20 सेकंड तक हाथ धोएं।"],
-["Drink clean, boiled or filtered water to stay safe from stomach infections.","पेट के संक्रमण से बचने के लिए साफ, उबला या छना हुआ पानी पिएं।"],
-["Finish the full course of antibiotics, even if you feel better.","बेहतर महसूस होने पर भी एंटीबायोटिक का पूरा कोर्स पूरा करें।"],
-["Pregnant women should attend every check-up and take iron and folic acid as advised.","गर्भवती महिलाएं सभी जांच करवाएं और सलाह अनुसार आयरन व फोलिक एसिड लें।"],
-["Keep medicines away from children, in a cool and dry place.","दवाइयां बच्चों की पहुंच से दूर, ठंडी और सूखी जगह पर रखें।"],
-["For chest pain, heavy bleeding or trouble breathing, call 108 at once.","सीने में दर्द, ज्यादा खून बहने या सांस की तकलीफ में तुरंत 108 पर कॉल करें।"]];
+const TIPS=[["Wash hands with soap for 20 seconds before eating and after using the toilet.","???? ?? ???? ?? ??? ?? ??? ????? ?? 20 ????? ?? ??? ?????"],
+["Drink clean, boiled or filtered water to stay safe from stomach infections.","??? ?? ??????? ?? ???? ?? ??? ???, ???? ?? ??? ??? ???? ?????"],
+["Finish the full course of antibiotics, even if you feel better.","????? ????? ???? ?? ?? ??????????? ?? ???? ????? ???? ?????"],
+["Pregnant women should attend every check-up and take iron and folic acid as advised.","??????? ??????? ??? ???? ?????? ?? ???? ?????? ???? ? ????? ???? ????"],
+["Keep medicines away from children, in a cool and dry place.","??????? ?????? ?? ????? ?? ???, ???? ?? ???? ??? ?? ?????"],
+["For chest pain, heavy bleeding or trouble breathing, call 108 at once.","???? ??? ????, ?????? ??? ???? ?? ???? ?? ????? ??? ????? 108 ?? ??? ?????"]];
 function setHome(){const hi=S.language==="Hindi",t=TIPS[Math.floor(Date.now()/864e5)%TIPS.length],h=new Date().getHours();
   tipT=hi?t[1]:t[0];tipL=hi?"hi-IN":"en-IN";$("tip").textContent=tipT;
   $("hello").textContent=(h<12?"Good morning, ":h<17?"Good afternoon, ":"Good evening, ")+(S.role==="doctor"?"Dr. ":"")+S.name;
   $("hdate").textContent=new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"})}
-function rowsHTML(rs){return rs.length?`<div class="tl">`+rs.map(r=>`<div class="tr"><span class="dot d-${r.status}">${r.status==="taken"?"✓":""}</span><div class="tb"><b>${esc(r.medicine)}</b><span class="tm">${esc(r.time)}</span><br><span class="tag t-${r.status}">${LBL[r.status]}</span>${r.status==="due"||r.status==="missed"?`<button class="sm" onclick="took(${r.id})">I took it</button>`:""}</div></div>`).join("")+`</div>`
+function rowsHTML(rs){return rs.length?`<div class="tl">`+rs.map(r=>`<div class="tr"><span class="dot d-${r.status}">${r.status==="taken"?"?":""}</span><div class="tb"><b>${esc(r.medicine)}</b><span class="tm">${esc(r.time)}</span><br><span class="tag t-${r.status}">${LBL[r.status]}</span>${r.status==="due"||r.status==="missed"?`<button class="sm" onclick="took(${r.id})">I took it</button>`:""}</div></div>`).join("")+`</div>`
   :`<p class="empty">No medicines scheduled yet. <a href="#" onclick="go('t1');return false">Upload a prescription</a> to create your schedule.</p>`}
 function homeSum(rs){const n=rs.length,k=rs.filter(r=>r.status==="taken").length,p=n?Math.round(100*k/n):0;
   $("ring").style.setProperty("--p",p);$("rpct").textContent=p+"%";
   const due=rs.find(r=>r.status==="due"),nx=rs.find(r=>r.status==="upcoming"),miss=rs.filter(r=>r.status==="missed").length;
   $("hsub").textContent=!n?"Upload a prescription to build your medicine schedule.":k===n?"All of today's medicines are done. Well done!":`${n-k} of ${n} doses still to go today.`;
-  $("nextv").textContent=due?"Now":nx?nx.time:n?"Done":"—";
+  $("nextv").textContent=due?"Now":nx?nx.time:n?"Done":"�";
   const bc=(rs.filter(r=>r.status==="due").length)+miss;$("bc").textContent=bc;$("bc").classList.toggle("hide",!bc);
   $("tl").innerHTML=rowsHTML(rs);$("rems").innerHTML=rowsHTML(rs)}
 
 /* ---- readings (saved in this browser) ---- */
-const VT={bp:["Blood pressure","mmHg","🩸"],sugar:["Blood sugar","mg/dL","🍬"],wt:["Weight","kg","⚖️"]};
+const VT={bp:["Blood pressure","mmHg","??"],sugar:["Blood sugar","mg/dL","??"],wt:["Weight","kg","??"]};
 const vk=()=>"vv_v_"+UID,getV=()=>JSON.parse(localStorage.getItem(vk())||"[]");
 function vsel(){const bp=$("vt").value==="bp";$("vb").classList.toggle("hide",!bp);$("va").placeholder=bp?"Top (systolic)":VT[$("vt").value][1]}
 function addV(){const t=$("vt").value,a=$("va").value.trim(),b=$("vb").value.trim();if(!a||(t==="bp"&&!b))return toast("Please enter the reading first.");
@@ -3446,29 +4151,29 @@ function renderV(){const all=getV();let h="";
 const pk=()=>"vv_p_"+UID,getP=()=>JSON.parse(localStorage.getItem(pk())||"[]");
 function savePx(d){const l=getP();l.unshift({...d,at:Date.now()});localStorage.setItem(pk(),JSON.stringify(l.slice(0,10)));renderPx()}
 function renderPx(){const l=getP();$("pxn").textContent=l.length;
-  $("px").innerHTML=l.length?l.slice(0,4).map((p,i)=>`<div class="pxr"><span class="ic">📄</span><div><b>${esc(p.diagnosis||"Prescription")}</b><br><small>${new Date(p.at).toLocaleDateString("en-IN",{day:"numeric",month:"short"})} · ${(p.medicines||[]).length} medicines</small></div><button class="sm alt" onclick="viewPx(${i})">View</button></div>`).join("")
+  $("px").innerHTML=l.length?l.slice(0,4).map((p,i)=>`<div class="pxr"><span class="ic">??</span><div><b>${esc(p.diagnosis||"Prescription")}</b><br><small>${new Date(p.at).toLocaleDateString("en-IN",{day:"numeric",month:"short"})} � ${(p.medicines||[]).length} medicines</small></div><button class="sm alt" onclick="viewPx(${i})">View</button></div>`).join("")
   :`<p class="empty">Nothing here yet. Your explained prescriptions will appear here.</p>`}
 function viewPx(i){render(getP()[i]);go("t1")}
 async function upload(){const f=$("file").files[0];if(!f)return toast("Please choose a prescription photo first.");
-  const b=$("goBtn");b.disabled=true;b.textContent="Reading your prescription…";const fd=new FormData();fd.append("file",f);
+  const b=$("goBtn");b.disabled=true;b.textContent="Reading your prescription�";const fd=new FormData();fd.append("file",f);
   try{const d=await api("/api/prescriptions",{method:"POST",headers:hdr(),body:fd});render(d);if(d.readable!==false&&d.confidence!=="low")savePx(d);loadRems()}
   finally{b.disabled=false;b.textContent="Explain this prescription"}}
 function render(d){lastSummary=d.summary||"";
   if(d.readable===false||d.confidence==="low"){$("result").innerHTML=`<div class="warn"><b>We could not read this clearly.</b> Please take a sharper photo in good light, or show it to your health worker.</div>`;return}
   $("result").innerHTML=`<div class="pad"><div class="rx">Rx</div><h2>${esc(d.diagnosis||"Your prescription")}</h2><div class="sum"><p>${esc(d.summary)}</p></div>
-   <div class="actions"><button onclick="speak(lastSummary)">🔊 Listen</button><button class="alt" onclick="speechSynthesis.cancel()">Stop</button></div>
-   ${(d.medicines||[]).map(m=>`<div class="med"><b>💊 ${esc(m.name)}</b> <span style="color:var(--muted)">${esc(m.dose)}</span><br>${esc(m.simple_explanation)}<br>${(m.times||[]).map(t=>`<span class="chip">⏰ ${esc(t)}</span>`).join("")}<span class="chip">${esc(m.days)} days</span><span class="chip">${esc(m.with_food)} food</span></div>`).join("")}
-   ${d.extra_instructions?`<p>${esc(d.extra_instructions)}</p>`:""}${(d.warnings||[]).map(w=>`<div class="warn">⚠ ${esc(w)}</div>`).join("")}
+   <div class="actions"><button onclick="speak(lastSummary)">?? Listen</button><button class="alt" onclick="speechSynthesis.cancel()">Stop</button></div>
+   ${(d.medicines||[]).map(m=>`<div class="med"><b>?? ${esc(m.name)}</b> <span style="color:var(--muted)">${esc(m.dose)}</span><br>${esc(m.simple_explanation)}<br>${(m.times||[]).map(t=>`<span class="chip">? ${esc(t)}</span>`).join("")}<span class="chip">${esc(m.days)} days</span><span class="chip">${esc(m.with_food)} food</span></div>`).join("")}
+   ${d.extra_instructions?`<p>${esc(d.extra_instructions)}</p>`:""}${(d.warnings||[]).map(w=>`<div class="warn">? ${esc(w)}</div>`).join("")}
    <div class="warn">AI can make mistakes. Please confirm every medicine with your doctor.${d.confidence==="medium"?" Some parts were hard to read.":""}</div></div>`;
   speak(lastSummary)}
 
 /* ---- voice + ask ---- */
 function speak(t,l){if(!t)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=l||S.lang_code;u.rate=.9;speechSynthesis.speak(u)}
 function listen(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return toast("Voice input works in Chrome.");
-  const r=new R();r.lang=S.lang_code;r.onresult=e=>{$("q").value=e.results[0][0].transcript;ask()};r.start();toast("Listening…")}
-async function ask(){const q=$("q").value.trim();if(!q)return toast("Type or speak your question first.");$("ans").textContent="Thinking…";
+  const r=new R();r.lang=S.lang_code;r.onresult=e=>{$("q").value=e.results[0][0].transcript;ask()};r.start();toast("Listening�")}
+async function ask(){const q=$("q").value.trim();if(!q)return toast("Type or speak your question first.");$("ans").textContent="Thinking�";
   const d=await api("/api/ask",{method:"POST",headers:{...hdr(),"Content-Type":"application/json"},body:JSON.stringify({question:q})});
-  lastAnswer=d.answer;$("ans").innerHTML=`<div class="warn" style="background:var(--mint);border-color:var(--line)">${esc(d.answer)}</div><div class="actions"><button class="alt" onclick="speak(lastAnswer)">🔊 Listen again</button></div>`;speak(d.answer)}
+  lastAnswer=d.answer;$("ans").innerHTML=`<div class="warn" style="background:var(--mint);border-color:var(--line)">${esc(d.answer)}</div><div class="actions"><button class="alt" onclick="speak(lastAnswer)">?? Listen again</button></div>`;speak(d.answer)}
 
 /* ---- reminders ---- */
 async function loadRems(){const rs=await api("/api/reminders",{headers:hdr()});homeSum(rs);
@@ -3512,7 +4217,7 @@ async function loadStats() {
       const maxCount = Math.max(1, ...prescriptions.map(day =>Number(day.n) || 0));
 
       analytics.innerHTML = `
-        <h3>Prescriptions Created · Last 7 Days</h3>
+        <h3>Prescriptions Created � Last 7 Days</h3>
 
         ${prescriptions.length ? `
           <div style="display:flex;align-items:end;gap:10px;height:170px;padding:14px 4px 8px">
@@ -3582,7 +4287,7 @@ async function loadStats() {
             }).join("")}
           </div>
           <p style="font-size:12px;color:var(--muted)">
-            Daily adherence · Historical percentages are estimates.
+            Daily adherence � Historical percentages are estimates.
           </p>
         `
         : "<p>No weekly activity available.</p>";
@@ -3613,7 +4318,7 @@ async function loadStats() {
               return `
                 <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border,#ddd)">
                   <b>${esc(name.replaceAll("_", " ").replace(/\b\w/g, c => c.toUpperCase()))}</b>
-                  <span class="chip">${healthy ? "✓ " : "• "}${esc(String(status))}</span>
+                  <span class="chip">${healthy ? "? " : "� "}${esc(String(status))}</span>
                 </div>
               `;
             }).join("") || "<p>No system checks available.</p>";
@@ -3632,7 +4337,83 @@ async function loadStats() {
     $("stats").innerHTML = "<p>Unable to load dashboard statistics.</p>";
   }
 }
+let allSupportRequests = [];
 
+function filterSupportRequests() {
+  const query = $("supportSearch").value.toLowerCase().trim();
+
+  const filtered = allSupportRequests.filter(r =>
+    String(r.id).includes(query) ||
+    (r.name || "").toLowerCase().includes(query) ||
+    (r.phone || "").includes(query) ||
+    (r.category || "").toLowerCase().includes(query)
+  );
+
+  renderSupportRequests(filtered);
+}
+async function loadSupportRequests() {
+  if (S.role !== "admin") return;
+
+  $("supportRequests").textContent = "Loading requests...";
+
+  try {
+    const requests = await api("/api/dash/support-requests", {
+      headers: hdr()
+    });
+
+allSupportRequests = requests;
+renderSupportRequests(allSupportRequests);
+  } catch (error) {
+    $("supportRequests").textContent = "Unable to load support requests.";
+  }
+}
+
+function renderSupportRequests(requests) {
+  $("supportRequests").innerHTML = requests.length
+    ? requests.map(r => `
+        <div class="med">
+          <div class="support-ticket-header">
+  <b>${esc(r.name)}</b>
+  <span class="support-ticket-id">Ticket #${r.id}</span>
+</div>
+          <p>Mobile: ${esc(r.phone)}</p>
+          <p>Submitted: ${r.created_at ? new Date(r.created_at).toLocaleString("en-IN", {dateStyle:"medium",timeStyle:"short"}) : "Not available"}</p>
+          <p>Gender: ${esc(r.gender)}</p>
+          <p>Category: <span class="chip">${esc(r.category)}</span></p>
+          <p>Message: ${esc(r.description)}</p>
+          <p>Status: <span class="support-status-badge ${r.status === "Pending" ? "pending" : r.status === "In Progress" ? "in-progress" : "resolved"}">${esc(r.status)}</span></p>
+          <select id="support-status-${r.id}">
+            ${["Pending","In Progress","Resolved"].map(status =>
+              `<option value="${status}" ${r.status === status ? "selected" : ""}>${status}</option>`
+            ).join("")}
+          </select>
+          <button class="sm" onclick="updateSupportStatus(${r.id})">
+            Update Status
+          </button>
+        </div>
+      `).join("")
+    : "<p>No matching support requests found.</p>";
+}
+async function updateSupportStatus(id) {
+  const status = $("support-status-" + id).value;
+
+  try {
+    await api(`/api/dash/support-requests/${id}`, {
+      method: "PATCH",
+      headers: {
+        ...hdr(),
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({status})
+    });
+
+    toast("Support request status updated!");
+    loadSupportRequests();
+
+  } catch (error) {
+    console.error(error);
+  }
+}
 /* ---- patient assignment ---- */
 
 async function loadAdminUsers() {
@@ -3803,7 +4584,10 @@ async function loadResetRequests() {
     box.innerHTML = requests.length
       ? requests.map(r => `
           <div class="med">
-            <b>${esc(r.name)}</b>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+  <b>${esc(r.name)}</b>
+  <span class="fine">Ticket #${r.id}</span>
+</div>
             <p>Email: ${esc(r.email)}</p>
             <p>Phone: ${esc(r.phone)}</p>
             <p>Message: ${esc(r.message || "No message provided")}</p>
@@ -3904,7 +4688,7 @@ async function loadAssignmentPanel() {
       ? assignments.map(a => `
           <div class="chip" style="display:block;margin:8px 0">
             <b>${esc(a.patient_name)}</b>
-            → ${esc(a.worker_name)}
+            ? ${esc(a.worker_name)}
           </div>
         `).join("")
       : "<p>No healthworker assignments yet.</p>";
@@ -3913,7 +4697,7 @@ async function loadAssignmentPanel() {
       ? doctorAssignments.map(a => `
           <div class="chip" style="display:block;margin:8px 0">
             <b>${esc(a.patient_name)}</b>
-            → Dr. ${esc(a.doctor_name)}
+            ? Dr. ${esc(a.doctor_name)}
           </div>
         `).join("")
       : "<p>No doctor assignments yet.</p>";
@@ -4032,7 +4816,7 @@ $("workerPatientCount").textContent = patients.length;
     $("workerPatients").innerHTML = patients.length
       ? patients.map(p => `
           <div class="med">
-            <b>👤 ${esc(p.name)}</b>
+            <b>?? ${esc(p.name)}</b>
             <span class="chip">Patient ID: ${p.id}</span>
             <button class="sm" onclick="viewWorkerPatient(${p.id})">
               View History
@@ -4043,10 +4827,11 @@ $("workerPatientCount").textContent = patients.length;
 
   } catch (error) {
     $("workerPatients").textContent = "Unable to load patients.";
-    $("workerPatientCount").textContent = "—";
+    $("workerPatientCount").textContent = "�";
     console.error("Healthworker patient loading failed:", error);
   }
 }
+
 
 async function viewWorkerPatient(pid) {
   if (S.role !== "worker") {
@@ -4058,34 +4843,115 @@ async function viewWorkerPatient(pid) {
       headers: hdr()
     });
 
-    const details = Object.entries(p)
-      .filter(([key]) => key !== "id")
-      .map(([key, value]) => {
-        const label = key
-          .replace(/_/g, " ")
-          .replace(/\b\w/g, c => c.toUpperCase());
+    const showValue = value => {
+      if (value === null || value === undefined || value === "") {
+        return "Not available";
+      }
+      if (Array.isArray(value)) {
+        return value.length ? value.map(String).join(", ") : "Not available";
+      }
+      if (typeof value === "object") {
+        return Object.entries(value)
+          .map(([key, val]) => `${key.replace(/_/g, " ")}: ${val ?? "Not available"}`)
+          .join(" | ") || "Not available";
+      }
+      return String(value);
+    };
 
-        const display =
-          value === null || value === undefined || value === ""
-            ? "Not available"
-            : typeof value === "object"
-              ? JSON.stringify(value, null, 2)
-              : String(value);
-
-        return `
-          <div class="med">
-            <b>${esc(label)}</b>
-            <p style="white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0">
-              ${esc(display)}
-            </p>
+    const caregiver = p.caregiver && typeof p.caregiver === "object" && !Array.isArray(p.caregiver)
+      ? Object.entries(p.caregiver).map(([key, value]) => `
+          <div class="worker-patient-field">
+            <small>${esc(key.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase()))}</small>
+            <strong>${esc(showValue(value))}</strong>
+          </div>
+        `).join("")
+      : `
+          <div class="worker-patient-field">
+            <small>Caregiver Details</small>
+            <strong>${esc(showValue(p.caregiver))}</strong>
           </div>
         `;
-      }).join("");
+
+    const doses = Array.isArray(p.doses) ? p.doses : [];
+    const prescriptions = Array.isArray(p.prescriptions) ? p.prescriptions : [];
+
+    const doseHtml = doses.length
+      ? doses.map(d => `
+          <div class="worker-patient-record">
+            <p><strong>Medicine:</strong> ${esc(showValue(d.medicine))}</p>
+            <p><strong>Time:</strong> ${esc(showValue(d.time))}</p>
+            <p><strong>Status:</strong> <span class="worker-status">${esc(showValue(d.status))}</span></p>
+          </div>
+        `).join("")
+      : '<p class="empty">No medication schedule available.</p>';
+
+    const prescriptionHtml = prescriptions.length
+      ? prescriptions.map(px => `
+          <div class="worker-patient-record">
+            <p><strong>Date:</strong> ${esc(showValue(px.date))}</p>
+            <p><strong>Diagnosis:</strong> ${esc(showValue(px.diagnosis))}</p>
+            <p><strong>Confidence:</strong> ${esc(showValue(px.confidence))}</p>
+            <p><strong>Prescribed Medicines:</strong></p>
+            ${
+              Array.isArray(px.medicines) && px.medicines.length
+                ? px.medicines.map(m => `
+                    <p>
+                      ${esc(showValue(m.name))} �
+                      ${esc(showValue(m.dose))},
+                      ${esc(showValue(m.days))} days
+                    </p>
+                  `).join("")
+                : '<p>No medicine details available.</p>'
+            }
+          </div>
+        `).join("")
+      : '<p class="empty">No prescription history available.</p>';
 
     $("workerPatientInfo").innerHTML = `
-      <h2>Patient History</h2>
-      <span class="chip">Patient ID: ${p.id}</span>
-      ${details || '<p class="empty">No history available.</p>'}
+      <div class="worker-patient-details">
+        <div class="worker-patient-header">
+          <div>
+            <span class="worker-eyebrow">HEALTH WORKER PORTAL</span>
+            <h2>Patient Details</h2>
+            <span class="chip">Patient ID: ${esc(showValue(p.id))}</span>
+          </div>
+        </div>
+
+        <section class="worker-patient-section">
+          <h3>Patient Profile</h3>
+          <div class="worker-patient-grid">
+            <div class="worker-patient-field">
+              <small>Full Name</small>
+              <strong>${esc(showValue(p.name))}</strong>
+            </div>
+            <div class="worker-patient-field">
+              <small>Phone Number</small>
+              <strong>${esc(showValue(p.phone))}</strong>
+            </div>
+            <div class="worker-patient-field">
+              <small>Preferred Language</small>
+              <strong>${esc(showValue(p.language))}</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="worker-patient-section">
+          <h3>Medication Schedule</h3>
+          ${doseHtml}
+        </section>
+
+        <div class="worker-patient-side-stack">
+          <section class="worker-patient-section">
+            <h3>Caregiver Information</h3>
+            <div class="worker-patient-grid">${caregiver}</div>
+          </section>
+
+          <section class="worker-patient-section">
+            <h3>Prescription History</h3>
+            ${prescriptionHtml}
+          </section>
+        </div>
+      </div>
     `;
 
     $("workerPatientPanel").classList.add("hide");
@@ -4135,7 +5001,7 @@ function filterDoctorPatients() {
   $("doctorPatients").innerHTML = filtered.length
     ? filtered.map(p => `
         <div class="med">
-          <b>👤 ${esc(p.name)}</b>
+          <b>?? ${esc(p.name)}</b>
           <span class="chip">ID: ${p.id}</span>
           ${p.last_prescription
   ? `<span class="chip">Last Prescription: ${esc(p.last_prescription)}</span>`
@@ -4206,8 +5072,8 @@ async function loadDoctorPatients() {
   <b style="font-size:12px">Health Alerts</b>
   <p style="margin-top:6px">
     ${attentionPatients
-      ? `⚠️ ${attentionPatients} patient(s) have missed medication doses.`
-      : "✓ No patients currently need attention."}
+      ? `?? ${attentionPatients} patient(s) have missed medication doses.`
+      : "? No patients currently need attention."}
   </p>
 </div>
 
@@ -4285,7 +5151,7 @@ async function viewDoctorPatient(pid) {
       ? prescriptions.map((rx, index) => `
           <div class="med" style="display:block;margin-top:12px">
             <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
-              <b>📄 Prescription ${index + 1}: ${esc(rx.diagnosis || "Prescription")}</b>
+              <b>?? Prescription ${index + 1}: ${esc(rx.diagnosis || "Prescription")}</b>
               <span class="chip">${esc(rx.date || "Date unavailable")}</span>
             </div>
 
@@ -4298,10 +5164,10 @@ async function viewDoctorPatient(pid) {
             ${(rx.medicines || []).length
               ? rx.medicines.map(m => `
                   <div style="padding:9px;margin-top:7px;background:var(--bg);border-radius:8px">
-                    <b>💊 ${esc(m.name || "Medicine")}</b>
+                    <b>?? ${esc(m.name || "Medicine")}</b>
                     <p style="margin:4px 0;font-size:12px">
                       Dose: ${esc(m.dose || "Not specified")}
-                      · Duration: ${esc(m.days || "Not specified")}
+                      � Duration: ${esc(m.days || "Not specified")}
                     </p>
                   </div>
                 `).join("")
@@ -4313,7 +5179,7 @@ async function viewDoctorPatient(pid) {
     const doseHTML = doses.length
       ? doses.map(d => `
           <div class="med">
-            <b>💊 ${esc(d.medicine)}</b>
+            <b>?? ${esc(d.medicine)}</b>
             <span class="chip">${esc(d.time)}</span>
             <span class="chip">${esc(d.status)}</span>
           </div>
@@ -4327,7 +5193,7 @@ async function viewDoctorPatient(pid) {
   <div class="doctor-detail-grid">
 
     <div class="doctor-detail-panel">
-      <h3>👤 Personal Information</h3>
+      <h3>?? Personal Information</h3>
       <p><b>Name:</b> ${esc(p.name || "Not available")}</p>
       <p><b>Phone:</b> ${esc(p.phone || "Not available")}</p>
       <p><b>Language:</b> ${esc(p.language || "Not available")}</p>
@@ -4335,12 +5201,12 @@ async function viewDoctorPatient(pid) {
     </div>
 
     <div class="doctor-detail-panel">
-      <h3>💊 Medication Schedule</h3>
+      <h3>?? Medication Schedule</h3>
       ${doseHTML}
     </div>
 
     <div class="doctor-detail-panel">
-      <h3>📄 Prescription History (${prescriptions.length})</h3>
+      <h3>?? Prescription History (${prescriptions.length})</h3>
       ${prescriptionHTML}
     </div>
 
@@ -4359,27 +5225,27 @@ async function viewDoctorPatient(pid) {
 }
 
 
-const LIB=[["Maternal","Go for at least 4 antenatal check-ups during pregnancy.","गर्भावस्था में कम से कम 4 बार जांच कराएं।"],
-["Maternal","Take iron and folic acid tablets daily as advised, and eat green leafy vegetables.","सलाह अनुसार रोज़ आयरन और फोलिक एसिड की गोली लें और हरी पत्तेदार सब्जियां खाएं।"],
-["Child","Breastfeed only for the first 6 months.","पहले 6 महीने सिर्फ मां का दूध पिलाएं।"],
-["Child","Keep your child's vaccination card safe and never miss a due date.","बच्चे का टीकाकरण कार्ड संभालकर रखें और कोई तारीख न चूकें।"],
-["Child","For loose motions give ORS and clean water. See a doctor if it lasts more than a day.","दस्त में ओआरएस और साफ पानी दें। एक दिन से ज्यादा रहे तो डॉक्टर को दिखाएं।"],
-["Elderly","Take medicines at the same time every day and keep a list of them.","दवा रोज़ एक ही समय पर लें और उनकी सूची साथ रखें।"],
-["Elderly","Walk 20 to 30 minutes daily and get your eyes and blood pressure checked regularly.","रोज़ 20 से 30 मिनट टहलें और आंख व बीपी की जांच नियमित कराएं।"],
-["Prevention","Sleep under a mosquito net to prevent malaria and dengue.","मलेरिया और डेंगू से बचने के लिए मच्छरदानी में सोएं।"],
-["Prevention","Eat less salt and sugar, and stay away from tobacco.","नमक और चीनी कम खाएं और तंबाकू से दूर रहें।"]];
-const FA=[["🔥 Burns","Cool the burn under clean running water for 20 minutes. Do not apply toothpaste, oil or ice. Cover loosely with a clean cloth. Go to hospital if it is large or on the face or hands.","जले हुए हिस्से को 20 मिनट साफ बहते पानी में ठंडा करें। टूथपेस्ट, तेल या बर्फ न लगाएं। साफ कपड़े से ढीला ढकें। जलना बड़ा हो या चेहरे या हाथ पर हो तो अस्पताल जाएं।"],
-["🩸 Heavy bleeding","Press firmly on the wound with a clean cloth and do not lift it to check. Raise the injured limb. Call 108 if bleeding does not stop.","साफ कपड़े से घाव को कसकर दबाएं, बार-बार हटाकर न देखें। घायल अंग को ऊपर उठाएं। खून न रुके तो 108 पर कॉल करें।"],
-["🐍 Snake bite","Keep the person calm and still. Keep the bitten limb steady and remove rings or tight items. Do not cut, suck or tie the bite. Go to a hospital at once or call 108.","व्यक्ति को शांत और स्थिर रखें। काटे हुए अंग को हिलने न दें और अंगूठी या कसी चीजें उतारें। घाव को काटें, चूसें या कसकर बांधें नहीं। तुरंत अस्पताल जाएं या 108 पर कॉल करें।"],
-["⚡ Fits (seizure)","Move hard objects away. Do not put anything in the mouth. Turn the person on their side once the shaking stops. Call 108 if it lasts more than 5 minutes.","आसपास से कठोर चीजें हटाएं। मुंह में कुछ न डालें। झटके रुकने पर व्यक्ति को करवट से लिटाएं। 5 मिनट से ज्यादा चले तो 108 पर कॉल करें।"],
-["😵 Fainting","Lay the person flat and raise the legs. Loosen tight clothes and give fresh air. If they do not wake within a minute, call 108.","व्यक्ति को सीधा लिटाएं और पैर ऊपर उठाएं। कसे कपड़े ढीले करें और हवा आने दें। एक मिनट में होश न आए तो 108 पर कॉल करें।"],
-["🌡️ Child with fever","Dress the child lightly, give plenty of fluids and wipe with a cloth dipped in lukewarm water. See a doctor the same day if the fever lasts over 2 days, or the child is very sleepy, has fits or trouble breathing.","बच्चे को हल्के कपड़े पहनाएं, खूब तरल पदार्थ दें और गुनगुने पानी के कपड़े से पोंछें। बुखार 2 दिन से ज्यादा रहे, बच्चा बहुत सुस्त हो, झटके आएं या सांस में तकलीफ हो तो उसी दिन डॉक्टर को दिखाएं।"]];
+const LIB=[["Maternal","Go for at least 4 antenatal check-ups during pregnancy.","?????????? ??? ?? ?? ?? 4 ??? ???? ??????"],
+["Maternal","Take iron and folic acid tablets daily as advised, and eat green leafy vegetables.","???? ?????? ???? ???? ?? ????? ???? ?? ???? ??? ?? ??? ???????? ???????? ?????"],
+["Child","Breastfeed only for the first 6 months.","???? 6 ????? ????? ??? ?? ??? ???????"],
+["Child","Keep your child's vaccination card safe and never miss a due date.","????? ?? ??????? ????? ??????? ???? ?? ??? ????? ? ??????"],
+["Child","For loose motions give ORS and clean water. See a doctor if it lasts more than a day.","???? ??? ????? ?? ??? ???? ???? ?? ??? ?? ?????? ??? ?? ?????? ?? ???????"],
+["Elderly","Take medicines at the same time every day and keep a list of them.","??? ???? ?? ?? ??? ?? ??? ?? ???? ???? ??? ?????"],
+["Elderly","Walk 20 to 30 minutes daily and get your eyes and blood pressure checked regularly.","???? 20 ?? 30 ???? ????? ?? ??? ? ???? ?? ???? ?????? ??????"],
+["Prevention","Sleep under a mosquito net to prevent malaria and dengue.","??????? ?? ????? ?? ???? ?? ??? ????????? ??? ?????"],
+["Prevention","Eat less salt and sugar, and stay away from tobacco.","??? ?? ???? ?? ???? ?? ?????? ?? ??? ?????"]];
+const FA=[["?? Burns","Cool the burn under clean running water for 20 minutes. Do not apply toothpaste, oil or ice. Cover loosely with a clean cloth. Go to hospital if it is large or on the face or hands.","??? ??? ?????? ?? 20 ???? ??? ???? ???? ??? ???? ????? ????????, ??? ?? ???? ? ?????? ??? ????? ?? ???? ????? ???? ???? ?? ?? ????? ?? ??? ?? ?? ?? ??????? ?????"],
+["?? Heavy bleeding","Press firmly on the wound with a clean cloth and do not lift it to check. Raise the injured limb. Call 108 if bleeding does not stop.","??? ????? ?? ??? ?? ???? ?????, ???-??? ????? ? ?????? ???? ??? ?? ??? ?????? ??? ? ???? ?? 108 ?? ??? ?????"],
+["?? Snake bite","Keep the person calm and still. Keep the bitten limb steady and remove rings or tight items. Do not cut, suck or tie the bite. Go to a hospital at once or call 108.","??????? ?? ???? ?? ????? ????? ???? ??? ??? ?? ????? ? ??? ?? ?????? ?? ??? ????? ??????? ??? ?? ?????, ????? ?? ???? ?????? ????? ????? ??????? ???? ?? 108 ?? ??? ?????"],
+["? Fits (seizure)","Move hard objects away. Do not put anything in the mouth. Turn the person on their side once the shaking stops. Call 108 if it lasts more than 5 minutes.","????? ?? ???? ????? ?????? ???? ??? ??? ? ?????? ???? ????? ?? ??????? ?? ???? ?? ??????? 5 ???? ?? ?????? ??? ?? 108 ?? ??? ?????"],
+["?? Fainting","Lay the person flat and raise the legs. Loosen tight clothes and give fresh air. If they do not wake within a minute, call 108.","??????? ?? ???? ?????? ?? ??? ??? ?????? ??? ????? ???? ???? ?? ??? ??? ???? ?? ???? ??? ??? ? ?? ?? 108 ?? ??? ?????"],
+["??? Child with fever","Dress the child lightly, give plenty of fluids and wipe with a cloth dipped in lukewarm water. See a doctor the same day if the fever lasts over 2 days, or the child is very sleepy, has fits or trouble breathing.","????? ?? ????? ????? ??????, ??? ??? ?????? ??? ?? ??????? ???? ?? ????? ?? ??????? ????? 2 ??? ?? ?????? ???, ????? ???? ????? ??, ???? ??? ?? ???? ??? ????? ?? ?? ??? ??? ?????? ?? ???????"]];
 function setCat(c){cat=c;renderLib()}
 function renderLib(){const hi=S.language==="Hindi",cs=["All",...new Set(LIB.map(x=>x[0]))];
   $("cats").innerHTML=cs.map(c=>`<button class="cat ${c===cat?"on":""}" onclick="setCat('${c}')">${c}</button>`).join("");
-  $("lib").innerHTML=LIB.filter(x=>cat==="All"||x[0]===cat).map(x=>{const t=hi?x[2]:x[1];return `<div class="card li"><span class="chip">${x[0]}</span><p>${esc(t)}</p><button class="alt sm" style="margin:0" data-t="${esc(t)}" data-l="${hi?"hi-IN":"en-IN"}" onclick="speak(this.dataset.t,this.dataset.l)">🔊 Listen</button></div>`}).join("")}
+  $("lib").innerHTML=LIB.filter(x=>cat==="All"||x[0]===cat).map(x=>{const t=hi?x[2]:x[1];return `<div class="card li"><span class="chip">${x[0]}</span><p>${esc(t)}</p><button class="alt sm" style="margin:0" data-t="${esc(t)}" data-l="${hi?"hi-IN":"en-IN"}" onclick="speak(this.dataset.t,this.dataset.l)">?? Listen</button></div>`}).join("")}
 function renderFA(){const hi=S.language==="Hindi";
-  $("fa").innerHTML=FA.map(x=>{const t=hi?x[2]:x[1];return `<details class="fa"><summary>${x[0]}</summary><p>${esc(t)}</p><button class="alt sm" style="margin:0 0 12px" data-t="${esc(t)}" data-l="${hi?"hi-IN":"en-IN"}" onclick="speak(this.dataset.t,this.dataset.l)">🔊 Listen</button></details>`}).join("")}
+  $("fa").innerHTML=FA.map(x=>{const t=hi?x[2]:x[1];return `<details class="fa"><summary>${x[0]}</summary><p>${esc(t)}</p><button class="alt sm" style="margin:0 0 12px" data-t="${esc(t)}" data-l="${hi?"hi-IN":"en-IN"}" onclick="speak(this.dataset.t,this.dataset.l)">?? Listen</button></details>`}).join("")}
 
 async function loadProfile() {
   try {
@@ -4409,7 +5275,7 @@ if (roleBadge) {
       heading.innerHTML = "Your Wellness,<br>Our Mission";
     }
 
-    subtext.textContent = "Care • Connect • Heal";
+    subtext.textContent = "Care � Connect � Heal";
 
     const data = await api("/api/profile", {
       headers: hdr()
@@ -4678,7 +5544,7 @@ async function setPw(){await api("/api/set-password",{method:"POST",headers:{...
   $("npw").value="";$("pwm").classList.add("hide");toast("Password saved. You can now log in with your email or phone.")}
 function sos(){go("t6")}
 
-(function(){const ic=["💊","🩺","✚","❤️","💉","🧬","💊","✚"],bg=$("bg");
+(function(){const ic=["??","??","?","??","??","??","??","?"],bg=$("bg");
   for(let i=0;i<16;i++){const e=document.createElement("span");e.className="fl";e.textContent=ic[i%ic.length];
     e.style.cssText=`left:${Math.random()*96}%;font-size:${20+Math.random()*22}px;animation-duration:${16+Math.random()*16}s;animation-delay:-${Math.random()*28}s`;bg.appendChild(e)}})();
 if("Notification" in window&&Notification.permission==="default")Notification.requestPermission();

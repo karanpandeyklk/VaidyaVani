@@ -213,6 +213,19 @@ class ApprovedPasswordReset(Base):
     created_at = Column(DateTime, default=dt.datetime.utcnow)
 
 
+class SupportRequest(Base):
+    __tablename__ = "support_requests"
+
+    id = Column(Integer, primary_key=True)
+    name = Column(String(150), nullable=False)
+    phone = Column(String(15), nullable=False)
+    gender = Column(String(30), nullable=False)
+    category = Column(String(100), nullable=False)
+    description = Column(Text, nullable=False)
+    status = Column(String(30), default="Pending")
+    created_at = Column(String, default=lambda: dt.datetime.now().isoformat())
+
+
 # Create tables that do not already exist.
 Base.metadata.create_all(engine)
 
@@ -371,9 +384,54 @@ class ReminderCreate(BaseModel):
     time: str
 
 
+class HelpRequestIn(BaseModel):
+    name: str
+    phone: str
+    gender: str
+    category: str
+    description: str
+
+
 # ---------------------------------------------------------------------------
 # Authentication APIs
 # ---------------------------------------------------------------------------
+
+
+@app.post("/api/support")
+def create_support_request(
+    r: HelpRequestIn,
+    s: Session = Depends(db),
+):
+    name = r.name.strip()
+    phone = r.phone.strip()
+    description = r.description.strip()
+
+    if not name or not description:
+        raise HTTPException(400, "Please fill all required fields")
+
+    if not re.fullmatch(r"[6-9][0-9]{9}", phone):
+        raise HTTPException(400, "Enter a valid 10-digit mobile number")
+
+    if r.gender not in ("Male", "Female", "Other", "Prefer not to say"):
+        raise HTTPException(400, "Invalid gender")
+
+    if r.category not in ("Login Issue", "Account Creation", "OTP Issue", "Other"):
+        raise HTTPException(400, "Invalid issue category")
+
+    request = SupportRequest(
+        name=name,
+        phone=phone,
+        gender=r.gender,
+        category=r.category,
+        description=description,
+        status="Pending",
+    )
+
+    s.add(request)
+    s.commit()
+    s.refresh(request)
+
+    return {"ok": True, "message": "Support request submitted successfully"}
 
 
 @app.post("/api/register")
