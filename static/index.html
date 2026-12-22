@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -3307,7 +3307,9 @@ if (S.role === "admin") {
   `;
 }
   const mobileMain = S.role === "patient"
-    ? ["t0", "t1", "t2", "t3", "t8"]
+  ? ["t0", "t1", "t2", "t3", "t8"]
+  : S.role === "worker"
+    ? ["t4", "t8", "t7"]
     : S.role === "doctor"
       ? ["t9", "doc-patients", "doc-adherence", "t8"]
       : S.role === "admin"
@@ -3316,7 +3318,7 @@ if (S.role === "admin") {
   const barItems = items.filter(n => mobileMain.includes(n[0]));
   if (S.role === "admin") {
     barItems.push(
-      ["admin-create", "?", "Create"],
+      ["admin-create", "＋", "Create"],
       ["admin-users", "👥", "Users"],
       ["admin-resets", "🔐", "Resets"],
       ["admin-help", "🆘", "Help"]
@@ -3643,23 +3645,45 @@ async function loadStats() {
           const system = await api("/api/dash/system", {
             headers: hdr()
           });
-          const checks = system.checks || system;
-          healthBox.innerHTML = Object.entries(checks)
-            .map(([name, value]) => {
-              const status = typeof value === "object" && value !== null
-                ? (value.status ?? value.ok ?? value.enabled ?? "Available")
-                : value;
-              const healthy =
-                status === true ||
-                ["ok", "healthy", "available", "connected", "enabled"]
-                  .includes(String(status).toLowerCase());
-              return `
-                <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border,#ddd)">
-                  <b>${esc(name.replaceAll("_", " ").replace(/\b\w/g, c => c.toUpperCase()))}</b>
-                  <span class="chip">${healthy ? "✓ " : "• "}${esc(String(status))}</span>
-                </div>
-              `;
-            }).join("") || "<p>No system checks available.</p>";
+          
+const checks = Array.isArray(system.checks) ? system.checks : [];
+
+healthBox.innerHTML = checks.map(check => {
+  const healthy = check.ok === true;
+
+  return `
+    <div style="
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:14px 0;
+      border-bottom:1px solid var(--border,#ddd);
+    ">
+      <div style="min-width:0;">
+        <div style="font-weight:600;">
+          ${esc(check.name)}
+        </div>
+        <div style="
+          font-size:12px;
+          color:var(--muted);
+          margin-top:5px;
+        ">
+          ${esc(check.note || "")}
+        </div>
+      </div>
+
+      <span class="chip" style="
+        flex-shrink:0;
+        color:${healthy ? '#15803d' : '#b45309'};
+        background:${healthy ? '#dcfce7' : '#fef3c7'};
+      ">
+        ${healthy ? "✓ Healthy" : "• Needs attention"}
+      </span>
+    </div>
+  `;
+}).join("") || "<p>No system checks available.</p>";
+
         } catch (error) {
           healthBox.textContent = "Unable to load system health.";
           console.error("System health error:", error);
